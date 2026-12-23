@@ -105,3 +105,13 @@ def test_failed_publish_raises_an_alert() -> None:
     assert alert["needs"] == "update-and-publish"
     assert "always()" in alert["if"]
     assert alert["permissions"]["issues"] == "write"
+
+
+def test_source_cache_survives_the_publish_step():
+    """Publishing empties the checkout before the cache is saved."""
+    workflow = yaml.safe_load((WORKFLOWS_DIR / "update-data.yml").read_text())
+    job = workflow["jobs"]["update-and-publish"]
+    folder = job["env"]["SOURCE_CACHE_DIR"]
+    cache = next(s for s in job["steps"] if "actions/cache" in s.get("uses", ""))
+    assert cache["with"]["path"] == folder
+    assert folder.startswith("/tmp/")

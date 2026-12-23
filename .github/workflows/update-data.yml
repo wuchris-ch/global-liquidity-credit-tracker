@@ -19,7 +19,8 @@ jobs:
     env:
       DATA_PATH: ${{ github.workspace }}/data
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-      SOURCE_CACHE_DIR: ${{ github.workspace }}/data/cache
+      # Outside the checkout, because publishing empties it before the cache is saved.
+      SOURCE_CACHE_DIR: /tmp/source-cache
 
     steps:
       - name: Checkout
@@ -45,7 +46,7 @@ jobs:
       - name: Restore last good source data
         uses: actions/cache@v5
         with:
-          path: data/cache
+          path: /tmp/source-cache
           key: sources-${{ github.run_id }}
           restore-keys: sources-
 

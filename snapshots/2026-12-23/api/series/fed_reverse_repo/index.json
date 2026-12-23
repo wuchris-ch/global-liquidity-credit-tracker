@@ -1,6 +1,6 @@
 {
   "id": "fed_reverse_repo",
-  "name": "Overnight Reverse Repurchase Agreements",
+  "name": "Overnight reverse repo",
   "source": "FRED",
   "unit": "billions_usd",
   "data": [

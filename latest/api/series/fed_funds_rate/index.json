@@ -1,6 +1,6 @@
 {
   "id": "fed_funds_rate",
-  "name": "Effective Federal Funds Rate",
+  "name": "Fed funds rate",
   "source": "FRED",
   "unit": "percent",
   "data": [

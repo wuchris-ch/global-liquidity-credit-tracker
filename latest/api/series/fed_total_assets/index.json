@@ -1,6 +1,6 @@
 {
   "id": "fed_total_assets",
-  "name": "Federal Reserve Total Assets",
+  "name": "Fed total assets",
   "source": "FRED",
   "unit": "millions_usd",
   "data": [

@@ -1,6 +1,6 @@
 {
   "id": "ecb_total_assets",
-  "name": "ECB Total Assets",
+  "name": "ECB balance sheet",
   "source": "FRED",
   "unit": "millions_eur",
   "data": [

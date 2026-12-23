@@ -1,6 +1,6 @@
 {
   "id": "sofr",
-  "name": "Secured Overnight Financing Rate",
+  "name": "Overnight repo rate (SOFR)",
   "source": "FRED",
   "unit": "percent",
   "data": [

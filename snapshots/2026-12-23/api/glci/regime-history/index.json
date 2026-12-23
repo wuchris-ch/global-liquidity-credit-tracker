@@ -1,100 +1,340 @@
 {
   "periods": [
     {
-      "regime": "loose",
-      "start": "2024-09-20",
-      "end": "2025-01-03"
-    },
-    {
       "regime": "neutral",
-      "start": "2025-01-03",
-      "end": "2025-06-06"
-    },
-    {
-      "regime": "loose",
-      "start": "2025-06-06",
-      "end": "2025-07-04"
-    },
-    {
-      "regime": "neutral",
-      "start": "2025-07-04",
-      "end": "2025-10-31"
+      "start": "2006-04-21",
+      "end": "2006-05-19"
     },
     {
       "regime": "tight",
-      "start": "2025-10-31",
-      "end": "2025-11-14"
+      "start": "2006-05-19",
+      "end": "2006-06-30"
     },
     {
       "regime": "neutral",
-      "start": "2025-11-14",
-      "end": "2026-01-02"
+      "start": "2006-06-30",
+      "end": "2006-07-14"
+    },
+    {
+      "regime": "tight",
+      "start": "2006-07-14",
+      "end": "2006-07-28"
+    },
+    {
+      "regime": "neutral",
+      "start": "2006-07-28",
+      "end": "2006-08-11"
+    },
+    {
+      "regime": "tight",
+      "start": "2006-08-11",
+      "end": "2006-11-03"
+    },
+    {
+      "regime": "neutral",
+      "start": "2006-11-03",
+      "end": "2006-12-01"
+    },
+    {
+      "regime": "tight",
+      "start": "2006-12-01",
+      "end": "2006-12-15"
+    },
+    {
+      "regime": "neutral",
+      "start": "2006-12-15",
+      "end": "2007-03-02"
+    },
+    {
+      "regime": "tight",
+      "start": "2007-03-02",
+      "end": "2007-06-01"
+    },
+    {
+      "regime": "neutral",
+      "start": "2007-06-01",
+      "end": "2007-07-27"
+    },
+    {
+      "regime": "tight",
+      "start": "2007-07-27",
+      "end": "2007-09-21"
+    },
+    {
+      "regime": "neutral",
+      "start": "2007-09-21",
+      "end": "2008-02-08"
+    },
+    {
+      "regime": "tight",
+      "start": "2008-02-08",
+      "end": "2008-03-14"
+    },
+    {
+      "regime": "neutral",
+      "start": "2008-03-14",
+      "end": "2008-06-13"
     },
     {
       "regime": "loose",
-      "start": "2026-01-02",
-      "end": "2026-03-20"
+      "start": "2008-06-13",
+      "end": "2008-07-11"
     },
     {
       "regime": "neutral",
-      "start": "2026-03-20",
+      "start": "2008-07-11",
+      "end": "2008-07-18"
+    },
+    {
+      "regime": "loose",
+      "start": "2008-07-18",
+      "end": "2009-02-20"
+    },
+    {
+      "regime": "neutral",
+      "start": "2009-02-20",
+      "end": "2009-05-01"
+    },
+    {
+      "regime": "tight",
+      "start": "2009-05-01",
+      "end": "2010-04-09"
+    },
+    {
+      "regime": "neutral",
+      "start": "2010-04-09",
+      "end": "2011-01-14"
+    },
+    {
+      "regime": "loose",
+      "start": "2011-01-14",
+      "end": "2012-09-28"
+    },
+    {
+      "regime": "neutral",
+      "start": "2012-09-28",
+      "end": "2013-06-14"
+    },
+    {
+      "regime": "tight",
+      "start": "2013-06-14",
+      "end": "2014-05-02"
+    },
+    {
+      "regime": "neutral",
+      "start": "2014-05-02",
+      "end": "2014-10-10"
+    },
+    {
+      "regime": "tight",
+      "start": "2014-10-10",
+      "end": "2014-10-31"
+    },
+    {
+      "regime": "neutral",
+      "start": "2014-10-31",
+      "end": "2014-12-12"
+    },
+    {
+      "regime": "tight",
+      "start": "2014-12-12",
+      "end": "2014-12-26"
+    },
+    {
+      "regime": "neutral",
+      "start": "2014-12-26",
+      "end": "2015-03-20"
+    },
+    {
+      "regime": "loose",
+      "start": "2015-03-20",
+      "end": "2015-03-27"
+    },
+    {
+      "regime": "neutral",
+      "start": "2015-03-27",
+      "end": "2015-04-03"
+    },
+    {
+      "regime": "loose",
+      "start": "2015-04-03",
+      "end": "2015-05-22"
+    },
+    {
+      "regime": "neutral",
+      "start": "2015-05-22",
+      "end": "2015-07-17"
+    },
+    {
+      "regime": "loose",
+      "start": "2015-07-17",
+      "end": "2015-08-21"
+    },
+    {
+      "regime": "tight",
+      "start": "2015-08-21",
+      "end": "2015-09-11"
+    },
+    {
+      "regime": "neutral",
+      "start": "2015-09-11",
+      "end": "2015-10-16"
+    },
+    {
+      "regime": "loose",
+      "start": "2015-10-16",
+      "end": "2016-01-01"
+    },
+    {
+      "regime": "neutral",
+      "start": "2016-01-01",
+      "end": "2016-03-04"
+    },
+    {
+      "regime": "loose",
+      "start": "2016-03-04",
+      "end": "2017-07-07"
+    },
+    {
+      "regime": "neutral",
+      "start": "2017-07-07",
+      "end": "2018-02-02"
+    },
+    {
+      "regime": "tight",
+      "start": "2018-02-02",
+      "end": "2019-02-22"
+    },
+    {
+      "regime": "neutral",
+      "start": "2019-02-22",
+      "end": "2019-05-10"
+    },
+    {
+      "regime": "tight",
+      "start": "2019-05-10",
+      "end": "2019-07-12"
+    },
+    {
+      "regime": "neutral",
+      "start": "2019-07-12",
+      "end": "2019-11-15"
+    },
+    {
+      "regime": "loose",
+      "start": "2019-11-15",
+      "end": "2020-01-31"
+    },
+    {
+      "regime": "neutral",
+      "start": "2020-01-31",
+      "end": "2020-02-14"
+    },
+    {
+      "regime": "loose",
+      "start": "2020-02-14",
+      "end": "2020-02-28"
+    },
+    {
+      "regime": "tight",
+      "start": "2020-02-28",
+      "end": "2020-03-27"
+    },
+    {
+      "regime": "neutral",
+      "start": "2020-03-27",
+      "end": "2020-04-03"
+    },
+    {
+      "regime": "loose",
+      "start": "2020-04-03",
+      "end": "2021-03-12"
+    },
+    {
+      "regime": "neutral",
+      "start": "2021-03-12",
+      "end": "2022-03-04"
+    },
+    {
+      "regime": "tight",
+      "start": "2022-03-04",
+      "end": "2024-02-23"
+    },
+    {
+      "regime": "neutral",
+      "start": "2024-02-23",
+      "end": "2024-10-11"
+    },
+    {
+      "regime": "loose",
+      "start": "2024-10-11",
+      "end": "2025-03-07"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-03-07",
+      "end": "2025-04-04"
+    },
+    {
+      "regime": "tight",
+      "start": "2025-04-04",
+      "end": "2025-04-18"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-04-18",
+      "end": "2025-07-11"
+    },
+    {
+      "regime": "loose",
+      "start": "2025-07-11",
+      "end": "2025-08-29"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-08-29",
+      "end": "2026-01-23"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-01-23",
+      "end": "2026-03-06"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-03-06",
       "end": "2026-04-03"
     },
     {
       "regime": "loose",
       "start": "2026-04-03",
-      "end": "2026-07-24"
+      "end": "2026-07-31"
     },
     {
       "regime": "neutral",
-      "start": "2026-07-24",
+      "start": "2026-07-31",
       "end": "2026-08-07"
     },
     {
       "regime": "loose",
       "start": "2026-08-07",
-      "end": "2026-08-21"
-    },
-    {
-      "regime": "neutral",
-      "start": "2026-08-21",
-      "end": "2026-09-11"
-    },
-    {
-      "regime": "loose",
-      "start": "2026-09-11",
-      "end": "2026-09-18"
-    },
-    {
-      "regime": "neutral",
-      "start": "2026-09-18",
-      "end": "2026-10-09"
-    },
-    {
-      "regime": "loose",
-      "start": "2026-10-09",
-      "end": "2026-10-23"
-    },
-    {
-      "regime": "neutral",
-      "start": "2026-10-23",
-      "end": "2026-11-13"
-    },
-    {
-      "regime": "loose",
-      "start": "2026-11-13",
       "end": "2026-11-20"
     },
     {
       "regime": "neutral",
       "start": "2026-11-20",
+      "end": "2026-12-04"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-12-04",
       "end": "2026-12-18"
     }
   ],
   "counts": {
-    "neutral": 64,
-    "loose": 52,
-    "tight": 2
+    "neutral": 406,
+    "loose": 349,
+    "tight": 324
   },
-  "current": "neutral"
+  "current": "loose"
 }

@@ -1,6 +1,6 @@
 {
   "id": "bitcoin_price",
-  "name": "Bitcoin Price (USD, Coinbase)",
+  "name": "Bitcoin",
   "source": "FRED",
   "unit": "usd",
   "data": [

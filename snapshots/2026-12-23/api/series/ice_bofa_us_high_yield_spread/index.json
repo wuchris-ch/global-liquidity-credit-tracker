@@ -1,6 +1,6 @@
 {
   "id": "ice_bofa_us_high_yield_spread",
-  "name": "ICE BofA US High Yield Index Option-Adjusted Spread",
+  "name": "High-yield bond spread",
   "source": "FRED",
   "unit": "percent",
   "data": [

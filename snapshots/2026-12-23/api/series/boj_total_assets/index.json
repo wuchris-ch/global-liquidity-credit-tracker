@@ -1,6 +1,6 @@
 {
   "id": "boj_total_assets",
-  "name": "Bank of Japan Total Assets",
+  "name": "Bank of Japan balance sheet",
   "source": "FRED",
   "unit": "hundred_millions_jpy",
   "data": [

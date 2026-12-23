@@ -1,111 +1,231 @@
 [
   {
     "id": "fed_total_assets",
-    "name": "Federal Reserve Total Assets",
+    "name": "Fed total assets",
     "source": "FRED",
-    "category": "Central Banks",
+    "category": "Central banks",
     "frequency": "weekly",
     "unit": "millions_usd"
   },
   {
     "id": "fed_treasury_general_account",
-    "name": "Treasury General Account at Fed",
+    "name": "Treasury cash account",
     "source": "FRED",
-    "category": "Central Banks",
+    "category": "Central banks",
     "frequency": "weekly",
     "unit": "millions_usd"
   },
   {
     "id": "fed_reverse_repo",
-    "name": "Overnight Reverse Repurchase Agreements",
+    "name": "Overnight reverse repo",
     "source": "FRED",
-    "category": "Central Banks",
+    "category": "Central banks",
     "frequency": "daily",
     "unit": "billions_usd"
   },
   {
-    "id": "ecb_total_assets",
-    "name": "ECB Total Assets",
+    "id": "fed_reserve_balances",
+    "name": "Bank reserves at the Fed",
     "source": "FRED",
-    "category": "Central Banks",
+    "category": "Central banks",
+    "frequency": "weekly",
+    "unit": "millions_usd"
+  },
+  {
+    "id": "fed_net_liquidity_level",
+    "name": "Fed net liquidity",
+    "source": "DERIVED",
+    "category": "Central banks",
+    "frequency": "weekly",
+    "unit": "millions_usd"
+  },
+  {
+    "id": "ecb_total_assets",
+    "name": "ECB balance sheet",
+    "source": "FRED",
+    "category": "Central banks",
     "frequency": "weekly",
     "unit": "millions_eur"
   },
   {
     "id": "boj_total_assets",
-    "name": "Bank of Japan Total Assets",
+    "name": "Bank of Japan balance sheet",
     "source": "FRED",
-    "category": "Central Banks",
+    "category": "Central banks",
     "frequency": "monthly",
     "unit": "hundred_millions_jpy"
   },
   {
     "id": "sofr",
-    "name": "Secured Overnight Financing Rate",
+    "name": "Overnight repo rate (SOFR)",
     "source": "FRED",
-    "category": "Funding Rates",
+    "category": "Rates and spreads",
     "frequency": "daily",
     "unit": "percent"
   },
   {
     "id": "fed_funds_rate",
-    "name": "Effective Federal Funds Rate",
+    "name": "Fed funds rate",
     "source": "FRED",
-    "category": "Funding Rates",
+    "category": "Rates and spreads",
     "frequency": "daily",
     "unit": "percent"
   },
   {
-    "id": "ice_bofa_us_high_yield_spread",
-    "name": "ICE BofA US High Yield Index Option-Adjusted Spread",
+    "id": "us_m2",
+    "name": "US M2 money supply",
     "source": "FRED",
-    "category": "Credit Spreads",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "billions_usd"
+  },
+  {
+    "id": "ice_bofa_us_high_yield_spread",
+    "name": "High-yield bond spread",
+    "source": "FRED",
+    "category": "Rates and spreads",
     "frequency": "daily",
     "unit": "percent"
   },
   {
     "id": "ice_bofa_us_ig_spread",
-    "name": "ICE BofA US Corporate Index Option-Adjusted Spread",
+    "name": "Investment-grade bond spread",
     "source": "FRED",
-    "category": "Credit Spreads",
+    "category": "Rates and spreads",
     "frequency": "daily",
     "unit": "percent"
   },
   {
-    "id": "sp500_price",
-    "name": "S&P 500 Index",
+    "id": "corporate_baa_spread",
+    "name": "Baa corporate spread",
     "source": "FRED",
-    "category": "Equities",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "corporate_aaa_spread",
+    "name": "Aaa corporate spread",
+    "source": "FRED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "cp_funding_spread",
+    "name": "Bank funding spread",
+    "source": "DERIVED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "sofr_iorb_spread",
+    "name": "Repo pressure",
+    "source": "DERIVED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "us_bank_credit_total",
+    "name": "US bank credit",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "weekly",
+    "unit": "billions_usd"
+  },
+  {
+    "id": "us_bank_loans_leases",
+    "name": "US bank loans",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "weekly",
+    "unit": "billions_usd"
+  },
+  {
+    "id": "us_consumer_credit",
+    "name": "US consumer credit",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "millions_usd"
+  },
+  {
+    "id": "us_commercial_paper",
+    "name": "US commercial paper outstanding",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "weekly",
+    "unit": "billions_usd"
+  },
+  {
+    "id": "bis_credit_us",
+    "name": "US private credit (BIS)",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "quarterly",
+    "unit": "local_currency"
+  },
+  {
+    "id": "bis_credit_eu",
+    "name": "Euro area private credit (BIS)",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "quarterly",
+    "unit": "local_currency"
+  },
+  {
+    "id": "bis_credit_cn",
+    "name": "China private credit (BIS)",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "quarterly",
+    "unit": "local_currency"
+  },
+  {
+    "id": "bis_credit_jp",
+    "name": "Japan private credit (BIS)",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "quarterly",
+    "unit": "local_currency"
+  },
+  {
+    "id": "sp500_price",
+    "name": "S&P 500",
+    "source": "YFINANCE",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "index"
   },
   {
     "id": "gold_price",
-    "name": "Gold ETF (GLD)",
+    "name": "Gold (GLD)",
     "source": "YFINANCE",
-    "category": "Commodities",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "usd"
   },
   {
     "id": "russell2000_price",
-    "name": "Russell 2000 ETF (IWM)",
+    "name": "Small caps (IWM)",
     "source": "YFINANCE",
-    "category": "Equities",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "usd"
   },
   {
     "id": "silver_price",
-    "name": "Silver ETF (SLV)",
+    "name": "Silver (SLV)",
     "source": "YFINANCE",
-    "category": "Commodities",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "usd"
   },
   {
     "id": "bitcoin_price",
-    "name": "Bitcoin Price (USD, Coinbase)",
+    "name": "Bitcoin",
     "source": "FRED",
     "category": "Crypto",
     "frequency": "daily",
@@ -113,7 +233,7 @@
   },
   {
     "id": "ethereum_price",
-    "name": "Ethereum Price (USD, Coinbase)",
+    "name": "Ethereum",
     "source": "FRED",
     "category": "Crypto",
     "frequency": "daily",
@@ -121,33 +241,73 @@
   },
   {
     "id": "zcash_price",
-    "name": "Zcash Price (USD)",
+    "name": "Zcash",
     "source": "YFINANCE",
     "category": "Crypto",
     "frequency": "daily",
     "unit": "usd"
   },
   {
-    "id": "long_bond_price",
-    "name": "20+ Year Treasury Bond ETF (TLT)",
+    "id": "ena_price",
+    "name": "Ethena (ENA)",
     "source": "YFINANCE",
-    "category": "Fixed Income",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "stablecoin_supply",
+    "name": "Dollar stablecoin supply",
+    "source": "DEFILLAMA",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "usde_supply",
+    "name": "USDe supply",
+    "source": "DEFILLAMA",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "susde_yield",
+    "name": "Staked USDe yield",
+    "source": "DEFILLAMA",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "zcash_shielded_supply",
+    "name": "Shielded Zcash",
+    "source": "ZECHUB",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "zec"
+  },
+  {
+    "id": "long_bond_price",
+    "name": "Long Treasuries (TLT)",
+    "source": "YFINANCE",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "usd"
   },
   {
     "id": "semis_price",
-    "name": "Semiconductor ETF (SMH), AI-hardware proxy",
+    "name": "Semiconductors (SMH)",
     "source": "YFINANCE",
-    "category": "Equities",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "usd"
   },
   {
     "id": "nasdaq100",
-    "name": "Nasdaq-100 Index",
+    "name": "Nasdaq 100",
     "source": "FRED",
-    "category": "Equities",
+    "category": "Stocks, bonds and metals",
     "frequency": "daily",
     "unit": "index"
   }

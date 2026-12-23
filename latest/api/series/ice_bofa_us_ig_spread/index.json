@@ -1,6 +1,6 @@
 {
   "id": "ice_bofa_us_ig_spread",
-  "name": "ICE BofA US Corporate Index Option-Adjusted Spread",
+  "name": "Investment-grade bond spread",
   "source": "FRED",
   "unit": "percent",
   "data": [

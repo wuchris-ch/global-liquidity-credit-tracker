@@ -1,6 +1,6 @@
 {
   "id": "ethereum_price",
-  "name": "Ethereum Price (USD, Coinbase)",
+  "name": "Ethereum",
   "source": "FRED",
   "unit": "usd",
   "data": [

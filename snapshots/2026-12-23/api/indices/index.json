@@ -4,7 +4,7 @@
     "name": "Fed Net Liquidity",
     "description": "Fed Net Liquidity = Total Assets - TGA - Reverse Repo",
     "frequency": "weekly",
-    "components": 3
+    "components": 1
   },
   {
     "id": "usd_funding_stress",

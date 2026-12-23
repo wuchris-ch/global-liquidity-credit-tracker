@@ -1,6 +1,6 @@
 {
   "id": "nasdaq100",
-  "name": "Nasdaq-100 Index",
+  "name": "Nasdaq 100",
   "source": "FRED",
   "unit": "index",
   "data": [

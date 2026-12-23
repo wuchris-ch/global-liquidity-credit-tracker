@@ -1,6 +1,6 @@
 {
   "id": "zcash_price",
-  "name": "Zcash Price (USD)",
+  "name": "Zcash",
   "source": "YFINANCE",
   "unit": "usd",
   "data": [

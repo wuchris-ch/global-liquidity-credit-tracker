@@ -106,7 +106,7 @@ again as a gate before anything is published to `gh-pages`
 | Source | Data | API |
 |--------|------|-----|
 | FRED | US macro, CB balance sheets, spreads | Free API key required |
-| BIS | Credit to non-financial sector | SDMX (no key) |
+| BIS | Credit to non-financial sector | FRED mirror (same free key) |
 | World Bank | Credit-to-GDP ratios | REST (no key) |
 | NY Fed | SOFR, repo operations | REST (no key) |
 | Yahoo Finance | Selected asset and sector ETF prices | yfinance (no key) |

@@ -340,10 +340,12 @@ series:
 
   # ===================
   # Credit to Non-Financial Sector (BIS) - Quarterly
+  # Read from FRED's mirror, which matches the BIS bulk file value for value.
+  # The BIS API itself is intermittently unavailable.
   # ===================
   bis_credit_us:
-    source: bis
-    source_id: "Q.US.P.A.M.XDC.A"
+    source: fred
+    source_id: CRDQUSAPABIS  # BIS Q.US.P.A.M.XDC.A
     country: US
     frequency: quarterly
     availability_lag_days: 90
@@ -352,8 +354,8 @@ series:
     description: "BIS Credit to Private Non-Financial Sector - US"
 
   bis_credit_eu:
-    source: bis
-    source_id: "Q.XM.P.A.M.XDC.A"
+    source: fred
+    source_id: CRDQXMAPABIS  # BIS Q.XM.P.A.M.XDC.A
     country: EU
     frequency: quarterly
     availability_lag_days: 90
@@ -362,8 +364,8 @@ series:
     description: "BIS Credit to Private Non-Financial Sector - Euro Area"
 
   bis_credit_cn:
-    source: bis
-    source_id: "Q.CN.P.A.M.XDC.A"
+    source: fred
+    source_id: CRDQCNAPABIS  # BIS Q.CN.P.A.M.XDC.A
     country: CN
     frequency: quarterly
     availability_lag_days: 90
@@ -372,8 +374,8 @@ series:
     description: "BIS Credit to Private Non-Financial Sector - China"
 
   bis_credit_jp:
-    source: bis
-    source_id: "Q.JP.P.A.M.XDC.A"
+    source: fred
+    source_id: CRDQJPAPABIS  # BIS Q.JP.P.A.M.XDC.A
     country: JP
     frequency: quarterly
     availability_lag_days: 90

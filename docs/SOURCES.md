@@ -60,7 +60,7 @@ IG OAS, VIX, and NFCI. The separate USD Credit Stress composite uses HY OAS
 | `us_bank_loans_leases` | TOTLL | weekly |
 | `us_consumer_credit` | TOTALSL | monthly |
 | `us_commercial_paper` | COMPOUT | weekly |
-| `bis_credit_us/eu/cn/jp` | `Q.{cc}.P.A.M.XDC.A` (BIS SDMX) | quarterly; predictive inputs enter 90 days after period end |
+| `bis_credit_us/eu/cn/jp` | `CRDQ{cc}APABIS` (FRED mirror of BIS `Q.{cc}.P.A.M.XDC.A`) | quarterly; predictive inputs enter 90 days after period end |
 | `wb_credit_gdp_us/eu/cn/jp` | FS.AST.PRVT.GD.ZS (World Bank) | annual; Explorer/context only, not a predictive GLCI input |
 
 ### FX & inflation (FRED, normalization)

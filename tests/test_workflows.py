@@ -81,3 +81,27 @@ def test_inline_bash_steps_have_valid_syntax() -> None:
                     failures.append("\n".join([location, *problems]))
 
     assert not failures, "Invalid workflow shell syntax:\n\n" + "\n\n".join(failures)
+
+
+def test_python_does_not_depend_on_the_runner_image() -> None:
+    """An exact setup-python pin broke publishing when ubuntu-latest moved on."""
+    offenders = []
+    for workflow_path in sorted(WORKFLOWS_DIR.glob("*.y*ml")):
+        workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+        for job_name, job in workflow.get("jobs", {}).items():
+            for step in job.get("steps", []):
+                if str(step.get("uses", "")).startswith("actions/setup-python"):
+                    offenders.append(f"{workflow_path.name}::{job_name}")
+
+    assert not offenders, "Install Python through uv instead: " + ", ".join(offenders)
+
+
+def test_failed_publish_raises_an_alert() -> None:
+    workflow = yaml.safe_load(
+        (WORKFLOWS_DIR / "update-data.yml").read_text(encoding="utf-8")
+    )
+    alert = workflow["jobs"]["report-status"]
+
+    assert alert["needs"] == "update-and-publish"
+    assert "always()" in alert["if"]
+    assert alert["permissions"]["issues"] == "write"

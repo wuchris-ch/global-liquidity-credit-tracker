@@ -102,6 +102,26 @@ The inline bash in the workflows (including that restore step) is itself
 syntax-checked offline by `tests/test_workflows.py`, so a YAML indentation
 mistake in a `run:` block fails `make test` instead of the next scheduled run.
 
+## When the pipeline fails
+
+A failed run opens an issue titled "Data pipeline is failing", assigned to the
+repository owner, naming the failed step and the last successful publish. Later
+failures update the same issue, and the next successful run closes it.
+
+GitHub disables a schedule after 60 days without repository activity.
+Successful publishes count as activity, so this only happens after a long
+outage. Fix the cause, then turn the schedule back on:
+
+```bash
+gh workflow enable update-data.yml
+gh workflow run update-data.yml
+```
+
+Python comes from `uv`, which installs the version in `.python-version`. Do not
+go back to an exact `actions/setup-python` pin: that build has to exist for
+whatever image `ubuntu-latest` points at, and its absence on Ubuntu 26.04 is
+what stopped publishing in October 2026.
+
 ## Things that will break production
 
 - Deleting the `gh-pages` branch. It holds every published payload; the

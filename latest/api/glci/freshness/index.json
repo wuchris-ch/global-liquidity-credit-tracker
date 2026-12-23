@@ -2,7 +2,7 @@
   {
     "series_id": "fed_total_assets",
     "pillar": "liquidity",
-    "last_date": "2026-10-14",
+    "last_date": "2026-12-16",
     "days_old": 7,
     "is_stale": false
   },
@@ -16,29 +16,29 @@
   {
     "series_id": "fed_reverse_repo",
     "pillar": "liquidity",
-    "last_date": "2026-10-20",
-    "days_old": 1,
+    "last_date": "2026-12-23",
+    "days_old": 0,
     "is_stale": false
   },
   {
     "series_id": "fed_treasury_general_account",
     "pillar": "liquidity",
-    "last_date": "2026-10-14",
+    "last_date": "2026-12-16",
     "days_old": 7,
     "is_stale": false
   },
   {
     "series_id": "ecb_total_assets",
     "pillar": "liquidity",
-    "last_date": "2026-10-16",
+    "last_date": "2026-12-18",
     "days_old": 5,
     "is_stale": false
   },
   {
     "series_id": "boj_total_assets",
     "pillar": "liquidity",
-    "last_date": "2026-09-01",
-    "days_old": 50,
+    "last_date": "2026-11-01",
+    "days_old": 52,
     "is_stale": false
   },
   {
@@ -107,28 +107,28 @@
   {
     "series_id": "ice_bofa_us_high_yield_spread",
     "pillar": "stress",
-    "last_date": "2026-10-19",
-    "days_old": 2,
+    "last_date": "2026-12-22",
+    "days_old": 1,
     "is_stale": false
   },
   {
     "series_id": "ice_bofa_us_ig_spread",
     "pillar": "stress",
-    "last_date": "2026-10-19",
-    "days_old": 2,
+    "last_date": "2026-12-22",
+    "days_old": 1,
     "is_stale": false
   },
   {
     "series_id": "sofr",
     "pillar": "stress",
-    "last_date": "2026-10-19",
-    "days_old": 2,
+    "last_date": "2026-12-22",
+    "days_old": 1,
     "is_stale": false
   },
   {
     "series_id": "fed_funds_rate",
     "pillar": "stress",
-    "last_date": "2026-10-19",
+    "last_date": "2026-12-21",
     "days_old": 2,
     "is_stale": false
   },

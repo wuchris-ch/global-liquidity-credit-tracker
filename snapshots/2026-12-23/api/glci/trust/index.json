@@ -1,0 +1,176 @@
+{
+  "as_of": "2026-12-18",
+  "historical_mode": "reconstructed_current_vintage",
+  "point_in_time": false,
+  "frequency": "W-FRI",
+  "snapshots": {
+    "count": 187,
+    "unique_signal_dates": 16,
+    "duplicate_vintages": 171,
+    "first_signal_date": "2026-07-10",
+    "latest_signal_date": "2026-12-18",
+    "first_computed_at": "2026-07-11T04:12:17.432117Z",
+    "last_computed_at": "2026-12-23T19:44:36.757822Z",
+    "latest_signal_revision": {
+      "vintage_count": 1,
+      "first_glci": 107.65957975121617,
+      "latest_glci": 107.65957975121617,
+      "glci_change": 0,
+      "glci_min": 107.65957975121617,
+      "glci_max": 107.65957975121617,
+      "first_zscore": 0.594281719984594,
+      "latest_zscore": 0.594281719984594,
+      "zscore_change": 0,
+      "first_regime": "neutral",
+      "latest_regime": "neutral",
+      "regime_changed": false
+    }
+  },
+  "data_quality": {
+    "loaded_components": 18,
+    "total_components": 21,
+    "missing_components": [],
+    "stale_components": [
+      "bis_credit_cn",
+      "bis_credit_eu",
+      "bis_credit_jp",
+      "bis_credit_us",
+      "us_consumer_credit"
+    ],
+    "excluded_components": [
+      "bis_credit_cn",
+      "fed_reverse_repo",
+      "fed_treasury_general_account"
+    ],
+    "failed_pillars": []
+  },
+  "pillar_stats": {
+    "liquidity": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.3360274671548532,
+      "n_variables": 9,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 17,
+      "constraint_exclusion_share": 0.35714285714285715,
+      "max_series_loading_share": 0.2574855383236739,
+      "series_loading_shares": {
+        "boj_total_assets": 0.18545613285479162,
+        "ecb_total_assets": 0.2574855383236739,
+        "fed_reserve_balances": 0.09029845475724832,
+        "fed_total_assets": 0.2420269142444665,
+        "us_m2": 0.2247329598198196
+      },
+      "data_quality": {
+        "total_series": 7,
+        "available_series": 7,
+        "loaded_series": 5,
+        "used_series": [
+          "boj_total_assets",
+          "ecb_total_assets",
+          "fed_reserve_balances",
+          "fed_total_assets",
+          "us_m2"
+        ],
+        "excluded_series": [
+          "fed_reverse_repo",
+          "fed_treasury_general_account"
+        ],
+        "missing_series": [],
+        "low_coverage": [
+          "fed_reverse_repo"
+        ],
+        "stale_series": [],
+        "constraint_excluded_features": [
+          "fed_reserve_balances_growth",
+          "fed_reverse_repo_growth",
+          "fed_reverse_repo_zscore",
+          "fed_treasury_general_account_growth",
+          "fed_treasury_general_account_zscore"
+        ]
+      }
+    },
+    "credit": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.3798367161227527,
+      "n_variables": 14,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 21,
+      "constraint_exclusion_share": 0.125,
+      "max_series_loading_share": 0.19563516032759112,
+      "series_loading_shares": {
+        "bis_credit_eu": 0.0948727047627884,
+        "bis_credit_jp": 0.050905861700215285,
+        "bis_credit_us": 0.19563516032759112,
+        "us_bank_credit_total": 0.18581080278426138,
+        "us_bank_loans_leases": 0.19504415242570727,
+        "us_commercial_paper": 0.12127408079985653,
+        "us_consumer_credit": 0.15645723719958005
+      },
+      "data_quality": {
+        "total_series": 8,
+        "available_series": 8,
+        "loaded_series": 7,
+        "used_series": [
+          "bis_credit_eu",
+          "bis_credit_jp",
+          "bis_credit_us",
+          "us_bank_credit_total",
+          "us_bank_loans_leases",
+          "us_commercial_paper",
+          "us_consumer_credit"
+        ],
+        "excluded_series": [
+          "bis_credit_cn"
+        ],
+        "missing_series": [],
+        "low_coverage": [],
+        "stale_series": [
+          "bis_credit_cn",
+          "bis_credit_eu",
+          "bis_credit_jp",
+          "bis_credit_us",
+          "us_consumer_credit"
+        ],
+        "constraint_excluded_features": [
+          "bis_credit_cn_growth",
+          "bis_credit_cn_zscore"
+        ]
+      }
+    },
+    "stress": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.5162286150019048,
+      "n_variables": 6,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 2,
+      "constraint_exclusion_share": 0,
+      "max_series_loading_share": 0.2327390689501858,
+      "series_loading_shares": {
+        "fed_funds_rate": 0.09935139168515793,
+        "ice_bofa_us_high_yield_spread": 0.22798139762978892,
+        "ice_bofa_us_ig_spread": 0.2327390689501858,
+        "nfci": 0.20660166116626721,
+        "sofr": 0.09600021877147297,
+        "vix": 0.137326261797127
+      },
+      "data_quality": {
+        "total_series": 6,
+        "available_series": 6,
+        "loaded_series": 6,
+        "used_series": [
+          "fed_funds_rate",
+          "ice_bofa_us_high_yield_spread",
+          "ice_bofa_us_ig_spread",
+          "nfci",
+          "sofr",
+          "vix"
+        ],
+        "excluded_series": [],
+        "missing_series": [],
+        "low_coverage": [],
+        "stale_series": [],
+        "constraint_excluded_features": []
+      }
+    }
+  }
+}

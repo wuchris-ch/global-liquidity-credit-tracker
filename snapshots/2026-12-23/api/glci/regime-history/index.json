@@ -1,0 +1,100 @@
+{
+  "periods": [
+    {
+      "regime": "loose",
+      "start": "2024-09-20",
+      "end": "2025-01-03"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-01-03",
+      "end": "2025-06-06"
+    },
+    {
+      "regime": "loose",
+      "start": "2025-06-06",
+      "end": "2025-07-04"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-07-04",
+      "end": "2025-10-31"
+    },
+    {
+      "regime": "tight",
+      "start": "2025-10-31",
+      "end": "2025-11-14"
+    },
+    {
+      "regime": "neutral",
+      "start": "2025-11-14",
+      "end": "2026-01-02"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-01-02",
+      "end": "2026-03-20"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-03-20",
+      "end": "2026-04-03"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-04-03",
+      "end": "2026-07-24"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-07-24",
+      "end": "2026-08-07"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-08-07",
+      "end": "2026-08-21"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-08-21",
+      "end": "2026-09-11"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-09-11",
+      "end": "2026-09-18"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-09-18",
+      "end": "2026-10-09"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-10-09",
+      "end": "2026-10-23"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-10-23",
+      "end": "2026-11-13"
+    },
+    {
+      "regime": "loose",
+      "start": "2026-11-13",
+      "end": "2026-11-20"
+    },
+    {
+      "regime": "neutral",
+      "start": "2026-11-20",
+      "end": "2026-12-18"
+    }
+  ],
+  "counts": {
+    "neutral": 64,
+    "loose": 52,
+    "tight": 2
+  },
+  "current": "neutral"
+}

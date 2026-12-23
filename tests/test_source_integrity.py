@@ -110,6 +110,7 @@ class TestConfiguredSourceIdentity:
             "bis_credit_jp",
         ):
             assert series[series_id]["availability_lag_days"] == 90
+            assert series[series_id]["source"] == "fred"
 
 
 class TestFredSourceContracts:

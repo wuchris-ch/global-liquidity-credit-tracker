@@ -10,7 +10,6 @@ import type {
   GLCIResponse,
   Regime,
   RegimeHistory,
-  BacktestResponse,
 } from "@/lib/api";
 
 // ---------------------------------------------------------------------------
@@ -28,10 +27,11 @@ export function ordinal(n: number): string {
 
 export function signed(value: number, decimals = 2): string {
   const fixed = Math.abs(value).toFixed(decimals);
+  if (Number(fixed) === 0) return fixed;
   return value >= 0 ? `+${fixed}` : `−${fixed}`;
 }
 
-/** "$5.92T", "-$48B" — compact dollars from a base-currency value. */
+/** "$5.92T", "−$48B" from a base-currency value. */
 export function compactDollars(value: number, decimals = 2): string {
   const abs = Math.abs(value);
   const sign = value < 0 ? "−" : "";
@@ -100,43 +100,16 @@ const HEADLINES: Record<Regime, Record<Momentum, string>> = {
   },
 };
 
-export function verdictHeadline(regime: Regime, momentum: number): string {
+export function verdictHeadline(regime: Regime, momentum: number, value?: number): string {
+  // The regime compares with two years and 100 marks the full-history average.
+  // When they disagree, say both.
+  if (value != null && regime === "loose" && value < 97.5) {
+    return "Money is easier than it has been, but not yet easy.";
+  }
+  if (value != null && regime === "tight" && value > 102.5) {
+    return "Money is tighter than it has been, but not yet tight.";
+  }
   return HEADLINES[regime][momentumDirection(momentum)];
-}
-
-export type TransitionState = "improving" | "weakening" | "stable";
-
-export interface TransitionView {
-  state: TransitionState;
-  detail: string;
-}
-
-/** A compact, deterministic read of the composite's four-week direction. */
-export function transitionView(momentum: number): TransitionView {
-  const direction = momentumDirection(momentum);
-  const state: TransitionState =
-    direction === "steady" ? "stable" : direction === "building" ? "improving" : "weakening";
-  const magnitude = Math.abs(momentum).toFixed(1);
-
-  if (state === "improving") {
-    return {
-      state,
-      detail: `Four-week momentum is positive: the composite rose ${magnitude} points.`,
-    };
-  }
-  if (state === "weakening") {
-    return {
-      state,
-      detail: `Four-week momentum is negative: the composite fell ${magnitude} points.`,
-    };
-  }
-  return {
-    state,
-    detail:
-      Math.abs(momentum) < 0.05
-        ? "The composite was unchanged over four weeks."
-        : `The composite moved ${magnitude} points over four weeks, inside the stable range.`,
-  };
 }
 
 /**
@@ -144,38 +117,19 @@ export function transitionView(momentum: number): TransitionView {
  * A regime starts beyond a weekly z-score of 1 and ends once it falls back to 0.5.
  */
 export function invalidationSentence(
-  glci: Pick<GLCIResponse, "regime" | "zscore" | "momentum">
+  glci: Pick<GLCIResponse, "regime" | "zscore">
 ): string {
-  const current = `${signed(glci.zscore, 1)}σ`;
-  const direction = momentumDirection(glci.momentum);
+  const size = Math.abs(glci.zscore).toFixed(1);
+  const side = glci.zscore >= 0 ? "above" : "below";
+  const now = `The index is ${size} standard deviations ${side} its two-year average.`;
 
   if (glci.regime === "loose") {
-    const momentumClause =
-      glci.momentum < 0
-        ? "Four-week momentum is already negative, so the exit line is the next confirmation."
-        : "A turn in four-week momentum below zero would be the earlier challenge.";
-    return `A weekly z-score below +0.5σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
+    return `${now} It goes back to neutral once that falls to 0.5.`;
   }
-
   if (glci.regime === "tight") {
-    const momentumClause =
-      glci.momentum > 0
-        ? "Four-week momentum is already positive, so the exit line is the next confirmation."
-        : "A turn in four-week momentum above zero would be the earlier challenge.";
-    return `A weekly z-score above −0.5σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
+    return `${now} It goes back to neutral once that shrinks to 0.5.`;
   }
-
-  if (direction === "building") {
-    const gap = Math.max(0, 1 - glci.zscore).toFixed(1);
-    return `A further ${gap}σ rise through +1.0σ, with four-week momentum still positive, would confirm loose conditions. A momentum turn below zero would challenge the improvement.`;
-  }
-
-  if (direction === "fading") {
-    const gap = Math.max(0, glci.zscore + 1).toFixed(1);
-    return `A further ${gap}σ fall through −1.0σ, with four-week momentum still negative, would confirm tight conditions. A momentum turn above zero would challenge the softening.`;
-  }
-
-  return `The neutral read holds between −1.0σ and +1.0σ; the index is now ${current}. A weekly break beyond either boundary, confirmed by momentum in the same direction, would change the view.`;
+  return `${now} It turns loose above +1 and tight below −1.`;
 }
 
 /** Place the index against its whole history, where 100 is the average. */
@@ -188,8 +142,8 @@ export function longRunSentence(value: number): string {
 }
 
 /**
- * "The index stands at 84.0, 0.2σ above its 104-week mean, in the neutral
- * band for a 7th week."
+ * "The index is 0.2 standard deviations above its two-year average, in the
+ * neutral band for a 7th week."
  */
 export function standingSentence(
   glci: Pick<GLCIResponse, "value" | "zscore" | "regime">,
@@ -201,7 +155,7 @@ export function standingSentence(
     glci.regime === "neutral" ? "the neutral band" : `${glci.regime} territory`;
   const tenure =
     standing.weeks === 1 ? "its first week" : `a ${ordinal(standing.weeks)} week`;
-  return `The index is ${sigma}σ ${side} its two-year average, in ${band} for ${tenure}. ${longRunSentence(glci.value)}`;
+  return `The index is ${sigma} standard deviations ${side} its two-year average, in ${band} for ${tenure}. ${longRunSentence(glci.value)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -332,9 +286,21 @@ function formatDelta(delta: number, unit: ChangeSpec["unit"]): string {
 const VERBS: Record<ChangeSpec["unit"], { up: string; down: string }> = {
   usd: { up: "rose", down: "fell" },
   pct: { up: "rose", down: "eased" },
-  bps: { up: "widened", down: "tightened" },
+  bps: { up: "widened", down: "narrowed" },
   index: { up: "rose", down: "fell" },
 };
+
+/** The median size of a move over the same window, so series rank fairly. */
+function typicalMove(data: DataPoint[], lookback: number): number {
+  const moves = data
+    .map((point) => {
+      const prior = valueAt(data, shiftDays(point.date, lookback));
+      return prior ? Math.abs(point.value - prior.value) : null;
+    })
+    .filter((move): move is number => move !== null)
+    .sort((a, b) => a - b);
+  return moves[Math.floor(moves.length / 2)] ?? 0;
+}
 
 /** "Net liquidity rose $48B over the week to $5.92T." */
 export function buildChangeItem(spec: ChangeSpec): ChangeItem | null {
@@ -350,7 +316,7 @@ export function buildChangeItem(spec: ChangeSpec): ChangeItem | null {
   const now = latest.value * scale;
   const then = prior.value * scale;
   const delta = now - then;
-  const relative = then !== 0 ? Math.abs(delta / then) : Math.abs(delta);
+  const salience = Math.abs(delta) / (typicalMove(data, lookback) * scale || 1);
 
   const flatBelow = spec.flatBelow ?? 0;
   if (Math.abs(delta) < flatBelow) {
@@ -358,7 +324,7 @@ export function buildChangeItem(spec: ChangeSpec): ChangeItem | null {
       label: spec.label,
       text: `${spec.label} little changed at ${formatLevel(now, spec.unit)}.`,
       direction: "flat",
-      salience: relative,
+      salience,
     };
   }
 
@@ -370,7 +336,7 @@ export function buildChangeItem(spec: ChangeSpec): ChangeItem | null {
     label: spec.label,
     text: `${spec.label} ${verb} ${formatDelta(delta, spec.unit)} ${window} to ${formatLevel(now, spec.unit)}.`,
     direction: supportive ? "supportive" : "restrictive",
-    salience: relative,
+    salience,
   };
 }
 
@@ -385,55 +351,4 @@ export function buildChangeItems(specs: ChangeSpec[]): ChangeItem[] {
       }
       return b.salience - a.salience;
     });
-}
-
-// ---------------------------------------------------------------------------
-// Historical playbook line
-// ---------------------------------------------------------------------------
-
-export interface PlaybookLine {
-  text: string;
-  hitRate: number;
-  median: number;
-  n: number;
-  edge: number | null;
-}
-
-/**
- * "In past neutral regimes, the S&P 500 was higher 13 weeks later 71% of the
- * time (median +2.9%, n = 112) — 4 points above its unconditional base rate."
- */
-export function playbookSentence(
-  backtest: BacktestResponse | null,
-  regime: Regime,
-  assetId = "sp500_price",
-  assetLabel = "the S&P 500",
-  horizon: "4" | "13" | "26" = "13"
-): PlaybookLine | null {
-  const asset = backtest?.assets.find((a) => a.id === assetId);
-  const stats = asset?.results?.glci?.[regime]?.[horizon];
-  if (!asset || !stats || stats.hit_rate == null || stats.median == null) return null;
-
-  const hitPct = Math.round(stats.hit_rate * 100);
-  const medianPct = signed(stats.median * 100, 1);
-  const weeks = Number(horizon);
-
-  let edgeClause = "";
-  if (stats.edge != null) {
-    const pts = Math.round(Math.abs(stats.edge) * 100);
-    edgeClause =
-      pts < 1
-        ? ", in line with its unconditional base rate"
-        : stats.edge > 0
-          ? `, ${pts} ${pts === 1 ? "point" : "points"} above its unconditional base rate`
-          : `, ${pts} ${pts === 1 ? "point" : "points"} below its unconditional base rate`;
-  }
-
-  return {
-    text: `In past ${regime} regimes, ${assetLabel} was higher ${weeks} weeks later ${hitPct}% of the time (median ${medianPct}%, n = ${stats.n})${edgeClause}.`,
-    hitRate: stats.hit_rate,
-    median: stats.median,
-    n: stats.n,
-    edge: stats.edge,
-  };
 }

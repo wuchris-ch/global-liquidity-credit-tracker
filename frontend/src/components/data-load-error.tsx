@@ -26,7 +26,7 @@ export function DataLoadError({ title = "Failed to Load Data", onRetry }: DataLo
           {isStaticMode ? (
             <p className="text-center text-sm text-muted-foreground">
               The published data feed could not be reached. This is usually
-              temporary — check your connection and try again.
+              temporary. Check your connection and try again.
             </p>
           ) : (
             <>

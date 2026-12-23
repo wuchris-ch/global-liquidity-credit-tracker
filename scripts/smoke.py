@@ -143,16 +143,19 @@ def check_numerics(s: Smoke) -> None:
 
     # Fed Net Liquidity formula via the real Aggregator
     try:
+        from src.etl.fetcher import DataFetcher
         from src.indicators.aggregator import Aggregator
 
         dates = pd.date_range("2024-01-05", periods=12, freq="W-FRI")
 
-        class _Stub:
+        class _Stub(DataFetcher):
             def __init__(self, frames):
+                super().__init__()
+                self.cache = None
                 self.frames = frames
 
-            def fetch_series(self, sid, start=None, end=None):
-                return self.frames[sid].copy()
+            def _fetch_routes(self, series_id, *args, **kwargs):
+                return self.frames[series_id].copy(), {}
 
         def mk(vals):
             return pd.DataFrame({"date": dates, "value": vals})

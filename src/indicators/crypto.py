@@ -1,4 +1,4 @@
-"""Zcash and Ethena against Bitcoin, dollar liquidity and stablecoin supply."""
+"""Zcash and Ethena against Bitcoin, dollar liquidity and their own on-chain data."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 
 from ..config import CURATED_DATA_PATH
 from ..etl.fetcher import DataFetcher
-from .fed_watch import balance_sheet, _series
+from .fed_watch import _series, balance_sheet, describe_tests, signal_tests
 
 
 FOCUS = {
@@ -22,6 +22,15 @@ BETA_WEEKS = 52
 CORRELATION_WEEKS = 104
 MIN_WEEKS = 40
 TEST_READY_WEEKS = 260
+SIGNAL_WEEKS = 13
+SIGNAL_LABELS = {
+    "stablecoins": "Stablecoin supply growth",
+    "shielded": "Shielded Zcash growth",
+}
+SIGNAL_ASSETS = {
+    "stablecoins": ("bitcoin_price", "ethereum_price", "zcash_price"),
+    "shielded": ("zcash_price",),
+}
 
 
 def _weekly(series: pd.Series) -> pd.Series:
@@ -33,6 +42,22 @@ def _completed(series: pd.Series) -> pd.Series:
     today = pd.Timestamp.now().normalize()
     weekly = _weekly(series)
     return weekly[weekly.index < today]
+
+
+def _optional(fetcher: DataFetcher, series_id: str) -> pd.Series | None:
+    """Coin-specific sources are small projects, so losing one drops one section."""
+    try:
+        return _series(fetcher, series_id)
+    except Exception as exc:
+        print(f"  Crypto page: {series_id} unavailable ({exc})")
+        return None
+
+
+def _with_latest(weekly: pd.Series, series: pd.Series) -> pd.Series:
+    """End a weekly chart on the newest reading, so it matches the quoted price."""
+    if series.index[-1] <= weekly.index[-1]:
+        return weekly
+    return pd.concat([weekly, series.iloc[-1:]])
 
 
 def _correlation(left: pd.Series, right: pd.Series, weeks: int) -> dict | None:
@@ -68,6 +93,7 @@ def describe_asset(
     net_liquidity: pd.Series,
     glci: pd.Series | None,
     stablecoins: pd.Series,
+    shielded: pd.Series | None = None,
 ) -> dict:
     weekly = _completed(prices)
     returns = np.log(weekly).diff()
@@ -99,10 +125,15 @@ def describe_asset(
             "glci": _correlation(quarter, glci.diff(13), CORRELATION_WEEKS)
             if glci is not None
             else None,
+            "shielded": _correlation(
+                quarter, _completed(shielded).pct_change(13), CORRELATION_WEEKS
+            )
+            if shielded is not None
+            else None,
         },
         "data": [
             {"date": date.strftime("%Y-%m-%d"), "value": round(float(value), 6)}
-            for date, value in weekly.dropna().iloc[-260:].items()
+            for date, value in _with_latest(weekly.dropna(), prices).iloc[-261:].items()
         ],
     }
 
@@ -119,9 +150,69 @@ def describe_supply(supply: pd.Series) -> dict:
         "peak_date": supply.idxmax().strftime("%Y-%m-%d"),
         "data": [
             {"date": date.strftime("%Y-%m-%d"), "value": round(float(value) / 1e9, 3)}
-            for date, value in _completed(supply).dropna().iloc[-260:].items()
+            for date, value in _with_latest(_completed(supply).dropna(), supply)
+            .iloc[-261:]
+            .items()
         ],
     }
+
+
+def describe_shielded(shielded: pd.Series, total: pd.Series) -> dict:
+    """Zcash held in private addresses, as coins and as a share of all coins."""
+    share = (shielded / total.reindex(shielded.index, method="ffill")).dropna()
+    latest = float(shielded.iloc[-1])
+
+    def change(weeks: int) -> float:
+        earlier = shielded.asof(shielded.index[-1] - pd.Timedelta(weeks=weeks))
+        return round(latest / float(earlier) - 1, 4)
+
+    return {
+        "date": shielded.index[-1].strftime("%Y-%m-%d"),
+        "coins": round(latest),
+        "share": round(float(share.iloc[-1]), 4),
+        "share_year_ago": round(
+            float(share.asof(share.index[-1] - pd.Timedelta(weeks=52))), 4
+        ),
+        "change_4w": change(4),
+        "change_13w": change(13),
+        "change_52w": change(52),
+        "peak_coins": round(float(shielded.max())),
+        "peak_date": shielded.idxmax().strftime("%Y-%m-%d"),
+        "data": [
+            {"date": date.strftime("%Y-%m-%d"), "value": round(float(value) * 100, 2)}
+            for date, value in _with_latest(_completed(share).dropna(), share)
+            .iloc[-261:]
+            .items()
+        ],
+    }
+
+
+def describe_revenue(fees: pd.Series, revenue: pd.Series) -> dict:
+    """What Ethena collects, and the part it keeps after paying sUSDe holders."""
+    today = pd.Timestamp.now().normalize()
+    fees, revenue = fees[fees.index < today], revenue[revenue.index < today]
+    return {
+        "date": revenue.index[-1].strftime("%Y-%m-%d"),
+        "fees_30d": round(float(fees.iloc[-30:].sum())),
+        "fees_previous_30d": round(float(fees.iloc[-60:-30].sum())),
+        "kept_30d": round(float(revenue.iloc[-30:].sum())),
+        "kept_previous_30d": round(float(revenue.iloc[-60:-30].sum())),
+        "kept_1y": round(float(revenue.iloc[-365:].sum())),
+    }
+
+
+def evaluate_crypto_signals(
+    fetcher: DataFetcher, stablecoins: pd.Series, shielded: pd.Series | None
+) -> dict:
+    """Ask whether growth in crypto's own money has come before returns."""
+    levels = {"stablecoins": stablecoins, "shielded": shielded}
+    signals = {
+        name: _completed(level).pct_change(SIGNAL_WEEKS).dropna()
+        for name, level in levels.items()
+        if level is not None
+    }
+    rows = signal_tests(fetcher, signals, {name: SIGNAL_ASSETS[name] for name in signals})
+    return describe_tests(signals, SIGNAL_LABELS, rows)
 
 
 def compute_crypto(
@@ -135,6 +226,10 @@ def compute_crypto(
     staking_yield = _series(fetcher, "susde_yield")
     bill_rate = _series(fetcher, "treasury_3m")
     net_liquidity = balance_sheet(fetcher)["net_liquidity"]
+    shielded = _optional(fetcher, "zcash_shielded_supply")
+    zcash_supply = _optional(fetcher, "zcash_total_supply")
+    fees = _optional(fetcher, "ethena_fees")
+    revenue = _optional(fetcher, "ethena_revenue")
 
     glci = None
     glci_path = CURATED_DATA_PATH / "indices" / "glci.parquet"
@@ -149,7 +244,14 @@ def compute_crypto(
             {
                 "id": series_id,
                 **identity,
-                **describe_asset(prices, bitcoin, net_liquidity, glci, stablecoins),
+                **describe_asset(
+                    prices,
+                    bitcoin,
+                    net_liquidity,
+                    glci,
+                    stablecoins,
+                    shielded if series_id == "zcash_price" else None,
+                ),
             }
         )
 
@@ -159,6 +261,12 @@ def compute_crypto(
         "computed_at": datetime.now(timezone.utc).isoformat(),
         "assets": assets,
         "stablecoins": describe_supply(stablecoins),
+        "signals": evaluate_crypto_signals(fetcher, stablecoins, shielded),
+        "zcash": {
+            "shielded": describe_shielded(shielded, zcash_supply)
+            if shielded is not None and zcash_supply is not None
+            else None,
+        },
         "ethena": {
             "usde": describe_supply(usde),
             "yield_30d": round(recent_yield, 2),
@@ -167,6 +275,9 @@ def compute_crypto(
             "price_supply_correlation": _correlation(
                 ena, _completed(usde).pct_change(4), CORRELATION_WEEKS
             ),
+            "revenue": describe_revenue(fees, revenue)
+            if fees is not None and revenue is not None
+            else None,
         },
     }
     if save:

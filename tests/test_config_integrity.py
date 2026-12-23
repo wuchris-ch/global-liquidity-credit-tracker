@@ -5,10 +5,15 @@ referencing a series that was renamed or removed.
 """
 import pytest
 
-from src.config import get_all_indices, get_all_series, get_index_config
+from src.config import (
+    get_all_indices,
+    get_all_series,
+    get_index_config,
+    get_series_config,
+)
 from src.indicators.risk_metrics import ASSET_CONFIG
 
-VALID_SOURCES = {"fred", "bis", "worldbank", "nyfed", "yfinance", "defillama", "derived"}
+VALID_SOURCES = {"fred", "bis", "worldbank", "nyfed", "yfinance", "defillama", "zechub", "derived"}
 VALID_FREQUENCIES = {"daily", "weekly", "monthly", "quarterly", "annual"}
 
 
@@ -65,15 +70,18 @@ class TestIndexDefinitions:
         assert cfg["pillars"]["stress"]["sign"] == -1
 
     def test_fed_net_liquidity_unit_conversion(self):
-        """RRP is reported in billions; the index converts it to millions.
+        """RRP is reported in billions; net liquidity converts it to millions.
 
         This weight is load-bearing: without the 1000x conversion the
         net liquidity figure is off by ~half a trillion dollars.
         """
-        cfg = get_index_config("fed_net_liquidity")
+        cfg = get_series_config("fed_net_liquidity_level")
         rrp = next(c for c in cfg["components"] if c["series"] == "fed_reverse_repo")
-        assert rrp["operation"] == "subtract"
-        assert rrp["weight"] == 1000.0
+        assert rrp["weight"] == -1000
+
+    def test_every_page_shares_one_net_liquidity(self):
+        cfg = get_index_config("fed_net_liquidity")
+        assert [c["series"] for c in cfg["components"]] == ["fed_net_liquidity_level"]
 
 
 class TestRiskAssetConfig:

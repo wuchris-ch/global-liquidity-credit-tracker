@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from src.config import get_series_config
+from src.data_sources import zechub
 from src.data_sources.fed_policy import (
     compare_statements,
     parse_purchase_schedule,
@@ -104,3 +105,44 @@ def test_bitcoin_split_recovers_beta_and_the_coins_own_move():
     split = crypto.bitcoin_split(coin, btc)
     assert split["beta"] == pytest.approx(1.5, abs=0.01)
     assert split["own_move_13w"] == pytest.approx(0.2, abs=0.001)
+
+
+def test_shielded_share_uses_the_supply_known_that_day():
+    days = pd.date_range("2025-12-01", "2026-12-20", freq="D")
+    shielded = pd.Series(np.linspace(4e6, 5e6, len(days)), index=days)
+    total = pd.Series([16e6, 20e6], index=[days[0], days[-1]])
+    result = crypto.describe_shielded(shielded, total)
+    assert result["share"] == pytest.approx(0.25)
+    assert result["change_52w"] == pytest.approx(5e6 / shielded.iloc[-365] - 1, abs=1e-3)
+    assert result["data"][-1] == {"date": "2026-12-20", "value": 25.0}
+
+
+def test_zechub_keeps_the_last_reading_of_each_day(monkeypatch):
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return [
+                {"supply": 0, "close": "12/17/2026"},
+                {"supply": 4916144, "close": "12/18/2026"},
+                {"supply": 4915941, "close": "12/18/2026"},
+            ]
+
+    monkeypatch.setattr(zechub.requests, "get", lambda *args, **kwargs: Response())
+    df = zechub.ZecHubClient().get_series("shielded_supply")
+    assert df["value"].tolist() == [4915941]
+
+
+def test_signals_are_tested_only_on_the_assets_listed(monkeypatch):
+    weeks = pd.date_range("2015-01-02", periods=520, freq="W-FRI")
+    walk = pd.Series(np.random.default_rng(5).normal(0, 1, 520).cumsum(), index=weeks)
+    prices = np.exp(walk / 50)
+    monkeypatch.setattr(fed_watch, "_series", lambda fetcher, series_id: prices)
+    rows = fed_watch.signal_tests(
+        None, {"a": walk, "b": -walk}, {"a": ("bitcoin_price", "zcash_price"), "b": ("zcash_price",)}
+    )
+    assert {(r["signal"], r["asset_id"]) for r in rows} == {
+        ("a", "bitcoin_price"), ("a", "zcash_price"), ("b", "zcash_price"),
+    }
+    assert all("q_value" in r for r in rows if r["p_value"] is not None)

@@ -15,13 +15,14 @@ import { useGLCIData } from "@/hooks/use-series-data";
 import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { useDrivers, useInputFreshness } from "@/hooks/use-documents";
 import { driversSentence } from "@/lib/insights";
+import { Disclosure } from "@/components/disclosure";
 import { GlciChart } from "@/components/glci-chart";
 import { ChartSection } from "@/components/chart-section";
 import { RangeTabs } from "@/components/range-tabs";
 import { RegimeStamp } from "@/components/regime-stamp";
 import { DataLoadError } from "@/components/data-load-error";
 import { getDateRange, type TimeRange } from "@/lib/utils";
-import { formatShortDate } from "@/lib/data-status";
+import { formatScheduledDate, formatShortDate } from "@/lib/data-status";
 import {
   attributionSentence,
   currentRegimeStanding,
@@ -84,7 +85,7 @@ function PillarContributionChart({ rows, height = 280 }: { rows: ContributionRow
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <LineChart data={rows} margin={{ top: 8, right: 24, bottom: 0, left: 0 }}>
           <CartesianGrid {...GRID_PROPS} />
           <XAxis
             dataKey="date"
@@ -233,7 +234,7 @@ function InputTable() {
     ...item,
     source: freshness.data.find((entry) => entry.series_id === item.series_id),
   }));
-  const cell = "py-2.5 pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const cell = "py-2.5 pl-2 sm:pl-4 text-right font-mono tabular-nums whitespace-nowrap";
   const head = "py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
   return (
     <>
@@ -244,14 +245,14 @@ function InputTable() {
           {driversSentence(drivers.data)}
         </p>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[40rem] border-collapse text-sm">
+          <table className="w-full border-collapse text-xs sm:min-w-[40rem] sm:text-sm">
             <thead>
               <tr className="border-b border-border">
                 <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">Input</th>
                 <th className={head}>1 week</th>
                 <th className={head}>4 weeks</th>
                 <th className={head}>13 weeks</th>
-                <th className={head}>Data through</th>
+                <th className={`${head} hidden sm:table-cell`}>Data through</th>
                 <th className={head}>Next due</th>
               </tr>
             </thead>
@@ -267,9 +268,9 @@ function InputTable() {
                   {["1", "4", "13"].map((weeks) => (
                     <td key={weeks} className={cell}>{signed(points(weeks, row.series_id), 1)}</td>
                   ))}
-                  <td className={cell}>{formatShortDate(row.source?.last_date)}</td>
+                  <td className={`${cell} hidden sm:table-cell`}>{formatShortDate(row.source?.last_date)}</td>
                   <td className={`${cell} ${row.source?.is_stale ? "text-negative" : "text-muted-foreground"}`}>
-                    {row.source?.is_stale ? "Overdue" : formatDueDate(row.source?.next_due)}
+                    {row.source?.is_stale ? "Overdue" : formatScheduledDate(row.source?.next_due)}
                     {row.source?.route && ROUTE_NOTE[row.source.route] ? ` (${ROUTE_NOTE[row.source.route]})` : ""}
                   </td>
                 </tr>
@@ -281,24 +282,20 @@ function InputTable() {
                     {moves[weeks] ? signed(moves[weeks].index_change, 1) : "–"}
                   </td>
                 ))}
-                <td colSpan={2} />
+                <td />
+                <td className="hidden sm:table-cell" />
               </tr>
             </tbody>
           </table>
         </div>
         <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
-          Index points. Weekly refitting accounts for the remaining{" "}
-          {["1", "4", "13"].map((weeks) => signed(moves[weeks]?.refit ?? 0, 1)).join(", ")} points.
+          Index points.
+          {["1", "4", "13"].some((weeks) => Math.abs(moves[weeks]?.refit ?? 0) >= 0.05) &&
+            ` Weekly refitting accounts for the remaining ${["1", "4", "13"].map((weeks) => signed(moves[weeks]?.refit ?? 0, 1)).join(", ")}.`}
         </p>
       </section>
     </>
   );
-}
-
-function formatDueDate(date: string | null | undefined): string {
-  if (!date) return "–";
-  const [year, month, day] = date.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
 // ---------------------------------------------------------------------------
@@ -365,22 +362,20 @@ export default function GlciPage() {
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
           The Index
         </span>
-        <h1 className="mt-4 max-w-3xl font-serif text-3xl font-medium leading-[1.1] tracking-tight sm:text-4xl">
-          One number for global liquidity and credit.
-        </h1>
-        <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground">
-          The GLCI combines three weekly latent factors: central-bank liquidity (40%), private
-          credit growth (35%), and inverted funding stress (25%). Higher readings mean easier
-          conditions, and 100 is the long-run average. Loose and Tight compare the latest reading with
-          the past two years, so the index can be loose against recent history and still below
-          average overall.
-        </p>
-        <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
+            Is money easy or tight?
+          </h1>
           <RegimeStamp regime={g.regime} detail={`${ordinal(standing.weeks)} week`} />
-          <p className="font-serif text-[1.0625rem] leading-relaxed">
-            {standingSentence(g, standing)}
-          </p>
         </div>
+        <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed">
+          {standingSentence(g, standing)}
+        </p>
+        <p className="mt-3 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed text-muted-foreground">
+          The index combines central bank money (40%), private credit (35%) and calm in funding
+          markets (25%). Higher means easier. Loose and tight compare it with the past two years, so
+          it can be loose against recent history and still below its long-run average.
+        </p>
       </section>
 
       {/* The index chart */}
@@ -388,8 +383,8 @@ export default function GlciPage() {
       <ChartSection
         className="mt-8"
         title="Global Liquidity & Credit Index"
-        reading="Shaded bands mark the regime in force at the time; the index is scaled to mean 100, one band per 10 points."
-        source={`Composite of liquidity (40%), credit (35%) and inverted funding-stress (25%) factors. Weekly, through ${formatShortDate(g.date)}.`}
+        reading="Green bands were called loose at the time and red bands tight. 100 is the long-run average."
+        source={`Weekly, through ${formatShortDate(g.date)}.`}
         control={
           <RangeTabs
             value={chartRange}
@@ -401,105 +396,37 @@ export default function GlciPage() {
         <GlciChart data={g.data} periods={history.data?.periods} height={320} />
       </ChartSection>
 
-      {/* Pillar decomposition */}
-      <div className="rule mt-10" />
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">
-          What is driving the index
-        </h2>
-
-        {orderedPillars.length === 0 ? (
-          <p className="mt-4 font-serif text-[0.9375rem] italic text-muted-foreground">
-            The pillar breakdown is unavailable right now.
-          </p>
-        ) : (
-          <>
-            <div className="mt-4 max-w-2xl overflow-x-auto">
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">
-                      Pillar
-                    </th>
-                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
-                      Factor value
-                    </th>
-                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
-                      Weight
-                    </th>
-                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
-                      Raw contribution
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orderedPillars.map((pillar) => (
-                    <tr key={pillar.name} className="border-b border-border">
-                      <td className="py-2.5 pr-4">
-                        <span className="flex items-center gap-2">
-                          <PillarDot name={pillar.name} />
-                          {PILLAR_LABELS[pillar.name as PillarName] ?? pillar.name}
-                        </span>
-                      </td>
-                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
-                        {signed(pillar.value)}
-                      </td>
-                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
-                        {Math.round(pillar.weight * 100)}%
-                      </td>
-                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
-                        {signed(pillar.contribution)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
-              As of {formatShortDate(g.date)}. Factor values are post
-              sign-inversion (stress already enters inverted). Raw contribution
-              = value × weight; the three values add to the pre-normalization
-              composite, not to index points. A negative value is a drag.
-            </p>
-          </>
-        )}
-
-        {contributionRows.length === 0 ? (
-          <p className="mt-8 font-serif text-[0.9375rem] italic text-muted-foreground">
-            Pillar history is unavailable for this period.
-          </p>
-        ) : (
-          <ChartSection
-            className="mt-8"
-            title="Weighted pillar contributions"
-            reading="Each line is a pillar's factor value times its weight; together they sum to the raw composite before its final 100/10 rescaling."
-            source="Weighted latent factors, post sign-inversion. Raw composite units, weekly. Zero marks no contribution."
-          >
-            <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.6875rem] text-muted-foreground">
-              {PILLAR_ORDER.map((name) => (
-                <span key={name} className="flex items-center gap-1.5">
-                  <PillarDot name={name} />
-                  {PILLAR_LABELS[name]}
-                </span>
-              ))}
-            </div>
-            <PillarContributionChart rows={contributionRows} height={280} />
-          </ChartSection>
-        )}
-
-        {orderedPillars.length > 0 && (
-          <p className="mt-6 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
-            {attributionSentence(g.pillars)}
-          </p>
-        )}
-      </section>
-
       <InputTable />
+
+      {/* The three parts */}
+      <div className="rule mt-10" />
+      {contributionRows.length === 0 ? (
+        <p className="mt-8 font-serif text-[0.9375rem] italic text-muted-foreground">
+          The history of the three parts is unavailable for this period.
+        </p>
+      ) : (
+        <ChartSection
+          className="mt-8"
+          title="The three parts over time"
+          reading={attributionSentence(g.pillars)}
+          source="Each part times its weight, weekly. Above zero makes money easier than average."
+        >
+          <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.6875rem] text-muted-foreground">
+            {PILLAR_ORDER.map((name) => (
+              <span key={name} className="flex items-center gap-1.5">
+                <PillarDot name={name} />
+                {PILLAR_LABELS[name]}
+              </span>
+            ))}
+          </div>
+          <PillarContributionChart rows={contributionRows} height={280} />
+        </ChartSection>
+      )}
 
       {/* Regime history */}
       <div className="rule mt-10" />
       <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">Regime history</h2>
+        <h2 className="text-sm font-semibold tracking-tight">Loose, neutral and tight periods</h2>
         {history.error ? (
           <p className="mt-4 font-serif text-[0.9375rem] italic text-muted-foreground">
             The regime history is unavailable right now.
@@ -531,12 +458,60 @@ export default function GlciPage() {
       </section>
 
       {/* Methodology */}
-      <div className="rule mt-10" />
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">How it&apos;s built</h2>
-        <div className="mt-5 max-w-[70ch] space-y-6">
+      <section className="mt-12">
+        <Disclosure title="How the index is built" summary="The inputs, the weights, and what the labels mean.">
+        {orderedPillars.length > 0 && (
+          <div className="mb-8">
+            <div className="mt-4 max-w-2xl overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">
+                      Part
+                    </th>
+                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
+                      Reading
+                    </th>
+                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
+                      Weight
+                    </th>
+                    <th className="py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground">
+                      Contribution
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orderedPillars.map((pillar) => (
+                    <tr key={pillar.name} className="border-b border-border">
+                      <td className="py-2.5 pr-4">
+                        <span className="flex items-center gap-2">
+                          <PillarDot name={pillar.name} />
+                          {PILLAR_LABELS[pillar.name as PillarName] ?? pillar.name}
+                        </span>
+                      </td>
+                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
+                        {signed(pillar.value)}
+                      </td>
+                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
+                        {Math.round(pillar.weight * 100)}%
+                      </td>
+                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums">
+                        {signed(pillar.contribution)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 max-w-[90ch] font-mono text-[0.6875rem] text-muted-foreground/80">
+              As of {formatShortDate(g.date)}. Contribution is the reading times its weight. The three
+              add up to the index before it is rescaled to an average of 100.
+            </p>
+          </div>
+        )}
+        <div className="max-w-[70ch] space-y-6">
           <div>
-            <h3 className="text-sm font-semibold tracking-tight">The three pillars</h3>
+            <h3 className="text-sm font-semibold tracking-tight">The three parts</h3>
             <p className="mt-2 font-serif leading-relaxed">
               The liquidity pillar (40%) tracks Fed net liquidity, the ECB and Bank of Japan balance
               sheets, and US M2. The credit pillar (35%) tracks bank lending and BIS
@@ -589,6 +564,7 @@ export default function GlciPage() {
             </p>
           </div>
         </div>
+        </Disclosure>
       </section>
     </div>
   );

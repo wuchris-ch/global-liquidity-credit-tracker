@@ -10,7 +10,7 @@ A single primary user: a macro investor (the project owner) checking conditions 
 
 ## Product Purpose
 
-Track global liquidity and credit conditions and turn them into one actionable read: what regime are we in (Loose / Neutral / Tight), is it strengthening or fading, what is driving it, where price leadership is showing up (AI, crypto, gold, small caps, duration), and what has that reconstructed regime historically meant for risk assets. The pipeline computes the GLCI (a tri-pillar liquidity/credit/stress factor index), Fed net liquidity, USD credit stress, a liquidity-sensitive price-leadership scoreboard (the Flows page), and a weekly, next-bar backtest of reconstructed regime forward returns. Success: the user gets the regime read in under 30 seconds, sees what would invalidate it, and understands the data limitations before acting on it.
+Track global liquidity and credit conditions and turn them into one actionable read: what regime are we in (Loose / Neutral / Tight), is it strengthening or fading, what is driving it, where price leadership is showing up (AI, crypto, gold, small caps, duration), what the Fed is adding or draining, and what each regime has meant for risk assets. Zcash and Ethena get their own page. The pipeline computes the GLCI (a tri-pillar liquidity/credit/stress factor index), Fed net liquidity, USD credit stress, a price-leadership scoreboard (the Markets page), a Fed page with purchases and news, a Crypto page, and a weekly, next-bar backtest on point-in-time readings. Success: the user gets the regime read in under 30 seconds, sees what would invalidate it, and understands the data limitations before acting on it.
 
 ## Brand Personality
 

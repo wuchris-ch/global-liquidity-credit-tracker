@@ -45,11 +45,13 @@ with one directory per endpoint containing `index.json`:
 
 | Page | Endpoint |
 |------|----------|
-| Today / Index | `/api/glci/index.json`, `/api/glci/latest/index.json`, `/api/glci/pillars/index.json`, `/api/glci/trust/index.json` |
-| Flows | `/api/flows/index.json` |
-| Playbook (risk) | `/api/risk/index.json` |
-| Playbook (backtest) | `/api/backtest/track_record/index.json` |
-| Plumbing | `/api/indices/fed_net_liquidity/index.json` etc. |
+| Today, Index | `/api/glci/index.json`, `/api/glci/latest/index.json`, `/api/glci/pillars/index.json`, `/api/glci/trust/index.json`, `/api/glci/drivers/index.json`, `/api/glci/freshness/index.json` |
+| The Fed | `/api/fed/index.json` |
+| The Fed, money market charts | `/api/series/fed_net_liquidity_level/index.json` etc. |
+| Markets, what is leading | `/api/flows/index.json` |
+| Markets, what history says | `/api/backtest/track_record/index.json`, `/api/risk/index.json` |
+| Crypto | `/api/crypto/index.json` |
+| Explore | `/api/series/index.json`, `/api/series/{id}/index.json` |
 
 Note the backtest path: it is `/api/backtest/track_record/index.json`, not
 `/api/backtest/index.json` (which 404s).
@@ -62,7 +64,7 @@ Note the backtest path: it is `/api/backtest/track_record/index.json`, not
    dashboard and the Playbook backtest).
 3. `src/indicators/flows.py`: add to `FLOW_DESTINATIONS` (drives Flows).
 4. `scripts/update_data.py`: add to `asset_series`.
-5. `scripts/export_to_json.py` and `src/api/server.py`: add to `CATEGORY_MAP`.
+5. `src/series_catalog.py`: add to `GROUPS` so Explore lists it in the right place.
 6. Optional prose: `frontend/src/lib/flows-brief.ts` (`PROSE_NAMES`).
 
 The frontend renders asset lists dynamically, so no UI changes are needed.
@@ -77,6 +79,18 @@ python scripts/smoke.py
 # Live checks against the published gh-pages JSON
 python scripts/smoke.py --live
 ```
+
+### Backup sources and last good copies
+
+A series can list `fallbacks` in `config/series.yml`. They are tried in order when
+the primary source fails. If every route fails, the pipeline uses the last good
+copy from `SOURCE_CACHE_DIR`, which the workflow keeps between runs with
+`actions/cache`. A copy is used only while the next release is not overdue. The
+Index page shows which inputs came from a backup or a saved copy.
+
+The Fed and Crypto pages are optional. If either cannot be computed, the workflow
+republishes its last version. Losing a small coin-specific source, such as
+ZecHub, drops only that section.
 
 The pipeline aborts before publishing if any production-critical series fails
 to fetch, so a bad upstream day leaves the last good publish intact. Asset

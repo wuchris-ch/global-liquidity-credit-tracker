@@ -2,6 +2,8 @@
 import type { CoinView, CryptoResponse, DriversResponse, RegimeGap } from "@/lib/api";
 import { signed } from "@/lib/brief";
 
+type DriverInput = DriversResponse["windows"][string]["inputs"][number];
+
 /** "+$42B" from a value in billions. */
 export function flowDollars(billions: number): string {
   const size = Math.abs(billions);
@@ -20,18 +22,36 @@ function list(items: string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
+/** "lower stock volatility (VIX)". Stress inputs lift the index by falling. */
+function driverName(item: DriverInput): string {
+  const label = item.label.replace(/^(Stock|Bank funding)/, (word) => word.toLowerCase());
+  if (item.pillar !== "stress") return label;
+  return `${item.points > 0 ? "lower" : "higher"} ${label}`;
+}
+
+/** The short answer to "What is driving it?" */
+export function driverAnswer(drivers: DriversResponse | undefined): string | null {
+  const window = drivers?.windows["4"];
+  if (!window) return null;
+  if (Math.abs(window.index_change) < 0.5) return "Little has changed in four weeks.";
+  const up = window.index_change > 0;
+  const lead = [...window.inputs].sort((a, b) => (up ? b.points - a.points : a.points - b.points))[0];
+  const share = lead.points / window.index_change;
+  return `${share >= 0.5 ? "Mostly" : "Led by"} ${driverName(lead)}.`;
+}
+
 /** Name the inputs behind the index's four-week move. */
-export function driversSentence(drivers: DriversResponse | undefined, weeks = "4"): string | null {
-  const window = drivers?.windows[weeks];
+export function driversSentence(drivers: DriversResponse | undefined): string | null {
+  const window = drivers?.windows["4"];
   if (!window) return null;
   const up = window.inputs.filter((item) => item.points >= 0.5).slice(0, 2);
   const down = window.inputs.filter((item) => item.points <= -0.5).slice(0, 2);
-  const name = (item: { label: string; points: number }) => `${item.label} (${signed(item.points, 1)})`;
+  const name = (item: DriverInput) => `${driverName(item)} at ${signed(item.points, 1)}`;
   const move = Math.abs(window.index_change);
   const lead =
     move < 0.5
-      ? `The index is little changed over ${weeks} weeks.`
-      : `The index ${window.index_change > 0 ? "rose" : "fell"} ${move.toFixed(1)} points over ${weeks} weeks.`;
+      ? "The index is little changed over four weeks."
+      : `The index ${window.index_change > 0 ? "rose" : "fell"} ${move.toFixed(1)} points over four weeks.`;
   const parts = [lead];
   if (up.length) parts.push(`The biggest lift came from ${list(up.map(name))}.`);
   if (down.length) parts.push(`The biggest drag came from ${list(down.map(name))}.`);
@@ -41,15 +61,19 @@ export function driversSentence(drivers: DriversResponse | undefined, weeks = "4
 export function evidenceLabel(gap: Pick<RegimeGap, "supported" | "q_value" | "p_value">): string {
   if (gap.p_value == null || gap.q_value == null) return "Too little data";
   if (gap.supported) return "Holds up";
-  return gap.q_value <= 0.25 ? "Close, not proven" : "No evidence";
+  return gap.q_value <= 0.25 ? "Just misses" : "No evidence";
+}
+
+function move(change: number): string {
+  return `${change >= 0 ? "up" : "down"} ${Math.abs(change * 100).toFixed(0)}%`;
 }
 
 export function coinSentences(coin: CoinView): string[] {
   const sentences: string[] = [];
-  const quarter = coin.returns["13"];
-  if (quarter != null) {
+  const { "1": week, "13": quarter } = coin.returns;
+  if (week != null && quarter != null) {
     sentences.push(
-      `${coin.name} is ${quarter >= 0 ? "up" : "down"} ${Math.abs(quarter * 100).toFixed(0)}% over 13 weeks and sits ${Math.abs(coin.drawdown * 100).toFixed(0)}% below its peak.`
+      `${coin.name} is ${move(week)} this week and ${move(quarter)} over 13 weeks. It sits ${Math.abs(coin.drawdown * 100).toFixed(0)}% below its peak.`
     );
   }
   const split = coin.bitcoin;
@@ -68,6 +92,39 @@ export function coinSentences(coin: CoinView): string[] {
   return sentences;
 }
 
+/** Whether private use of Zcash is growing, and whether the price agrees. */
+export function shieldedSentence(
+  shielded: NonNullable<CryptoResponse["zcash"]["shielded"]>,
+  priceChange: number | undefined
+): string {
+  const year = shielded.change_52w;
+  const holding = `Private addresses hold ${(shielded.coins / 1e6).toFixed(2)} million ZEC, ${(shielded.share * 100).toFixed(0)}% of all coins.`;
+  const trend =
+    Math.abs(year) < 0.01
+      ? "That is unchanged from a year ago."
+      : `That is ${move(year)} from a year ago.`;
+  if (priceChange == null || Math.abs(priceChange) < 0.1) return `${holding} ${trend}`;
+  const reading =
+    priceChange > 0
+      ? year > 0.01
+        ? "Price and private use have risen together."
+        : `The price is ${move(priceChange)} over the same year, so the rally has not come with more private use.`
+      : year > 0.01
+        ? "Private use has grown while the price fell."
+        : "Price and private use have both slipped.";
+  return `${holding} ${trend} ${reading}`;
+}
+
+export function ethenaRevenueSentence(
+  revenue: NonNullable<CryptoResponse["ethena"]["revenue"]>
+): string {
+  const millions = (value: number) => `$${(value / 1e6).toFixed(1)} million`;
+  const change = revenue.kept_previous_30d ? revenue.kept_30d / revenue.kept_previous_30d - 1 : null;
+  return `Ethena collected ${millions(revenue.fees_30d)} in fees over 30 days and kept ${millions(revenue.kept_30d)} after paying holders${
+    change == null ? "" : `, ${move(change)} from the 30 days before`
+  }. What it keeps is the part that can benefit ENA.`;
+}
+
 export function ethenaSentence(ethena: CryptoResponse["ethena"]): string {
   const { usde } = ethena;
   const trend =
@@ -82,7 +139,10 @@ export function ethenaSentence(ethena: CryptoResponse["ethena"]): string {
   return `USDe supply is ${trend} at $${usde.billions.toFixed(1)} billion, ${Math.abs(usde.from_peak * 100).toFixed(0)}% below its peak. Staked USDe yields ${ethena.yield_30d.toFixed(1)}% against ${ethena.bill_rate.toFixed(1)}% on Treasury bills. ${reading}`;
 }
 
-export function stablecoinSentence(supply: CryptoResponse["stablecoins"]): string {
+export function stablecoinSentence(
+  supply: CryptoResponse["stablecoins"],
+  withMeaning = true
+): string {
   const change = supply.change_13w;
   const verb = Math.abs(change) < 0.01 ? "is flat" : change > 0 ? "grew" : "shrank";
   const amount = Math.abs(change) < 0.01 ? "" : ` ${Math.abs(change * 100).toFixed(1)}%`;
@@ -92,5 +152,5 @@ export function stablecoinSentence(supply: CryptoResponse["stablecoins"]): strin
       : change > 0
         ? "New dollars are entering crypto."
         : "Dollars are leaving crypto.";
-  return `Dollar stablecoin supply ${verb}${amount} over 13 weeks to $${supply.billions.toFixed(0)} billion. ${meaning}`;
+  return `Dollar stablecoin supply ${verb}${amount} over 13 weeks to $${supply.billions.toFixed(0)} billion.${withMeaning ? ` ${meaning}` : ""}`;
 }

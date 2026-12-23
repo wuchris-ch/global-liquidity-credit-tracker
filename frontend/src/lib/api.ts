@@ -211,13 +211,15 @@ export interface FedWatchResponse {
     changes: { before: string | null; after: string | null }[];
     unchanged: number;
   } | null;
-  signals: {
-    labels: Record<string, string>;
-    tests: number;
-    alpha: number;
-    history_start: string;
-    results: (RegimeGap & { signal: string; asset_id: string; asset: string; horizon: number })[];
-  };
+  signals: SignalTests;
+}
+
+export interface SignalTests {
+  labels: Record<string, string>;
+  tests: number;
+  alpha: number;
+  history_start: string;
+  results: (RegimeGap & { signal: string; asset_id: string; asset: string; horizon: number })[];
 }
 
 interface SupplyView {
@@ -253,7 +255,7 @@ export interface CoinView {
     bitcoin_implied_13w: number;
     own_move_13w: number;
   } | null;
-  correlation_13w: { net_liquidity: Correlation; stablecoins: Correlation; glci: Correlation };
+  correlation_13w: Record<"net_liquidity" | "stablecoins" | "glci" | "shielded", Correlation>;
   data: DataPoint[];
 }
 
@@ -261,12 +263,36 @@ export interface CryptoResponse {
   computed_at: string;
   assets: CoinView[];
   stablecoins: SupplyView;
+  signals: SignalTests;
+  zcash: {
+    /** Null when the on-chain source could not be read. */
+    shielded: {
+      date: string;
+      coins: number;
+      share: number;
+      share_year_ago: number;
+      change_4w: number;
+      change_13w: number;
+      change_52w: number;
+      peak_coins: number;
+      peak_date: string;
+      data: DataPoint[];
+    } | null;
+  };
   ethena: {
     usde: SupplyView;
     yield_30d: number;
     bill_rate: number;
     yield_over_bills: number;
     price_supply_correlation: Correlation;
+    revenue: {
+      date: string;
+      fees_30d: number;
+      fees_previous_30d: number;
+      kept_30d: number;
+      kept_previous_30d: number;
+      kept_1y: number;
+    } | null;
   };
 }
 

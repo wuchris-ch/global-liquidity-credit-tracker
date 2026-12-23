@@ -10,9 +10,11 @@ import type { CoinView, RegimeGap } from "@/lib/api";
 import { formatShortDate } from "@/lib/data-status";
 import {
   coinSentences,
+  ethenaRevenueSentence,
   ethenaSentence,
   evidenceLabel,
   percent,
+  shieldedSentence,
   stablecoinSentence,
 } from "@/lib/insights";
 import { signed } from "@/lib/brief";
@@ -27,6 +29,7 @@ const LINKS = [
   { key: "net_liquidity", label: "Fed net liquidity" },
   { key: "stablecoins", label: "Stablecoin supply" },
   { key: "glci", label: "The liquidity index" },
+  { key: "shielded", label: "Shielded Zcash" },
 ] as const;
 
 function price(value: number): string {
@@ -44,7 +47,15 @@ interface TestRow extends RegimeGap {
   signal: string;
 }
 
-function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
+function CoinSection({
+  coin,
+  tests,
+  children,
+}: {
+  coin: CoinView;
+  tests: TestRow[];
+  children?: React.ReactNode;
+}) {
   return (
     <section className="mt-8">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -73,7 +84,7 @@ function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
         <div className="lg:col-span-6">
           <ChartSection
             title={`${coin.name} price`}
-            source={`Yahoo Finance, weekly closes. First price ${formatShortDate(coin.history_start)}.`}
+            source={`Yahoo Finance, weekly closes and the latest price. Trading since ${formatShortDate(coin.history_start)}.`}
           >
             <PaperLineChart
               data={coin.data}
@@ -85,12 +96,14 @@ function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-12">
+      {children}
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h3 className="text-sm font-semibold tracking-tight">What it has moved with</h3>
           <table className="mt-3 w-full border-collapse text-sm">
             <tbody>
-              {LINKS.map(({ key, label }) => {
+              {LINKS.filter(({ key }) => key !== "shielded" || coin.id === "zcash_price").map(({ key, label }) => {
                 const link = coin.correlation_13w[key];
                 return (
                   <tr key={key} className="border-b border-border">
@@ -112,12 +125,12 @@ function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
           </p>
         </div>
         <div className="lg:col-span-6">
-          <h3 className="text-sm font-semibold tracking-tight">Has liquidity predicted it?</h3>
+          <h3 className="text-sm font-semibold tracking-tight">Has anything predicted it?</h3>
           {!coin.enough_history_to_test || tests.length === 0 ? (
             <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed">
               {coin.enough_history_to_test
                 ? "Test results are unavailable right now."
-                : `Not testable yet. ${coin.name} began trading in ${formatShortDate(coin.history_start)}, which covers too few liquidity cycles.`}
+                : `Not testable yet. ${coin.name} began trading on ${formatShortDate(coin.history_start)}, which covers too few liquidity cycles.`}
             </p>
           ) : (
             <>
@@ -140,7 +153,7 @@ function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
                       <td className="py-2.5 pl-3 text-right font-mono tabular-nums">
                         {percent(test.mean_tight)}
                       </td>
-                      <td className="py-2.5 pl-3 text-right text-muted-foreground">
+                      <td className="whitespace-nowrap py-2.5 pl-3 text-right text-muted-foreground">
                         {evidenceLabel(test)}
                       </td>
                     </tr>
@@ -150,7 +163,7 @@ function CoinSection({ coin, tests }: { coin: CoinView; tests: TestRow[] }) {
               <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
                 Averages are pulled up by a few very large rallies.{" "}
                 <Link href="/fed" className="underline underline-offset-4">
-                  How the test works
+                  How the tests work
                 </Link>
               </p>
             </>
@@ -183,9 +196,11 @@ export default function CryptoPage() {
   }
 
   const testsFor = (id: string): TestRow[] => {
-    const rows: TestRow[] = (fed.data?.signals.results ?? [])
-      .filter((row) => row.asset_id === id && row.horizon === 13 && row.gap != null)
-      .map((row) => ({ ...row, signal: fed.data?.signals.labels[row.signal] ?? row.signal }));
+    const rows: TestRow[] = [data.signals, fed.data?.signals].flatMap((tests) =>
+      (tests?.results ?? [])
+        .filter((row) => row.asset_id === id && row.horizon === 13 && row.gap != null)
+        .map((row) => ({ ...row, signal: tests?.labels[row.signal] ?? row.signal }))
+    );
     const index = backtest.data?.assets.find((asset) => asset.id === id)?.regime_gaps?.["13"];
     return index?.gap != null ? [{ ...index, signal: "The liquidity index" }, ...rows] : rows;
   };
@@ -207,21 +222,47 @@ export default function CryptoPage() {
           {headline}
         </h1>
         <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground">
-          {stablecoinSentence(data.stablecoins)} {fed.data?.brief.headline}
+          {stablecoinSentence(data.stablecoins, false)} {fed.data?.brief.headline}
         </p>
       </section>
 
       {data.assets.map((coin) => (
         <div key={coin.id}>
           <div className="rule mt-10" />
-          <CoinSection coin={coin} tests={testsFor(coin.id)} />
+          <CoinSection coin={coin} tests={testsFor(coin.id)}>
+          {coin.id === "zcash_price" && data.zcash.shielded && (
+            <div className="mt-10 grid gap-10 lg:grid-cols-2">
+              <div>
+                <h3 className="text-sm font-semibold tracking-tight">Is Zcash being used privately?</h3>
+                <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed">
+                  {shieldedSentence(data.zcash.shielded, coin.returns["52"])}
+                </p>
+              </div>
+              <ChartSection
+                title="Share of all Zcash in private addresses"
+                source={`ZecHub, weekly. Data through ${formatShortDate(data.zcash.shielded.date)}.`}
+              >
+                <PaperLineChart
+                  data={data.zcash.shielded.data}
+                  lines={[{ key: "value", name: "Shielded", color: "var(--primary)" }]}
+                  format={(value) => `${value.toFixed(0)}%`}
+                  height={220}
+                />
+              </ChartSection>
+            </div>
+          )}
           {coin.id === "ena_price" && (
             <div className="mt-10 grid gap-10 lg:grid-cols-2">
               <div>
-                <h3 className="text-sm font-semibold tracking-tight">The USDe engine</h3>
+                <h3 className="text-sm font-semibold tracking-tight">What is behind ENA?</h3>
                 <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed">
                   {ethenaSentence(data.ethena)}
                 </p>
+                {data.ethena.revenue && (
+                  <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed">
+                    {ethenaRevenueSentence(data.ethena.revenue)}
+                  </p>
+                )}
                 {data.ethena.price_supply_correlation && (
                   <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed">
                     ENA&apos;s four-week moves have a {signed(data.ethena.price_supply_correlation.value)}{" "}
@@ -229,7 +270,7 @@ export default function CryptoPage() {
                   </p>
                 )}
               </div>
-              <ChartSection title="USDe supply" source="DefiLlama, weekly, billions of dollars.">
+              <ChartSection title="Supply of USDe, the Ethena dollar" source="DefiLlama, weekly, billions of dollars.">
                 <PaperLineChart
                   data={data.ethena.usde.data}
                   lines={[{ key: "value", name: "USDe", color: "var(--primary)" }]}
@@ -239,6 +280,7 @@ export default function CryptoPage() {
               </ChartSection>
             </div>
           )}
+          </CoinSection>
         </div>
       ))}
 

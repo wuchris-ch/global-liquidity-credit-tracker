@@ -243,6 +243,17 @@ def main():
             series_id,
         )
 
+    # Explorer extras. Losing one of these small sources must not stop the update.
+    for series_id in ("stablecoin_supply", "usde_supply", "susde_yield", "zcash_shielded_supply"):
+        try:
+            storage.append_raw(
+                fetcher.fetch_series(series_id),
+                get_series_config(series_id)["source"],
+                series_id,
+            )
+        except Exception as exc:
+            print(f"::warning::{series_id} was not updated: {exc}")
+
     # Fed and crypto pages keep their last published version if these fail.
     for name, compute in (("Fed watch", compute_fed_watch), ("Crypto", compute_crypto)):
         try:

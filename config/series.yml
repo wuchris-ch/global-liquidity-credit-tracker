@@ -31,6 +31,7 @@ series:
     availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Fed total assets"
     description: "Federal Reserve Total Assets"
 
   fed_treasury_general_account:
@@ -41,6 +42,7 @@ series:
     availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Treasury cash account"
     description: "Treasury General Account at Fed"
 
   fed_reverse_repo:
@@ -51,6 +53,7 @@ series:
     availability_lag_days: 0
     type: stock
     unit: billions_usd
+    label: "Overnight reverse repo"
     description: "Overnight Reverse Repurchase Agreements"
 
   fed_reserve_balances:
@@ -61,6 +64,7 @@ series:
     availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Bank reserves at the Fed"
     description: "Reserve Balances with Federal Reserve Banks"
 
   fed_net_liquidity_level:
@@ -270,6 +274,7 @@ series:
     frequency: daily
     type: rate
     unit: percent
+    label: "Overnight repo rate (SOFR)"
     description: "Secured Overnight Financing Rate"
 
   fed_funds_rate:
@@ -279,6 +284,7 @@ series:
     frequency: daily
     type: rate
     unit: percent
+    label: "Fed funds rate"
     description: "Effective Federal Funds Rate"
 
   euro_short_term_rate:
@@ -351,6 +357,7 @@ series:
     frequency: daily
     type: spread
     unit: percent
+    label: "High-yield bond spread"
     description: "ICE BofA US High Yield Index Option-Adjusted Spread"
 
   ice_bofa_us_ig_spread:
@@ -360,6 +367,7 @@ series:
     frequency: daily
     type: spread
     unit: percent
+    label: "Investment-grade bond spread"
     description: "ICE BofA US Corporate Index Option-Adjusted Spread"
 
   treasury_3m:
@@ -680,6 +688,7 @@ series:
     frequency: daily
     type: price
     unit: index
+    label: "S&P 500"
     description: "S&P 500 Index"
 
   gold_price:
@@ -690,6 +699,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Gold (GLD)"
     description: "Gold ETF (GLD)"
 
   russell2000_price:
@@ -700,6 +710,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Small caps (IWM)"
     description: "Russell 2000 ETF (IWM)"
 
   silver_price:
@@ -710,6 +721,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Silver (SLV)"
     description: "Silver ETF (SLV)"
 
   # Crypto prices come from FRED's Coinbase series rather than Yahoo so the
@@ -721,6 +733,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Bitcoin"
     description: "Bitcoin Price (USD, Coinbase)"
 
   ethereum_price:
@@ -730,6 +743,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Ethereum"
     description: "Ethereum Price (USD, Coinbase)"
 
   # FRED has no Coinbase ZEC series, so Zcash comes from Yahoo like the ETFs.
@@ -741,6 +755,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Zcash"
     description: "Zcash Price (USD)"
 
   ena_price:
@@ -751,6 +766,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Ethena (ENA)"
     description: "Ethena (ENA-USD)"
 
   stablecoin_supply:
@@ -783,6 +799,49 @@ series:
     label: "Staked USDe yield"
     description: "Ethena Staked USDe Yield"
 
+  ethena_fees:
+    source: defillama
+    source_id: "fees:ethena"
+    country: Global
+    frequency: daily
+    type: flow
+    unit: usd
+    publish: false
+    label: "Ethena protocol fees"
+    description: "Ethena Protocol Fees"
+
+  ethena_revenue:
+    source: defillama
+    source_id: "revenue:ethena"
+    country: Global
+    frequency: daily
+    type: flow
+    unit: usd
+    publish: false
+    label: "Ethena retained revenue"
+    description: "Ethena Protocol Revenue"
+
+  zcash_shielded_supply:
+    source: zechub
+    source_id: shielded_supply
+    country: Global
+    frequency: daily
+    type: stock
+    unit: zec
+    label: "Shielded Zcash"
+    description: "Zcash Held in Shielded Addresses"
+
+  zcash_total_supply:
+    source: zechub
+    source_id: total_supply
+    country: Global
+    frequency: daily
+    type: stock
+    unit: zec
+    publish: false
+    label: "Zcash supply"
+    description: "Zcash Total Supply"
+
   long_bond_price:
     source: yfinance
     source_id: TLT
@@ -791,6 +850,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Long Treasuries (TLT)"
     description: "20+ Year Treasury Bond ETF (TLT)"
 
   # ===================
@@ -804,6 +864,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Semiconductors (SMH)"
     description: "Semiconductor ETF (SMH), AI-hardware proxy"
 
   nasdaq100:
@@ -813,6 +874,7 @@ series:
     frequency: daily
     type: price
     unit: index
+    label: "Nasdaq 100"
     description: "Nasdaq-100 Index"
 
 # ===================
@@ -823,15 +885,10 @@ indices:
     description: "Fed Net Liquidity = Total Assets - TGA - Reverse Repo"
     frequency: weekly
     components:
-      - series: fed_total_assets
+      # Built as a series so every part is read on the same Wednesday.
+      - series: fed_net_liquidity_level
         operation: add
         weight: 1.0
-      - series: fed_treasury_general_account
-        operation: subtract
-        weight: 1.0
-      - series: fed_reverse_repo
-        operation: subtract
-        weight: 1000.0  # Convert billions to millions
 
   usd_funding_stress:
     name: "USD Credit Stress"

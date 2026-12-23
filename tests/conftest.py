@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.etl.fetcher import DataFetcher  # noqa: E402
+
 
 class StubFetcher:
     """In-memory stand-in for DataFetcher; serves pre-built DataFrames."""
@@ -39,6 +41,18 @@ class StubFetcher:
             except ValueError:
                 pass
         return out
+
+
+class SourceStubFetcher(DataFetcher):
+    """The real fetcher with only the provider call replaced."""
+
+    def __init__(self, frames: dict[str, pd.DataFrame]) -> None:
+        super().__init__()
+        self.cache = None
+        self.frames = frames
+
+    def _fetch_routes(self, series_id, *args, **kwargs):
+        return self.frames[series_id].copy(), {}
 
 
 class StubStorage:

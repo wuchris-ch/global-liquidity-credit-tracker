@@ -5,7 +5,7 @@ import pytest
 
 from src.indicators.aggregator import Aggregator
 from src.config import get_index_config
-from conftest import StubFetcher, make_series
+from conftest import SourceStubFetcher, StubFetcher, make_series
 
 
 @pytest.fixture
@@ -13,14 +13,14 @@ def net_liquidity_world(weekly_dates):
     """Synthetic Fed balance sheet components with known values.
 
     Units mirror production: assets/TGA in millions, RRP in billions
-    (the index config multiplies RRP by 1000 to convert).
+    (the series config multiplies RRP by 1000 to convert).
     """
     n = len(weekly_dates)
     assets = np.linspace(8_000_000, 8_500_000, n)   # millions USD
     tga = np.full(n, 700_000.0)                     # millions USD
     rrp = np.full(n, 500.0)                         # billions USD
 
-    fetcher = StubFetcher({
+    fetcher = SourceStubFetcher({
         "fed_total_assets": make_series(weekly_dates, assets),
         "fed_treasury_general_account": make_series(weekly_dates, tga),
         "fed_reverse_repo": make_series(weekly_dates, rrp),
@@ -39,6 +39,16 @@ class TestFedNetLiquidity:
         assert not df.empty
         assert df["value"].iloc[-1] == pytest.approx(expected_latest)
         assert (df["index_id"] == "fed_net_liquidity").all()
+
+    def test_reverse_repo_is_read_on_the_balance_sheet_date(self, net_liquidity_world):
+        fetcher, expected_latest = net_liquidity_world
+        rrp = fetcher.frames["fed_reverse_repo"]
+        later = rrp.iloc[-1:].assign(date=rrp["date"].iloc[-1] + pd.Timedelta(days=1), value=0.0)
+        fetcher.frames["fed_reverse_repo"] = pd.concat([rrp, later], ignore_index=True)
+
+        df = Aggregator(fetcher=fetcher).compute_index("fed_net_liquidity")
+
+        assert df["value"].iloc[-1] == pytest.approx(expected_latest)
 
     def test_output_is_weekly(self, net_liquidity_world):
         fetcher, _ = net_liquidity_world

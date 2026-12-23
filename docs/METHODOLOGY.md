@@ -14,21 +14,31 @@ covered by the test suite in `tests/`.
 
 ## 1. Fed Net Liquidity
 
-**Code:** [`src/indicators/aggregator.py`](../src/indicators/aggregator.py) (`_compute_arithmetic`), config in [`config/series.yml`](../config/series.yml)
+**Code:** `_fetch_derived` in [`src/etl/fetcher.py`](../src/etl/fetcher.py), configured as `fed_net_liquidity_level` in [`config/series.yml`](../config/series.yml)
 
 ```
-NetLiquidity_t = WALCL_t − WTREGEN_t − 1000 · RRPONTSYD_t
+NetLiquidity_t = WALCL_t − WDTGAL_t − 1000 · RRPONTSYD_t
 ```
 
 | Term | FRED ID | Unit |
 |------|---------|------|
-| Fed Total Assets | WALCL | millions USD |
-| Treasury General Account | WTREGEN | millions USD |
-| Overnight Reverse Repo | RRPONTSYD | **billions** USD (hence the ×1000) |
+| Fed Total Assets | WALCL | millions USD, Wednesday level |
+| Treasury General Account | WDTGAL | millions USD, Wednesday level |
+| Overnight Reverse Repo | RRPONTSYD | **billions** USD (hence the ×1000), same Wednesday |
 
-All components are resampled to weekly (Friday, last observation) and
-inner-joined before the subtraction. The ×1000 unit conversion is asserted by
-`tests/test_config_integrity.py::test_fed_net_liquidity_unit_conversion`.
+Every part is read on the Wednesday of the Fed's balance sheet. WTREGEN is a
+weekly average, and subtracting it from a Wednesday level misstated net
+liquidity by up to $216 billion. The index, the Fed page, the charts and the
+`fed_net_liquidity` endpoint all use this one series. Asserted by
+`test_fed_net_liquidity_unit_conversion`,
+`test_every_page_shares_one_net_liquidity` and
+`test_reverse_repo_is_read_on_the_balance_sheet_date`.
+
+Because this is an identity, each change splits exactly into money the Fed
+added or withdrew (bills, notes and bonds, mortgage securities, lending, other
+assets) and cash that moved between the Treasury account, reverse repo and bank
+reserves. [`src/indicators/fed_watch.py`](../src/indicators/fed_watch.py)
+publishes that split over 1, 4, 13 and 52 weeks.
 
 ## 2. USD Credit Stress
 
@@ -54,6 +64,18 @@ or the GLCI stress pillar.
 
 The GLCI is a tri-pillar latent-factor composite computed at weekly frequency.
 
+| Pillar | Weight | Inputs |
+|--------|--------|--------|
+| Liquidity | 40% | Fed net liquidity, ECB assets, Bank of Japan assets, US M2 |
+| Credit | 35% | US bank credit, bank loans, consumer credit, commercial paper, BIS private credit for the US, euro area, China and Japan |
+| Stress, inverted | 25% | Baa and Aaa corporate spreads over the 10-year Treasury, financial commercial paper over Treasury bills, VIX |
+
+FRED serves only three rolling years of the ICE BofA spreads, which had limited
+the index to about 137 weeks. The Moody's spreads go back decades, so the index
+now runs from December 2005. NFCI is left out because it is the benchmark in
+the backtest. Policy rates are left out because they describe the price of
+money rather than stress.
+
 ### 3.1 Pillar construction
 
 For each pillar *p* ∈ {liquidity, credit, stress}:
@@ -61,8 +83,7 @@ For each pillar *p* ∈ {liquidity, credit, stress}:
 1. **Feature matrix.** Each component series is resampled to weekly,
    transformed per the pillar config (z-score with 104-week window and/or
    52-week growth rate), and component-sign-adjusted so its expected loading
-   is positive (e.g. reverse repo enters the liquidity pillar with sign -1
-   because it drains liquidity). A pillar-level economic sign is applied only
+   is positive (every liquidity input enters with sign +1). A pillar-level economic sign is applied only
    after factor extraction.
 2. **Factor extraction.** The production `method="auto"` path uses a
    one-factor, sign-constrained PCA model. The first principal component
@@ -87,14 +108,12 @@ first-of-period source labels, including FRED monthly labels, from making an
 end-of-period value appear early. It establishes the earliest possible
 availability, not the source's actual historical release timestamp.
 
-A configured `availability_lag_days` then moves an observation onto a more
-conservative release clock before weekly resampling. BIS quarterly credit uses
-a 90-calendar-day lag, so a quarter-end value cannot affect a signal during the
-quarter it describes. Annual World Bank credit-to-GDP series remain available
-for contextual exploration but are not predictive GLCI inputs because the
-pipeline does not yet retain their historical releases. Critical FRED inputs
-may also declare a `source_contract`; a title, unit, or frequency mismatch
-fails the fetch rather than silently accepting a semantically different series.
+A configured `availability_lag_days` then moves an observation onto its release
+clock. The lags are measured from FRED's release archive, for example 9 days for
+bank credit, 38 for consumer credit and 165 for BIS credit. Annual World Bank
+credit-to-GDP series remain available for context but are not GLCI inputs.
+Critical FRED inputs may also declare a `source_contract`; a title, unit, or
+frequency mismatch fails the fetch.
 W-FRI labels are emitted only after the Friday period is complete. A pipeline
 run on Friday uses the prior Friday; the new Friday becomes eligible on
 Saturday, preventing a Thursday observation from acquiring a future close date.
@@ -109,9 +128,8 @@ These are fixed policy weights, not weights calibrated or optimized against
 asset returns. Requests for dynamic weight optimization are rejected rather
 than silently ignored.
 
-The stress pillar uses HY OAS, IG OAS, SOFR, the effective federal funds rate,
-VIX, and NFCI. The stress factor enters **inverted** (pillar sign -1: higher
-stress lowers the index). The composite is then normalized to mean 100, stdev
+The stress factor enters **inverted** (pillar sign -1: higher stress lowers the
+index). The composite is then normalized to mean 100, stdev
 10:
 
 ```
@@ -130,13 +148,18 @@ source-level loading shares.
 
 ### 3.3 Regime classification
 
-A rolling z-score of the composite (104-week window) is bucketed:
+A rolling z-score of the composite (104-week window) sets the label. A label
+starts beyond one standard deviation and ends only once the reading falls back
+inside half of one:
 
 ```
-z_t < −1   →  tight  (−1)
-−1 ≤ z_t ≤ 1 →  neutral (0)
-z_t > +1   →  loose  (+1)
+enter tight when z_t < −1, leave when z_t ≥ −0.5
+enter loose when z_t > +1, leave when z_t ≤ +0.5
+otherwise neutral
 ```
+
+The wider exit stops the label from flipping on small moves. The median spell
+lengthened from three weeks to eight.
 
 Rows without a finite z-score, including the rolling-window burn-in, remain
 unclassified rather than being treated as neutral observations.
@@ -147,19 +170,32 @@ score based on distance to the nearest threshold and the z-score trend
 [`src/indicators/transforms.py`](../src/indicators/transforms.py)). Despite the
 legacy field name `prob_regime_change`, this is not a calibrated probability.
 
-### 3.4 Historical reconstruction and publication snapshots
+### 3.4 Real-time history
 
-The displayed GLCI history is recomputed using the latest available source
-values and the current factor estimate. The project does not retain historical
-FRED, BIS, or World Bank release vintages for the period before publication
-snapshots were introduced. Consequently, the historical series is a
-**current-vintage reconstruction**, not a point-in-time record of signals that
-were available to an investor on each date.
+**Code:** [`src/indicators/realtime.py`](../src/indicators/realtime.py),
+[`src/etl/vintages.py`](../src/etl/vintages.py)
 
-Each scheduled computation now appends the latest published state to a signal
-snapshot ledger, keyed by both computation time and signal date. Those records
-preserve future revisions and live decisions without rewriting earlier
-snapshots. They do not retroactively create missing source vintages.
+Each past reading is rebuilt from what was knowable on that Friday:
+
+1. FRED's release archive (ALFRED) supplies the value of each input as published
+   by that date, so later revisions are invisible.
+2. Where the archive starts later than the series, which affects older ECB, Bank
+   of Japan and BIS data, the usual publication delay is assumed. Against the
+   true archive since September 2018 that assumption gives a 0.9994 correlation
+   and the same label in 98.4% of weeks.
+3. The factor model is refitted each week on earlier weeks only, after a
+   104-week minimum.
+
+Labels built this way match labels built with hindsight only 73% of the time,
+which is why the backtest uses the real-time history.
+
+[`src/indicators/drivers.py`](../src/indicators/drivers.py) splits each change in
+the index exactly across its inputs. Any remainder comes from the weekly refit
+and is published as `refit`.
+
+Each scheduled computation also appends the published state to a snapshot
+ledger, keyed by computation time and signal date. Records carry a
+`model_version`, and only records from the current model are scored.
 
 ## 4. Risk by Regime
 
@@ -188,10 +224,10 @@ than being reported as zero. The Sharpe calculation has an epsilon guard
 (σ < 1e-12 → 0) so constant series do not produce astronomically large ratios
 (`tests/test_risk_metrics.py::test_zero_volatility_returns_zero`).
 
-Assets: S&P 500, Nasdaq 100, Semiconductors (SMH), Russell 2000 (IWM),
-Gold (GLD), Silver (SLV), Bitcoin, Ethereum, Zcash, Long Bonds (TLT).
+Assets: S&P 500, Nasdaq 100, Semiconductors (SMH), small caps (IWM),
+Gold (GLD), Silver (SLV), Bitcoin, Ethereum, Zcash, Ethena, long Treasuries (TLT).
 Bitcoin and Ethereum prices come from FRED's Coinbase series (CBBTCUSD,
-CBETHUSD); Zcash comes from Yahoo Finance (ZEC-USD).
+CBETHUSD); Zcash and Ethena come from Yahoo Finance (ZEC-USD, ENA-USD).
 
 ## 5. Track Record backtest
 
@@ -201,9 +237,9 @@ Tests whether the GLCI regime has predictive value for forward returns,
 against an NFCI-based classifier (inverted to match orientation) and the
 unconditional base rate.
 
-### 5.1 Production classifier and vintage limitation
+### 5.1 Production classifier
 
-The backtest re-classifies the reconstructed GLCI with the same **rolling
+The backtest classifies the real-time GLCI history with the same **rolling
 104-week window** used by the live index:
 
 ```
@@ -216,11 +252,8 @@ input series, changing later composite observations does not change earlier
 classifications. NFCI retains an expanding 52-week classifier as an independent
 baseline.
 
-That invariant is narrower than a fully point-in-time backtest. Upstream source
-revisions and full-sample factor estimation can change the reconstructed GLCI
-history supplied to the classifier. Results must therefore be read as a
-historical conditional study of the current model, not a simulated live track
-record.
+The GLCI history itself is point-in-time (section 3.4), so neither the readings
+nor the labels use later information.
 
 ### 5.2 Forward returns and statistics
 
@@ -297,7 +330,21 @@ Implementation and deterministic null, effect, and multiplicity tests are in
 [`src/indicators/backtest.py`](../src/indicators/backtest.py) and
 [`tests/test_backtest.py`](../tests/test_backtest.py).
 
-### 5.5 Observed live record
+### 5.5 Shuffled-timing test
+
+Regimes last months and prices trend for years, so a few long episodes can line
+up by chance. For each asset and horizon the test slides the whole regime
+history against returns, which keeps both patterns and breaks only their timing.
+The p-value is the share of alignments whose loose-minus-tight gap is at least
+as large as the real one. The same 10% Benjamini-Yekutieli control applies
+across each family. This is the verdict shown on the site, and it is stricter
+than the bootstrap intervals above.
+
+Three families are tested separately: the index on ten assets, Fed liquidity
+signals on six assets (`fed_watch.py`), and stablecoin and shielded Zcash growth
+on crypto (`crypto.py`).
+
+### 5.6 Observed live record
 
 The backtest payload also contains a forward-only record sourced from the
 append-only publication ledger. For each weekly signal date it selects the
@@ -396,10 +443,38 @@ ranking, and proof that fund and options context does not change the score).
 
 ---
 
+## 8. The Fed page
+
+**Code:** [`src/indicators/fed_watch.py`](../src/indicators/fed_watch.py),
+[`src/data_sources/fed_policy.py`](../src/data_sources/fed_policy.py)
+
+- **Purchases.** The New York Fed's published plan is split into reserve
+  management purchases, which add money, and reinvestment, which replaces
+  maturing securities. Unknown wording fails the parse instead of reading as
+  zero.
+- **Statement changes.** The latest two FOMC statements are compared sentence by
+  sentence.
+- **Repo pressure.** SOFR minus the rate the Fed pays on reserves, with its
+  four-week average ranked against readings since 2021.
+- **Sentences.** Every sentence is written by rules from the data.
+
+## 9. The Crypto page
+
+**Code:** [`src/indicators/crypto.py`](../src/indicators/crypto.py)
+
+- **Bitcoin share.** Weekly beta is estimated on the year before the latest 13
+  weeks, then applied to Bitcoin's move over those weeks. The rest is the coin's
+  own move.
+- **Shielded Zcash.** Coins in private addresses, as a share of all coins on the
+  same day.
+- **Ethena.** USDe supply, 30-day staked yield against 3-month Treasury bills,
+  30-day protocol fees, and the part Ethena keeps.
+- **Ethena is not tested** until it has 260 weeks of prices.
+
 ## Verification
 
 ```bash
-make test    # 80+ unit tests over every formula above (offline)
+make test    # 280+ unit tests over every formula above (offline)
 make smoke   # config + numerics + artifact validation (offline)
 make smoke-live  # additionally validates the published JSON endpoints
 ```

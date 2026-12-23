@@ -19,6 +19,7 @@ from ..config import (
 from ..data_quality import build_glci_trust_payload
 from ..etl import DataFetcher, DataStorage
 from ..indicators import Aggregator, GLCIComputer, GLCIResult
+from ..series_catalog import series_group, series_name
 
 
 # Suppress noisy sklearn/statsmodels warnings
@@ -173,52 +174,6 @@ class GLCIDetailedResponse(GLCIResponse):
 
 
 # Category mapping for frontend
-CATEGORY_MAP = {
-    "fed_total_assets": "Central Banks",
-    "ecb_total_assets": "Central Banks",
-    "boj_total_assets": "Central Banks",
-    "pboc_total_assets": "Central Banks",
-    "fed_treasury_general_account": "Central Banks",
-    "fed_reverse_repo": "Central Banks",
-    "fed_reserve_balances": "Central Banks",
-    "sofr": "Funding Rates",
-    "fed_funds_rate": "Funding Rates",
-    "euro_short_term_rate": "Funding Rates",
-    "us_m2": "Money Supply",
-    "eu_m3": "Money Supply",
-    "china_m2": "Money Supply",
-    "japan_m2": "Money Supply",
-    "ted_spread": "Credit Spreads",
-    "ice_bofa_us_high_yield_spread": "Credit Spreads",
-    "ice_bofa_us_ig_spread": "Credit Spreads",
-    "sp500_price": "Equities",
-    "russell2000_price": "Equities",
-    "nasdaq100": "Equities",
-    "semis_price": "Equities",
-    "gold_price": "Commodities",
-    "silver_price": "Commodities",
-    "bitcoin_price": "Crypto",
-    "ethereum_price": "Crypto",
-    "zcash_price": "Crypto",
-    "long_bond_price": "Fixed Income",
-    "vix": "Volatility",
-    "move_index": "Volatility",
-    "nfci": "Financial Conditions",
-    "us_bank_credit_total": "Bank Credit",
-    "us_bank_loans_leases": "Bank Credit",
-    "us_consumer_credit": "Consumer Credit",
-    "us_commercial_paper": "Commercial Paper",
-    "bis_credit_us": "BIS Credit",
-    "bis_credit_eu": "BIS Credit",
-    "bis_credit_cn": "BIS Credit",
-    "bis_credit_jp": "BIS Credit",
-    "bis_credit_gap_us": "Credit Gap",
-    "bis_credit_gap_eu": "Credit Gap",
-    "bis_credit_gap_cn": "Credit Gap",
-    "bis_credit_gap_jp": "Credit Gap",
-}
-
-
 @app.get("/")
 async def root():
     return {"status": "ok", "service": "Global Liquidity Tracker API", "version": "0.2.0"}
@@ -246,9 +201,9 @@ async def list_series():
     for series_id, config in all_series.items():
         result.append(SeriesInfo(
             id=series_id,
-            name=config.get("description", series_id),
+            name=series_name(series_id, config),
             source=config.get("source", "unknown").upper(),
-            category=CATEGORY_MAP.get(series_id, "Other"),
+            category=series_group(series_id),
             frequency=config.get("frequency", "unknown"),
             unit=config.get("unit", ""),
         ))
@@ -286,7 +241,7 @@ async def get_series(
         
         return SeriesResponse(
             id=series_id,
-            name=config.get("description", series_id),
+            name=series_name(series_id, config),
             source=config.get("source", "unknown").upper(),
             unit=config.get("unit", ""),
             data=data,

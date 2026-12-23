@@ -11,21 +11,21 @@ import type { FlowDestination, FlowsPair } from "@/lib/api";
 // Formatting
 // ---------------------------------------------------------------------------
 
-/** "+57.4%" / "−10.4%" — signed percents with a true minus sign. */
+/** "+57.4%" / "−10.4%", with a true minus sign. */
 export function signedPct(value: number | null | undefined, decimals = 1): string {
   if (value == null) return "–";
   const fixed = Math.abs(value * 100).toFixed(decimals);
   return value >= 0 ? `+${fixed}%` : `−${fixed}%`;
 }
 
-/** "+2.8σ" / "−0.8σ" — price-leadership scores. */
+/** "+2.8σ" / "−0.8σ" price-leadership scores. */
 export function signedSigma(value: number | null | undefined): string {
   if (value == null) return "–";
   const fixed = Math.abs(value).toFixed(1);
   return value >= 0 ? `+${fixed}σ` : `−${fixed}σ`;
 }
 
-/** "−0.51" — plain figure with a true minus sign. */
+/** "−0.51", with a true minus sign. */
 export function signedNum(value: number | null | undefined, decimals = 2): string {
   if (value == null) return "–";
   const fixed = Math.abs(value).toFixed(decimals);
@@ -46,7 +46,8 @@ const PROSE_NAMES: Record<string, string> = {
   megacap_tech: "the Nasdaq 100",
   bitcoin: "bitcoin",
   ethereum: "ether",
-  zcash: "zcash",
+  zcash: "Zcash",
+  ethena: "Ethena",
   sp500: "the S&P 500",
   small_caps: "small caps (IWM)",
   gold: "gold",
@@ -97,36 +98,32 @@ export function flowsHeadline(destinations: FlowDestination[]): string {
 
   if (aiZ != null && cryptoZ != null) {
     const gap = aiZ - cryptoZ;
-    if (gap >= 0.75 && aiZ > 0) return "The AI trade has stronger price leadership than crypto.";
-    if (gap <= -0.75 && cryptoZ > 0) return "Crypto has stronger price leadership than the AI trade.";
-    if (aiZ >= 0.75 && cryptoZ >= 0.75) return "AI and crypto are both trading well above their own norms.";
-    if (aiZ <= -0.75 && cryptoZ <= -0.75) return "Risk-sensitive prices are weak across AI and crypto.";
+    if (gap >= 0.75 && aiZ > 0) return "AI stocks are stronger than crypto.";
+    if (gap <= -0.75 && cryptoZ > 0) return "Crypto is stronger than AI stocks.";
+    if (aiZ >= 0.75 && cryptoZ >= 0.75) return "AI stocks and crypto are both unusually strong.";
+    if (aiZ <= -0.75 && cryptoZ <= -0.75) return "AI stocks and crypto are both unusually weak.";
   }
 
   const ranked = rankedByFlow(destinations);
   const top = ranked[0];
   const bottom = ranked[ranked.length - 1];
   if (top && bottom && (top.flow_z ?? 0) >= 1 && (bottom.flow_z ?? 0) <= -1) {
-    return `${top.name} has the strongest price leadership; ${bottom.name} has the weakest.`;
+    return `${top.name} is unusually strong and ${bottom.name} unusually weak.`;
   }
   if (top && (top.flow_z ?? 0) >= 1) {
-    return `${top.name} has the clearest price leadership right now.`;
+    return `${top.name} is unusually strong.`;
   }
   if (bottom && (bottom.flow_z ?? 0) <= -1) {
-    return `${bottom.name} has the clearest price weakness right now.`;
+    return `${bottom.name} is unusually weak.`;
   }
-  return "No asset has decisive price leadership right now.";
+  return "No asset is moving unusually.";
 }
 
 // ---------------------------------------------------------------------------
 // Lead sentence
 // ---------------------------------------------------------------------------
 
-/**
- * "Over the past 13 weeks the strongest bid landed in semiconductors, +57.4%
- * and a +2.8σ stretch of their own three-year norm; the weakest is gold,
- * −16.2% (−2.7σ)."
- */
+/** Name the strongest and weakest assets against their own histories. */
 export function flowsLeadSentence(
   destinations: FlowDestination[],
   windowWeeks: number
@@ -138,11 +135,17 @@ export function flowsLeadSentence(
   const topReturn = returnForWindow(top, windowWeeks);
   const bottomReturn = returnForWindow(bottom, windowWeeks);
 
+  const standing = (dest: FlowDestination) => {
+    const size = Math.abs(dest.flow_z ?? 0);
+    const side = (dest.flow_z ?? 0) >= 0 ? "above" : "below";
+    return size < 0.5
+      ? "close to its own three-year norm"
+      : `${size.toFixed(1)} standard deviations ${side} its own three-year norm`;
+  };
   return (
-    `Over the past ${windowWeeks} weeks, ${proseName(top)} had the strongest return ` +
-    `relative to its own three-year history: ${signedPct(topReturn)}, a ` +
-    `${signedSigma(top.flow_z)} reading. ${capitalize(proseName(bottom))} was weakest at ` +
-    `${signedPct(bottomReturn)} (${signedSigma(bottom.flow_z)}).`
+    `Over ${windowWeeks} weeks, ${proseName(top)} held up best for its history. It returned ` +
+    `${signedPct(topReturn)}, ${standing(top)}. ${capitalize(proseName(bottom))} did worst by that measure, at ` +
+    `${signedPct(bottomReturn)}, ${standing(bottom)}.`
   );
 }
 
@@ -153,7 +156,7 @@ export function flowsWatchSentence(destinations: FlowDestination[]): string | nu
   const leaders = ranked.filter((d) => (d.flow_z ?? 0) >= 1).slice(0, 2);
   const weak = [...ranked].reverse().filter((d) => (d.flow_z ?? 0) <= -1).slice(0, 2);
   if (!leaders.length && !weak.length) {
-    return "No asset is beyond ±1σ of its own return history. Watch for the first decisive break from that range.";
+    return "No asset is beyond ±1σ of its own history. Watch for the first to break out.";
   }
 
   const clauses: string[] = [];
@@ -167,31 +170,14 @@ export function flowsWatchSentence(destinations: FlowDestination[]): string | nu
       `watch whether ${weak.map(proseName).join(" and ")} ${weak.length === 1 ? "recovers" : "recover"} above −1σ`
     );
   }
-  const sentence = clauses.join("; ");
-  return `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}. Staying beyond those thresholds would confirm the current ranking; moving back inside would weaken it.`;
-}
-
-/** Short teaser for the Today page: top destination vs bottom destination. */
-export function flowsTeaserSentence(destinations: FlowDestination[]): string | null {
-  const ranked = rankedByFlow(destinations);
-  if (ranked.length < 2) return null;
-  const top = ranked[0];
-  const bottom = ranked[ranked.length - 1];
-  return (
-    `The strongest bid is in ${proseName(top)} (${signedPct(top.ret_13w)}, ` +
-    `${signedSigma(top.flow_z)} vs its own norm); the weakest is ` +
-    `${proseName(bottom)} (${signedPct(bottom.ret_13w)}, ${signedSigma(bottom.flow_z)}).`
-  );
+  return clauses.map((clause) => `${capitalize(clause)}.`).join(" ");
 }
 
 // ---------------------------------------------------------------------------
 // Ratio chart reading
 // ---------------------------------------------------------------------------
 
-/**
- * "One bitcoin buys 51% less of the semiconductor trade than three years
- * ago; a falling line means the AI trade is outperforming bitcoin."
- */
+/** Say how the bitcoin and semiconductor ratio has moved over its history. */
 export function ratioReading(pair: FlowsPair): string | null {
   if (!pair.ratio.length) return null;
   const first = pair.ratio[0].value;
@@ -205,9 +191,9 @@ export function ratioReading(pair: FlowsPair): string | null {
   const span = years === 1 ? "a year" : `${spelled} years`;
 
   if (pct < 3) {
-    return `The ratio is roughly where it was ${span} ago; neither side has sustained price leadership.`;
+    return `The ratio is roughly where it was ${span} ago.`;
   }
   return change < 0
-    ? `One bitcoin buys ${pct}% less of the semiconductor trade than ${span} ago; a falling line means the AI trade is outperforming bitcoin.`
-    : `One bitcoin buys ${pct}% more of the semiconductor trade than ${span} ago; a rising line means bitcoin is outperforming the AI trade.`;
+    ? `One bitcoin buys ${pct}% less of the semiconductor ETF than ${span} ago. A falling line means semiconductors are winning.`
+    : `One bitcoin buys ${pct}% more of the semiconductor ETF than ${span} ago. A rising line means bitcoin is winning.`;
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -13,6 +14,7 @@ import {
 import { ChartSection } from "@/components/chart-section";
 import { RangeTabs } from "@/components/range-tabs";
 import { useMultipleSeries, useSeriesList } from "@/hooks/use-series-data";
+import { signed } from "@/lib/brief";
 import {
   AXIS_LINE,
   AXIS_TICK,
@@ -22,6 +24,7 @@ import {
   formatTickDate,
   formatTooltipDate,
 } from "@/lib/chart-theme";
+import { formatUnit, viewSeries, VIEW_LEAD_YEARS, type SeriesView } from "@/lib/series-views";
 import { getDateRange, type TimeRange } from "@/lib/utils";
 import type { SeriesInfo } from "@/lib/api";
 
@@ -32,540 +35,441 @@ const SERIES_COLORS = [
   "var(--chart-3)",
   "var(--pillar-credit)",
 ];
-
 const MAX_SERIES = 5;
+const CHART_HEIGHT = 380;
+const RANGES: TimeRange[] = ["3m", "1y", "2y", "5y", "10y", "all"];
 
-interface Preset {
-  label: string;
-  ids: string[];
-  normalize: boolean;
-}
-
-const PRESETS: Preset[] = [
-  { label: "S&P 500 vs Bitcoin", ids: ["sp500_price", "bitcoin_price"], normalize: true },
-  { label: "HY vs IG spreads", ids: ["ice_bofa_us_high_yield_spread", "ice_bofa_us_ig_spread"], normalize: false },
-  { label: "Central bank balance sheets", ids: ["fed_total_assets", "ecb_total_assets", "boj_total_assets"], normalize: true },
-  { label: "Gold vs Fed assets", ids: ["gold_price", "fed_total_assets"], normalize: true },
-  { label: "Funding rates", ids: ["sofr", "fed_funds_rate", "euro_short_term_rate"], normalize: false },
+const VIEWS: { value: SeriesView; label: string; reading: string }[] = [
+  {
+    value: "indexed",
+    label: "Growth",
+    reading: "Every line starts at 100, so you can compare how much each has grown.",
+  },
+  {
+    value: "actual",
+    label: "Actual values",
+    reading: "Real units. When units differ, the first line uses the left axis and the rest use the right.",
+  },
+  {
+    value: "yearly",
+    label: "Yearly change",
+    reading: "Percent change from a year earlier. Interest rates show the change in percentage points.",
+  },
+  {
+    value: "history",
+    label: "How unusual",
+    reading: "Distance from each line's own two-year average, in standard deviations. Beyond 2 is rare.",
+  },
 ];
 
-const CHART_HEIGHT = 380;
-
-function compactNumber(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(value);
+interface State {
+  ids: string[];
+  view: SeriesView;
+  range: TimeRange;
 }
 
-function formatValue(value: number): string {
-  return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+const PRESETS: (State & { label: string })[] = [
+  { label: "Fed liquidity and stocks", ids: ["fed_net_liquidity_level", "sp500_price"], view: "actual", range: "5y" },
+  { label: "Bitcoin and stablecoins", ids: ["bitcoin_price", "stablecoin_supply"], view: "yearly", range: "5y" },
+  { label: "Zcash price and private use", ids: ["zcash_price", "zcash_shielded_supply"], view: "actual", range: "2y" },
+  { label: "Ethena and USDe", ids: ["ena_price", "usde_supply"], view: "actual", range: "2y" },
+  { label: "Money and bank credit growth", ids: ["us_m2", "us_bank_credit_total"], view: "yearly", range: "10y" },
+  { label: "Central bank balance sheets", ids: ["fed_total_assets", "ecb_total_assets", "boj_total_assets"], view: "indexed", range: "5y" },
+  { label: "Bond spreads", ids: ["ice_bofa_us_high_yield_spread", "ice_bofa_us_ig_spread"], view: "actual", range: "2y" },
+];
+
+function readAddress(): State {
+  const query = new URLSearchParams(window.location.search);
+  const ids = (query.get("series") ?? "").split(",").filter(Boolean).slice(0, MAX_SERIES);
+  if (!ids.length) return PRESETS[0];
+  return {
+    ids,
+    view: VIEWS.find((item) => item.value === query.get("view"))?.value ?? "indexed",
+    range: RANGES.find((item) => item === query.get("range")) ?? "2y",
+  };
 }
 
-function PickerSkeleton() {
+function viewUnit(view: SeriesView, unit: string | undefined): string | undefined {
+  if (view === "actual") return unit;
+  return view === "yearly" ? "percent" : undefined;
+}
+
+function Dot({ index }: { index: number }) {
   return (
-    <div className="mt-3 animate-pulse space-y-2" aria-label="Loading the series list">
-      <div className="h-9 w-full max-w-md rounded bg-muted" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className="h-8 w-full rounded bg-muted" />
-      ))}
-    </div>
+    <span
+      aria-hidden="true"
+      className="h-2 w-2 shrink-0 rounded-full"
+      style={{ backgroundColor: SERIES_COLORS[index] }}
+    />
   );
 }
 
-export default function ExplorerPage() {
-  const [selected, setSelected] = useState<string[]>([]);
+function Explorer() {
+  const [{ ids, view, range }, setState] = useState<State>(readAddress);
   const [query, setQuery] = useState("");
-  const [normalize, setNormalize] = useState(true);
-  const [range, setRange] = useState<TimeRange>("2y");
+  const [copied, setCopied] = useState(false);
 
-  const dateRange = useMemo(() => getDateRange(range), [range]);
+  useEffect(() => {
+    const address = `${window.location.pathname}?series=${ids.join(",")}&view=${view}&range=${range}`;
+    window.history.replaceState(window.history.state, "", ids.length ? address : window.location.pathname);
+  }, [ids, view, range]);
 
-  const { series: availableSeries, isLoading: listLoading, error: listError } = useSeriesList();
-  const { data: seriesData, isLoading: dataLoading } = useMultipleSeries(selected, {
-    ...dateRange,
-    enabled: selected.length > 0,
+  const { start, end } = useMemo(() => getDateRange(range), [range]);
+  const loadStart = useMemo(() => {
+    const date = new Date(start);
+    date.setDate(date.getDate() - Math.ceil(VIEW_LEAD_YEARS[view] * 366));
+    return date.toISOString().slice(0, 10);
+  }, [start, view]);
+
+  const { series: catalog, isLoading: listLoading, error: listError } = useSeriesList();
+  const { data: loaded, isLoading: dataLoading } = useMultipleSeries(ids, {
+    start: loadStart,
+    end,
+    enabled: ids.length > 0,
   });
+  const byId = useMemo(() => new Map(catalog.map((item) => [item.id, item])), [catalog]);
+  const nameOf = (id: string) => byId.get(id)?.name ?? id;
 
-  const byId = useMemo(() => {
-    const m = new Map<string, SeriesInfo>();
-    for (const s of availableSeries) m.set(s.id, s);
-    return m;
-  }, [availableSeries]);
+  const leftUnit = viewUnit(view, byId.get(ids[0])?.unit);
+  const onRight = (id: string) => viewUnit(view, byId.get(id)?.unit) !== leftUnit;
+  const rightUnits = [...new Set(ids.filter(onRight).map((id) => byId.get(id)?.unit))];
+  const rightUnit = rightUnits.length === 1 ? rightUnits[0] : undefined;
 
-  /** Presets restricted to series the catalog actually offers. */
-  const presets = useMemo(() => {
-    if (availableSeries.length === 0) return [];
-    return PRESETS.map((p) => ({ ...p, ids: p.ids.filter((id) => byId.has(id)) })).filter(
-      (p) => p.ids.length >= 2
-    );
-  }, [availableSeries.length, byId]);
-
-  const applyPreset = useCallback((preset: Preset) => {
-    setSelected(preset.ids.slice(0, MAX_SERIES));
-    setNormalize(preset.normalize);
-  }, []);
-
-  const toggleSeries = useCallback((id: string) => {
-    setSelected((prev) => {
-      if (prev.includes(id)) return prev.filter((s) => s !== id);
-      if (prev.length >= MAX_SERIES) return prev;
-      return [...prev, id];
-    });
-  }, []);
-
-  const grouped = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = q
-      ? availableSeries.filter(
-          (s) =>
-            s.name.toLowerCase().includes(q) ||
-            s.id.toLowerCase().includes(q) ||
-            s.category.toLowerCase().includes(q)
-        )
-      : availableSeries;
-    const groups = new Map<string, SeriesInfo[]>();
-    for (const s of filtered) {
-      const list = groups.get(s.category);
-      if (list) list.push(s);
-      else groups.set(s.category, [s]);
-    }
-    return Array.from(groups.entries());
-  }, [availableSeries, query]);
-
+  const drawn = useMemo(
+    () =>
+      Object.fromEntries(
+        ids.map((id) => [id, viewSeries(loaded[id] ?? [], view, start, byId.get(id)?.unit)])
+      ),
+    [ids, loaded, view, start, byId]
+  );
   const chartData = useMemo(() => {
-    if (selected.length === 0) return [];
-    const dates = new Set<string>();
-    const valueMaps = new Map<string, Map<string, number>>();
-    const bases = new Map<string, number>();
-    for (const id of selected) {
-      const points = seriesData[id] ?? [];
-      const m = new Map<string, number>();
-      for (const p of points) {
-        m.set(p.date, p.value);
-        dates.add(p.date);
-      }
-      valueMaps.set(id, m);
-      const firstNonZero = points.find((p) => p.value !== 0);
-      bases.set(id, firstNonZero?.value ?? 1);
-    }
-    return Array.from(dates)
-      .sort()
-      .map((date) => {
-        const row: Record<string, string | number> = { date };
-        for (const id of selected) {
-          const v = valueMaps.get(id)?.get(date);
-          if (v != null) {
-            row[id] = normalize ? (v / (bases.get(id) ?? 1)) * 100 : v;
-          }
-        }
-        return row;
-      });
-  }, [selected, seriesData, normalize]);
-
-  /** Selected series that came back with no points in this window (fetch failed or no coverage). */
-  const emptySeries = useMemo(() => {
-    if (dataLoading || selected.length === 0) return [];
-    return selected.filter((id) => (seriesData[id] ?? []).length === 0);
-  }, [selected, seriesData, dataLoading]);
-
-  const sourceLine = useMemo(() => {
-    if (selected.length === 0) return undefined;
-    const sources = Array.from(new Set(selected.map((id) => byId.get(id)?.source).filter(Boolean)));
-    const base = sources.length > 0 ? `Source: ${sources.join(", ")}.` : undefined;
-    const scale = normalize
-      ? "Each series indexed to 100 at its first observation in the window."
-      : "Raw values; mixed units share one axis.";
-    return [base, scale].filter(Boolean).join(" ");
-  }, [selected, byId, normalize]);
-
-  const handleExportCsv = useCallback(() => {
-    if (selected.length === 0) return;
-    const byDate = new Map<string, Record<string, number>>();
-    for (const id of selected) {
-      for (const point of seriesData[id] ?? []) {
-        const row = byDate.get(point.date) ?? {};
+    const rows = new Map<string, Record<string, string | number>>();
+    for (const id of ids) {
+      for (const point of drawn[id] ?? []) {
+        const row = rows.get(point.date) ?? { date: point.date };
         row[id] = point.value;
-        byDate.set(point.date, row);
+        rows.set(point.date, row);
       }
     }
-    const dates = Array.from(byDate.keys()).sort();
-    const escape = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
-    const header = ["date", ...selected.map((id) => escape(byId.get(id)?.name ?? id))];
-    const lines = [header.join(",")];
-    for (const date of dates) {
-      const row = byDate.get(date)!;
-      lines.push([date, ...selected.map((id) => row[id] ?? "")].join(","));
-    }
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `explorer-${dateRange.start}-to-${dateRange.end}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [selected, seriesData, byId, dateRange]);
+    return [...rows.values()].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  }, [ids, drawn]);
+  const missing = dataLoading ? [] : ids.filter((id) => !drawn[id]?.length);
 
-  const atLimit = selected.length >= MAX_SERIES;
+  const toggle = useCallback((id: string) => {
+    setState((current) => ({
+      ...current,
+      ids: current.ids.includes(id)
+        ? current.ids.filter((item) => item !== id)
+        : [...current.ids, id].slice(0, MAX_SERIES),
+    }));
+  }, []);
+
+  const groups = useMemo(() => {
+    const words = query.trim().toLowerCase();
+    const result = new Map<string, SeriesInfo[]>();
+    for (const item of catalog) {
+      if (words && !`${item.name} ${item.id} ${item.category}`.toLowerCase().includes(words)) continue;
+      result.set(item.category, [...(result.get(item.category) ?? []), item]);
+    }
+    return [...result.entries()];
+  }, [catalog, query]);
+
+  const downloadCsv = () => {
+    const quote = (text: string) => (/[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text);
+    const lines = [
+      ["date", ...ids.map((id) => quote(nameOf(id)))].join(","),
+      ...chartData.map((row) => [row.date, ...ids.map((id) => row[id] ?? "")].join(",")),
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${ids.join("-")}-${view}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+  const copyLink = () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  const pill = (active: boolean) =>
+    `rounded-sm px-2 py-1 text-xs transition-colors ${
+      active
+        ? "bg-foreground text-background"
+        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+    }`;
+  const action = "text-sm text-primary underline-offset-4 hover:underline";
+  const figure = "py-2.5 pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const head = "py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
-      {/* Header */}
       <section className="pt-10 sm:pt-14">
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          The Explorer
-        </span>
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Explore</span>
         <h1 className="mt-4 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
-          Compare up to five market and macro series.
+          Compare anything on this site.
         </h1>
-        <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Index each series to 100 for a like-for-like comparison, or inspect the raw values.
-        </p>
-
-        {/* Presets */}
-        {presets.length > 0 && (
-          <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-              Presets
-            </span>
-            {presets.map((preset) => (
+        <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Ready-made comparisons">
+          {PRESETS.map((preset) => {
+            const active = preset.ids.join() === ids.join();
+            return (
               <button
                 key={preset.label}
                 type="button"
-                onClick={() => applyPreset(preset)}
-                className="rounded-sm border border-border bg-transparent px-2.5 py-1 text-xs text-foreground transition-colors hover:border-foreground/40 hover:bg-muted"
+                aria-pressed={active}
+                onClick={() => setState(preset)}
+                className={`rounded-sm border px-2.5 py-1.5 text-xs transition-colors ${
+                  active ? "border-foreground bg-muted" : "border-border hover:border-foreground/40 hover:bg-muted"
+                }`}
               >
                 {preset.label}
               </button>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Series picker */}
-      <div className="rule mt-10" />
-      <section className="mt-8" aria-label="Series picker">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-sm font-semibold tracking-tight">Pick your series</h2>
-          <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            {selected.length} of {MAX_SERIES} selected
-          </span>
+            );
+          })}
         </div>
-
-        {listError ? (
-          <p className="mt-3 font-mono text-xs text-negative">
-            The series list could not be loaded: {listError.message}
-          </p>
-        ) : listLoading ? (
-          <PickerSkeleton />
-        ) : (
-          <>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, id, or category"
-              aria-label="Search series"
-              className="mt-3 w-full max-w-md rounded-sm border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-
-            {selected.length > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {selected.map((id, index) => {
-                  const info = byId.get(id);
-                  return (
-                    <span
-                      key={id}
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-card px-2 py-1 text-xs"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: SERIES_COLORS[index] }}
-                      />
-                      {info?.name ?? id}
-                      <button
-                        type="button"
-                        onClick={() => toggleSeries(id)}
-                        aria-label={`Remove ${info?.name ?? id}`}
-                        className="ml-0.5 text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        ×
-                      </button>
-                    </span>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setSelected([])}
-                  className="font-mono text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                >
-                  Clear all
-                </button>
-              </div>
-            )}
-
-            <div className="mt-4 max-h-80 overflow-y-auto border-y border-border">
-              {grouped.length === 0 ? (
-                <p className="py-6 text-center font-serif text-sm italic text-muted-foreground">
-                  No series match &ldquo;{query}&rdquo;.
-                </p>
-              ) : (
-                grouped.map(([category, items]) => (
-                  <div key={category}>
-                    <div className="sticky top-0 border-b border-border bg-background px-1 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
-                      {category}
-                    </div>
-                    {items.map((s) => {
-                      const isSelected = selected.includes(s.id);
-                      const colorIndex = selected.indexOf(s.id);
-                      const disabled = !isSelected && atLimit;
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => toggleSeries(s.id)}
-                          disabled={disabled}
-                          aria-pressed={isSelected}
-                          className={`flex w-full items-baseline justify-between gap-3 border-b border-border px-1 py-2 text-left transition-colors last:border-b-0 ${
-                            disabled
-                              ? "cursor-not-allowed opacity-40"
-                              : isSelected
-                                ? "bg-muted/60"
-                                : "hover:bg-muted/40"
-                          }`}
-                        >
-                          <span className="flex min-w-0 items-baseline gap-2">
-                            {isSelected && (
-                              <span
-                                aria-hidden="true"
-                                className="h-2 w-2 shrink-0 self-center rounded-full"
-                                style={{ backgroundColor: SERIES_COLORS[colorIndex] }}
-                              />
-                            )}
-                            <span className="truncate text-sm">{s.name}</span>
-                          </span>
-                          <span className="shrink-0 font-mono text-[0.6875rem] text-muted-foreground">
-                            {s.source} · {s.frequency} · {s.unit}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))
-              )}
-            </div>
-          </>
-        )}
       </section>
 
-      {/* Chart */}
-      <div className="rule mt-10" />
+      <div className="rule mt-8" />
       <ChartSection
         className="mt-8"
-        title="Comparison"
-        reading={
-          selected.length === 0
-            ? undefined
-            : normalize
-              ? "Each series starts the window at 100, so the chart compares relative change. Co-movement does not establish causality or lead-lag."
-              : "Raw values share one axis. Switch to indexed view when the units or scales differ."
-        }
-        source={sourceLine}
+        title={ids.length ? ids.map(nameOf).join(", ") : "Pick a series below"}
+        reading={ids.length ? VIEWS.find((item) => item.value === view)?.reading : undefined}
         control={
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <div role="group" aria-label="Scale" className="flex items-center gap-1 font-mono text-xs">
-              {(
-                [
-                  { value: true, label: "Indexed = 100" },
-                  { value: false, label: "Raw" },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  aria-pressed={normalize === opt.value}
-                  onClick={() => setNormalize(opt.value)}
-                  className={`rounded-sm px-2 py-1 transition-colors ${
-                    normalize === opt.value
-                      ? "bg-foreground text-background"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-            <RangeTabs value={range} onChange={setRange} />
-          </div>
+          <RangeTabs
+            value={range}
+            onChange={(next) => setState((current) => ({ ...current, range: next }))}
+            ranges={RANGES}
+          />
         }
       >
-        {selected.length === 0 ? (
-          <div
-            className="flex items-center justify-center"
-            style={{ height: CHART_HEIGHT }}
-          >
-            <p className="font-serif text-base italic text-muted-foreground">
-              Pick a series above, or start from a preset.
-            </p>
+        <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div role="group" aria-label="Show as" className="flex flex-wrap items-center gap-1">
+            {VIEWS.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={view === item.value}
+                onClick={() => setState((current) => ({ ...current, view: item.value }))}
+                className={pill(view === item.value)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {ids.map((id, index) => (
+              <span
+                key={id}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-card px-2 py-1 text-xs"
+              >
+                <Dot index={index} />
+                {nameOf(id)}
+                <button
+                  type="button"
+                  onClick={() => toggle(id)}
+                  aria-label={`Remove ${nameOf(id)}`}
+                  className="ml-0.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+        </div>
+        {missing.length > 0 && (
+          <p className="mb-2 text-sm text-negative">
+            No data in this window for {missing.map(nameOf).join(", ")}.
+          </p>
+        )}
+        {ids.length === 0 ? (
+          <p className="py-24 text-center font-serif italic text-muted-foreground">
+            Choose a comparison above, or add a series below.
+          </p>
         ) : dataLoading ? (
-          <div
-            className="animate-pulse rounded bg-muted"
-            style={{ height: CHART_HEIGHT }}
-            aria-label="Loading chart data"
-          />
+          <div className="animate-pulse rounded bg-muted" style={{ height: CHART_HEIGHT }} aria-label="Loading chart data" />
         ) : (
-          <>
-            {emptySeries.length > 0 && (
-              <p className="mb-2 font-mono text-xs text-negative">
-                No data returned in this window for: {emptySeries.map((id) => byId.get(id)?.name ?? id).join(", ")}.
-              </p>
-            )}
-            <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
-              <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid {...GRID_PROPS} />
-                <XAxis
-                  dataKey="date"
-                  tick={AXIS_TICK}
-                  tickLine={false}
-                  axisLine={AXIS_LINE}
-                  tickFormatter={formatTickDate}
-                  minTickGap={48}
-                />
+          <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
+            <LineChart data={chartData} margin={{ top: 8, right: ids.some(onRight) ? 0 : 24, left: 0, bottom: 0 }}>
+              <CartesianGrid {...GRID_PROPS} />
+              <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={AXIS_LINE} tickFormatter={formatTickDate} minTickGap={48} />
+              <YAxis
+                yAxisId="left"
+                tick={AXIS_TICK}
+                tickLine={false}
+                axisLine={false}
+                width={62}
+                domain={["auto", "auto"]}
+                tickFormatter={(value) => formatUnit(value, leftUnit)}
+              />
+              {ids.some(onRight) && (
                 <YAxis
+                  yAxisId="right"
+                  orientation="right"
                   tick={AXIS_TICK}
                   tickLine={false}
                   axisLine={false}
-                  width={56}
+                  width={62}
                   domain={["auto", "auto"]}
-                  tickFormatter={compactNumber}
+                  tickFormatter={(value) => formatUnit(value, rightUnit)}
                 />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  labelStyle={TOOLTIP_LABEL_STYLE}
-                  labelFormatter={formatTooltipDate}
-                  formatter={(value: number | string, name: string) => [
-                    typeof value === "number" ? formatValue(value) : value,
-                    name,
-                  ]}
+              )}
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={TOOLTIP_LABEL_STYLE}
+                labelFormatter={formatTooltipDate}
+                formatter={(value, _name, item) => {
+                  const id = String(item.dataKey);
+                  return [formatUnit(Number(value), viewUnit(view, byId.get(id)?.unit)), nameOf(id)];
+                }}
+              />
+              {(view === "yearly" || view === "history") && (
+                <ReferenceLine yAxisId="left" y={0} stroke="var(--muted-foreground)" strokeOpacity={0.5} />
+              )}
+              {ids.map((id, index) => (
+                <Line
+                  key={id}
+                  yAxisId={onRight(id) ? "right" : "left"}
+                  type="linear"
+                  dataKey={id}
+                  name={nameOf(id)}
+                  stroke={SERIES_COLORS[index]}
+                  strokeWidth={1.5}
+                  dot={false}
+                  connectNulls
+                  isAnimationActive={false}
                 />
-                {selected.map((id, index) => (
-                  <Line
-                    key={id}
-                    type="monotone"
-                    dataKey={id}
-                    name={byId.get(id)?.name ?? id}
-                    stroke={SERIES_COLORS[index]}
-                    strokeWidth={1.5}
-                    dot={false}
-                    connectNulls
-                    isAnimationActive={false}
-                  />
-                ))}
-              </LineChart>
-            </ResponsiveContainer>
-          </>
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
         )}
       </ChartSection>
 
-      {/* Window statistics */}
-      {selected.length > 0 && !dataLoading && (
-        <section className="mt-8" aria-label="Window statistics">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      {ids.length > 0 && !dataLoading && (
+        <section className="mt-8" aria-label="Figures for this window">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h2 className="text-sm font-semibold tracking-tight">Over this window</h2>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="font-mono text-xs text-primary underline-offset-4 hover:underline"
-            >
-              Download CSV ↓
-            </button>
+            <div className="flex gap-5">
+              <button type="button" onClick={copyLink} className={action}>
+                {copied ? "Link copied" : "Copy link to this view"}
+              </button>
+              <button type="button" onClick={downloadCsv} className={action}>
+                Download CSV
+              </button>
+            </div>
           </div>
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-border font-mono text-[0.6875rem] uppercase tracking-wide text-muted-foreground">
-                  <th className="pb-2 text-left font-normal">Series</th>
-                  <th className="pb-2 text-right font-normal">Latest</th>
-                  <th className="pb-2 text-right font-normal">Min</th>
-                  <th className="pb-2 text-right font-normal">Max</th>
-                  <th className="pb-2 text-right font-normal">Change</th>
+                <tr className="border-b border-border">
+                  <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">Series</th>
+                  <th className={head}>Latest</th>
+                  <th className={`${head} hidden sm:table-cell`}>Lowest</th>
+                  <th className={`${head} hidden sm:table-cell`}>Highest</th>
+                  <th className={head}>Change</th>
                 </tr>
               </thead>
               <tbody>
-                {selected.map((id, index) => {
-                  const info = byId.get(id);
-                  const data = seriesData[id] ?? [];
-                  if (data.length === 0) {
-                    return (
-                      <tr key={id} className="border-b border-border">
-                        <td className="py-2.5">
-                          <span className="flex items-center gap-2">
-                            <span
-                              aria-hidden="true"
-                              className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: SERIES_COLORS[index] }}
-                            />
-                            {info?.name ?? id}
-                          </span>
-                        </td>
-                        <td colSpan={4} className="py-2.5 text-right font-mono text-xs text-muted-foreground">
-                          no data
-                        </td>
-                      </tr>
-                    );
-                  }
-                  const first = data[0].value;
-                  const latest = data[data.length - 1].value;
-                  let min = data[0].value;
-                  let max = data[0].value;
-                  for (const p of data) {
-                    if (p.value < min) min = p.value;
-                    if (p.value > max) max = p.value;
-                  }
-                  const change = first !== 0 ? ((latest - first) / Math.abs(first)) * 100 : null;
+                {ids.map((id, index) => {
+                  const unit = byId.get(id)?.unit;
+                  const values = (loaded[id] ?? []).filter((point) => point.date >= start).map((point) => point.value);
+                  if (!values.length) return null;
+                  const first = values[0];
+                  const latest = values[values.length - 1];
+                  const change =
+                    unit === "percent"
+                      ? `${signed(latest - first)} points`
+                      : first !== 0
+                        ? `${signed((latest / first - 1) * 100, 1)}%`
+                        : "–";
                   return (
                     <tr key={id} className="border-b border-border">
-                      <td className="py-2.5">
+                      <td className="py-2.5 pr-4">
                         <span className="flex items-center gap-2">
-                          <span
-                            aria-hidden="true"
-                            className="h-2 w-2 shrink-0 rounded-full"
-                            style={{ backgroundColor: SERIES_COLORS[index] }}
-                          />
-                          {info?.name ?? id}
+                          <Dot index={index} />
+                          {nameOf(id)}
                         </span>
                       </td>
-                      <td className="py-2.5 text-right font-mono tabular-nums">{formatValue(latest)}</td>
-                      <td className="py-2.5 text-right font-mono tabular-nums text-muted-foreground">
-                        {formatValue(min)}
-                      </td>
-                      <td className="py-2.5 text-right font-mono tabular-nums text-muted-foreground">
-                        {formatValue(max)}
-                      </td>
-                      <td
-                        className={`py-2.5 text-right font-mono tabular-nums ${
-                          change == null
-                            ? "text-muted-foreground"
-                            : change >= 0
-                              ? "text-positive"
-                              : "text-negative"
-                        }`}
-                      >
-                        {change == null ? "n/a" : `${change >= 0 ? "+" : "−"}${Math.abs(change).toFixed(1)}%`}
-                      </td>
+                      <td className={figure}>{formatUnit(latest, unit)}</td>
+                      <td className={`${figure} hidden text-muted-foreground sm:table-cell`}>{formatUnit(values.reduce((a, b) => Math.min(a, b)), unit)}</td>
+                      <td className={`${figure} hidden text-muted-foreground sm:table-cell`}>{formatUnit(values.reduce((a, b) => Math.max(a, b)), unit)}</td>
+                      <td className={figure}>{change}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 font-mono text-[0.6875rem] text-muted-foreground/80">
-            Figures in native units for the selected window. Change is latest vs first observation.
-          </p>
         </section>
       )}
+
+      <div className="rule mt-10" />
+      <section className="mt-8" aria-label="Series picker">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-sm font-semibold tracking-tight">Add or remove series</h2>
+          <span className="text-xs tabular-nums text-muted-foreground">
+            {ids.length} of {MAX_SERIES} used
+          </span>
+        </div>
+        {listError ? (
+          <p className="mt-3 text-sm text-negative">The series list could not be loaded.</p>
+        ) : listLoading ? (
+          <div className="mt-3 h-40 animate-pulse rounded bg-muted" aria-label="Loading the series list" />
+        ) : (
+          <>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search, for example Zcash or spread"
+              aria-label="Search series"
+              className="mt-3 w-full max-w-md rounded-sm border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+            {groups.length === 0 && (
+              <p className="py-6 font-serif italic text-muted-foreground">Nothing matches “{query}”.</p>
+            )}
+            <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {groups.map(([group, items]) => (
+                <div key={group}>
+                  <h3 className="text-xs font-medium text-muted-foreground">{group}</h3>
+                  <ul className="mt-2">
+                    {items.map((item) => {
+                      const index = ids.indexOf(item.id);
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => toggle(item.id)}
+                            disabled={index < 0 && ids.length >= MAX_SERIES}
+                            aria-pressed={index >= 0}
+                            className="flex w-full items-center gap-2 border-b border-border/60 py-2 text-left text-sm transition-colors hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            {index >= 0 ? (
+                              <Dot index={index} />
+                            ) : (
+                              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full border border-border" />
+                            )}
+                            <span className={index >= 0 ? "font-medium" : ""}>{item.name}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
     </div>
   );
+}
+
+const subscribe = () => () => {};
+
+/** The view lives in the address bar, which only exists in the browser. */
+export default function ExplorerPage() {
+  const inBrowser = useSyncExternalStore(subscribe, () => true, () => false);
+  return inBrowser ? <Explorer /> : <div className="min-h-screen" />;
 }

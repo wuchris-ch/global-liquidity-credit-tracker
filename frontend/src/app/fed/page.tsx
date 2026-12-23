@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { ChartSection } from "@/components/chart-section";
 import { DataLoadError } from "@/components/data-load-error";
+import { Disclosure } from "@/components/disclosure";
 import { PaperLineChart } from "@/components/paper-line-chart";
 import { useFedWatch } from "@/hooks/use-documents";
 import type { FedWatchResponse } from "@/lib/api";
@@ -21,7 +22,7 @@ import {
   TOOLTIP_LABEL_STYLE,
   TOOLTIP_STYLE,
 } from "@/lib/chart-theme";
-import { formatShortDate } from "@/lib/data-status";
+import { formatScheduledDate, formatShortDate } from "@/lib/data-status";
 import { evidenceLabel, flowDollars, percent } from "@/lib/insights";
 
 const WINDOWS = [
@@ -33,7 +34,7 @@ const WINDOWS = [
 
 const KIND_LABEL = { policy: "Policy", speech: "Speech", operations: "Operations" } as const;
 const HEAD = "py-2 text-xs font-medium tracking-wide text-muted-foreground";
-const FIGURE = "py-2.5 pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+const FIGURE = "py-2.5 pl-2 sm:pl-4 text-right font-mono tabular-nums whitespace-nowrap";
 
 function tone(value: number): string {
   if (Math.abs(value) < 0.05) return "text-muted-foreground";
@@ -57,7 +58,7 @@ function FlowTable({ sheet }: { sheet: FedWatchResponse["balance_sheet"] }) {
   );
   const line = ({ id, label }: { id: string; label: string }) => (
     <tr key={id} className="border-b border-border/60 text-muted-foreground">
-      <td className="py-2 pl-4 pr-4">{label}</td>
+      <td className="py-2 pl-2 pr-2 sm:pl-4 sm:pr-4">{label}</td>
       {windows.map(({ key }) => (
         <td key={key} className={`${FIGURE} py-2`}>{flowDollars(flow(key, id))}</td>
       ))}
@@ -67,12 +68,12 @@ function FlowTable({ sheet }: { sheet: FedWatchResponse["balance_sheet"] }) {
 
   return (
     <div className="mt-4 overflow-x-auto">
-      <table className="w-full min-w-[34rem] border-collapse text-sm">
+      <table className="w-full border-collapse text-xs sm:min-w-[34rem] sm:text-sm">
         <thead>
           <tr className="border-b border-border">
             <th className={`${HEAD} pr-4 text-left`}>Effect on liquidity</th>
             {windows.map(({ key, label }) => (
-              <th key={key} className={`${HEAD} pl-4 text-right`}>{label}</th>
+              <th key={key} className={`${HEAD} pl-2 text-right sm:pl-4`}>{label}</th>
             ))}
           </tr>
         </thead>
@@ -102,8 +103,8 @@ function PurchasePlan({ purchases }: { purchases: FedWatchResponse["purchases"] 
     <ChartSection
       className="mt-8"
       title="Treasury bill purchases by monthly plan"
-      reading={`The current plan covers ${formatShortDate(current.start)} to ${formatShortDate(current.end)}. The Fed has bought $${current.bought_bn} billion of the $${current.planned_bn} billion planned.`}
-      source="New York Fed purchase schedule and operation results. Billions of dollars per plan period, labeled by start date."
+      reading={`The current plan covers ${formatShortDate(current.start)} to ${formatScheduledDate(current.end)}. The Fed has bought $${current.bought_bn} billion of the $${current.planned_bn} billion planned.`}
+      source="New York Fed purchase schedule and operation results. Bars are labeled by plan start date."
     >
       <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.6875rem] text-muted-foreground">
         <span className="flex items-center gap-1.5">
@@ -230,8 +231,10 @@ function SignalTable({ signals }: { signals: FedWatchResponse["signals"] }) {
         Each test compares returns after liquidity ran unusually high with returns after it ran
         unusually low, then checks how often shuffled timing does as well.
       </p>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[38rem] border-collapse text-sm">
+      <div className="mt-6">
+      <Disclosure title="Every result over the next 13 weeks" summary="Average return after high and after low readings, for each asset.">
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-xs sm:min-w-[38rem] sm:text-sm">
           <thead>
             <tr className="border-b border-border">
               <th className={`${HEAD} pr-4 text-left`}>Next 13 weeks</th>
@@ -262,6 +265,14 @@ function SignalTable({ signals }: { signals: FedWatchResponse["signals"] }) {
             </tbody>
           ))}
         </table>
+      </div>
+      <p className="mt-3 max-w-[90ch] font-mono text-[0.6875rem] text-muted-foreground/80">
+        Weekly since {formatShortDate(signals.history_start)}, or each asset&apos;s first price.
+        Signals are 13-week changes, read on the Friday after release and entered a week later. The
+        verdict controls false discoveries at {Math.round(signals.alpha * 100)}% across all{" "}
+        {signals.tests} tests.
+      </p>
+      </Disclosure>
       </div>
     </>
   );
@@ -383,12 +394,6 @@ export default function FedPage() {
       <section className="mt-8">
         <h2 className="text-sm font-semibold tracking-tight">Has Fed liquidity predicted returns?</h2>
         <SignalTable signals={data.signals} />
-        <p className="mt-3 max-w-[90ch] font-mono text-[0.6875rem] text-muted-foreground/80">
-          Weekly since {formatShortDate(data.signals.history_start)}, or each asset&apos;s first
-          price. Signals are 13-week changes, read on the Friday after release and entered a week
-          later. The verdict controls false discoveries at {Math.round(data.signals.alpha * 100)}%
-          across all {data.signals.tests} tests.
-        </p>
       </section>
     </div>
   );

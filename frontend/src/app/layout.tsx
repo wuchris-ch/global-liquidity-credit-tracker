@@ -15,7 +15,7 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: "Global Liquidity & Credit",
   description:
-    "A daily read on global liquidity and credit: regime, drivers, and the directional asset outlook.",
+    "What the Fed is doing, whether money is easy or tight, and what it has meant for markets and crypto.",
 };
 
 export const viewport: Viewport = {
@@ -43,10 +43,8 @@ export default function RootLayout({
             <footer className="border-t border-border">
               <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8">
                 <p className="font-mono text-xs text-muted-foreground">
-                  Sources: FRED, BIS, World Bank, NY Fed, Yahoo Finance.
-                  Dashboard updates run every 12 hours; research collections
-                  show their capture dates. Check each data-through date. Not
-                  investment advice.
+                  Sources: Federal Reserve, New York Fed, FRED, BIS, Yahoo Finance, State Street,
+                  OCC, DefiLlama and ZecHub. Updated every 12 hours. Not investment advice.
                 </p>
               </div>
             </footer>

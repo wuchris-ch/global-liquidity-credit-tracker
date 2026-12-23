@@ -46,55 +46,9 @@ from src.config import (
 )
 from src.data_quality import build_glci_trust_payload, series_freshness
 from src.etl.source_cache import SourceCache
-from src.release_calendar import next_release_due, period_end
 from src.etl.storage import DataStorage
-
-# Mirrors CATEGORY_MAP in src/api/server.py; kept here to avoid FastAPI import.
-CATEGORY_MAP: Dict[str, str] = {
-    "fed_total_assets": "Central Banks",
-    "ecb_total_assets": "Central Banks",
-    "boj_total_assets": "Central Banks",
-    "pboc_total_assets": "Central Banks",
-    "fed_treasury_general_account": "Central Banks",
-    "fed_reverse_repo": "Central Banks",
-    "fed_reserve_balances": "Central Banks",
-    "sofr": "Funding Rates",
-    "fed_funds_rate": "Funding Rates",
-    "euro_short_term_rate": "Funding Rates",
-    "us_m2": "Money Supply",
-    "eu_m3": "Money Supply",
-    "china_m2": "Money Supply",
-    "japan_m2": "Money Supply",
-    "ted_spread": "Credit Spreads",
-    "ice_bofa_us_high_yield_spread": "Credit Spreads",
-    "ice_bofa_us_ig_spread": "Credit Spreads",
-    "sp500_price": "Equities",
-    "russell2000_price": "Equities",
-    "nasdaq100": "Equities",
-    "semis_price": "Equities",
-    "gold_price": "Commodities",
-    "silver_price": "Commodities",
-    "bitcoin_price": "Crypto",
-    "ethereum_price": "Crypto",
-    "zcash_price": "Crypto",
-    "ena_price": "Crypto",
-    "long_bond_price": "Fixed Income",
-    "vix": "Volatility",
-    "move_index": "Volatility",
-    "nfci": "Financial Conditions",
-    "us_bank_credit_total": "Bank Credit",
-    "us_bank_loans_leases": "Bank Credit",
-    "us_consumer_credit": "Consumer Credit",
-    "us_commercial_paper": "Commercial Paper",
-    "bis_credit_us": "BIS Credit",
-    "bis_credit_eu": "BIS Credit",
-    "bis_credit_cn": "BIS Credit",
-    "bis_credit_jp": "BIS Credit",
-    "bis_credit_gap_us": "Credit Gap",
-    "bis_credit_gap_eu": "Credit Gap",
-    "bis_credit_gap_cn": "Credit Gap",
-    "bis_credit_gap_jp": "Credit Gap",
-}
+from src.release_calendar import next_release_due, period_end
+from src.series_catalog import series_group, series_name
 
 REGIME_LABELS = {-1: "tight", 0: "neutral", 1: "loose"}
 REQUIRED_SECTOR_TICKERS = {
@@ -169,9 +123,9 @@ def export_series_list(
         items.append(
             {
                 "id": series_id,
-                "name": cfg.get("description", series_id),
+                "name": series_name(series_id, cfg),
                 "source": cfg.get("source", "unknown").upper(),
-                "category": CATEGORY_MAP.get(series_id, "Other"),
+                "category": series_group(series_id),
                 "frequency": cfg.get("frequency", "unknown"),
                 "unit": cfg.get("unit", ""),
             }
@@ -198,7 +152,7 @@ def export_single_series(
 
     payload = {
         "id": series_id,
-        "name": cfg.get("description", series_id),
+        "name": series_name(series_id, cfg),
         "source": source.upper() if source else "",
         "unit": cfg.get("unit", ""),
         "data": data_points,

@@ -249,20 +249,29 @@ def liquidity_signals(table: pd.DataFrame) -> dict[str, pd.Series]:
     }
 
 
-def evaluate_signals(fetcher: DataFetcher, table: pd.DataFrame) -> dict:
-    """Ask whether each kind of liquidity has come before different returns."""
+def signal_tests(
+    fetcher: DataFetcher,
+    signals: dict[str, pd.Series],
+    assets: dict[str, tuple[str, ...]],
+) -> list[dict]:
+    """Compare returns after unusually high and low readings of each signal.
+
+    ``assets`` lists the assets tested against each signal. Every test in the
+    returned list shares one correction for multiple testing.
+    """
     rng = np.random.default_rng(RNG_SEED)
+    regimes = {name: rolling_zscore_regime(signal)["regime"] for name, signal in signals.items()}
     rows = []
-    signals = liquidity_signals(table)
-    for asset_id in SIGNAL_ASSETS:
+    for asset_id in dict.fromkeys(asset for names in assets.values() for asset in names):
         prices = _series(fetcher, asset_id).resample("W-FRI").last().ffill(limit=1)
         returns = compute_forward_returns(prices, HORIZONS)
-        for name, signal in signals.items():
-            regimes = rolling_zscore_regime(signal)["regime"].reindex(returns.index)
+        for name in signals:
+            if asset_id not in assets[name]:
+                continue
             for horizon in HORIZONS:
                 result = regime_gap(
                     returns[f"fwd_{horizon}w"].to_numpy(),
-                    regimes.to_numpy(),
+                    regimes[name].reindex(returns.index).to_numpy(),
                     block_size=horizon,
                     rng=rng,
                     n_iter=2000,
@@ -282,13 +291,26 @@ def evaluate_signals(fetcher: DataFetcher, table: pd.DataFrame) -> dict:
     ):
         row["q_value"] = float(q_value)
         row["supported"] = bool(q_value <= MULTIPLE_TESTING_ALPHA)
+    return rows
+
+
+def describe_tests(
+    signals: dict[str, pd.Series], labels: dict[str, str], rows: list[dict]
+) -> dict:
     return {
-        "labels": SIGNAL_LABELS,
-        "tests": len(tested),
+        "labels": labels,
+        "tests": sum(row["p_value"] is not None for row in rows),
         "alpha": MULTIPLE_TESTING_ALPHA,
         "history_start": min(s.index[0] for s in signals.values()).strftime("%Y-%m-%d"),
         "results": rows,
     }
+
+
+def evaluate_signals(fetcher: DataFetcher, table: pd.DataFrame) -> dict:
+    """Ask whether each kind of liquidity has come before different returns."""
+    signals = liquidity_signals(table)
+    rows = signal_tests(fetcher, signals, dict.fromkeys(signals, SIGNAL_ASSETS))
+    return describe_tests(signals, SIGNAL_LABELS, rows)
 
 
 def _money(value: float) -> str:
@@ -402,8 +424,8 @@ def write_brief(policy: dict, status: dict, windows: dict, repo: dict) -> dict:
         parts.sort(reverse=True)
         cause = " and ".join(text for _, text in parts)
         sentences.append(
-            f"Net liquidity {verb} {_money(total)} over four weeks"
-            + (f": {cause}." if cause else ".")
+            f"Net liquidity {verb} {_money(total)} over four weeks."
+            + (f" {cause[0].upper()}{cause[1:]}." if cause else "")
         )
     pressure = repo["average_4w_bp"]
     side = "above" if pressure >= 0 else "below"

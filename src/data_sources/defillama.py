@@ -1,4 +1,4 @@
-"""DefiLlama client for stablecoin supply and Ethena yield history (no key)."""
+"""DefiLlama client for stablecoin supply and Ethena yield and fees (no key)."""
 
 from pathlib import Path
 
@@ -9,7 +9,8 @@ from .base import BaseClient
 
 
 class DefiLlamaClient(BaseClient):
-    """Read daily series addressed as supply:all, supply:<id> or yield:<pool>."""
+    """Read daily series addressed as supply:all, supply:<id>, yield:<pool>,
+    fees:<protocol> or revenue:<protocol>."""
 
     source_name = "defillama"
 
@@ -38,10 +39,15 @@ class DefiLlamaClient(BaseClient):
         elif kind == "yield":
             rows = self._get(f"https://yields.llama.fi/chart/{key}")["data"]
             pairs = [(row["timestamp"], row.get("apy")) for row in rows]
+        elif kind in ("fees", "revenue"):
+            data_type = {"fees": "dailyFees", "revenue": "dailyRevenue"}[kind]
+            pairs = self._get(
+                f"https://api.llama.fi/summary/fees/{key}?dataType={data_type}"
+            )["totalDataChart"]
         else:
             raise ValueError(f"Unknown DefiLlama series: {series_id}")
 
-        unit = "s" if kind == "supply" else None
+        unit = None if kind == "yield" else "s"
         df = pd.DataFrame(pairs, columns=["date", "value"]).dropna()
         df["date"] = (
             pd.to_datetime(df["date"], unit=unit, utc=True)

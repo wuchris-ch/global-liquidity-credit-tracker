@@ -4,25 +4,55 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const SECTIONS = [
+interface Section {
+  href: string;
+  label: string;
+  /** Pages grouped under this section, shown as a second row. */
+  pages?: { href: string; label: string }[];
+}
+
+const SECTIONS: Section[] = [
   { href: "/", label: "Today" },
-  { href: "/fed", label: "The Fed" },
+  {
+    href: "/fed",
+    label: "The Fed",
+    pages: [
+      { href: "/fed", label: "What it is doing" },
+      { href: "/plumbing", label: "Money market charts" },
+    ],
+  },
   { href: "/glci", label: "Index" },
-  { href: "/flows", label: "Leadership" },
+  {
+    href: "/flows",
+    label: "Markets",
+    pages: [
+      { href: "/flows", label: "What is leading" },
+      { href: "/playbook", label: "What history says" },
+    ],
+  },
   { href: "/crypto", label: "Crypto" },
-  { href: "/playbook", label: "Playbook" },
-  { href: "/plumbing", label: "Plumbing" },
-  { href: "/explorer", label: "Explorer" },
-  { href: "/research", label: "Research" },
+  {
+    href: "/explorer",
+    label: "Explore",
+    pages: [
+      { href: "/explorer", label: "Compare series" },
+      { href: "/research", label: "Research" },
+    ],
+  },
 ];
 
-function isActive(pathname: string, href: string) {
+function matches(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function isActive(pathname: string, section: Section) {
+  return (section.pages ?? [section]).some(({ href }) => matches(pathname, href));
+}
+
 export function Masthead() {
   const pathname = usePathname();
+  const pages = SECTIONS.find((section) => isActive(pathname, section))?.pages;
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
@@ -47,19 +77,44 @@ export function Masthead() {
           </time>
         </div>
         <nav aria-label="Sections" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <ul className="flex gap-6">
-            {SECTIONS.map(({ href, label }) => {
-              const active = isActive(pathname, href);
+          <ul className="flex justify-between gap-4 sm:justify-start sm:gap-7">
+            {SECTIONS.map((section) => {
+              const active = isActive(pathname, section);
               return (
-                <li key={href} className="shrink-0">
+                <li key={section.href} className="shrink-0">
+                  <Link
+                    href={section.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "block border-b-2 py-2.5 text-[0.8125rem] font-medium tracking-wide transition-colors sm:text-sm",
+                      active
+                        ? "border-foreground text-foreground"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {section.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+      {pages && (
+        <nav aria-label="Pages in this section" className="border-t border-border">
+          <ul className="mx-auto flex w-full max-w-6xl gap-6 px-4 sm:px-8">
+            {pages.map(({ href, label }) => {
+              const active = matches(pathname, href);
+              return (
+                <li key={href}>
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "block border-b-2 pb-2.5 text-[0.8125rem] font-medium tracking-wide transition-colors",
+                      "block py-2.5 text-[0.8125rem] transition-colors",
                       active
-                        ? "border-foreground text-foreground"
-                        : "border-transparent text-muted-foreground hover:text-foreground"
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {label}
@@ -69,7 +124,7 @@ export function Masthead() {
             })}
           </ul>
         </nav>
-      </div>
+      )}
     </header>
   );
 }

@@ -6,8 +6,10 @@ import { cn } from "@/lib/utils";
 
 const SECTIONS = [
   { href: "/", label: "Today" },
+  { href: "/fed", label: "The Fed" },
   { href: "/glci", label: "Index" },
   { href: "/flows", label: "Leadership" },
+  { href: "/crypto", label: "Crypto" },
   { href: "/playbook", label: "Playbook" },
   { href: "/plumbing", label: "Plumbing" },
   { href: "/explorer", label: "Explorer" },

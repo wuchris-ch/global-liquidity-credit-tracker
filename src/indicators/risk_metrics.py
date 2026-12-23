@@ -100,6 +100,9 @@ ASSET_CONFIG = {
     "zcash_price": {
         "name": "Zcash", "category": "Crypto", "annualization_factor": 365
     },
+    "ena_price": {
+        "name": "Ethena", "category": "Crypto", "annualization_factor": 365
+    },
     "long_bond_price": {"name": "Long Bonds (TLT)", "category": "Fixed Income"},
 }
 

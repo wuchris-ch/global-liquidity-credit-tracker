@@ -125,12 +125,10 @@ class TestStressConfiguration:
         }
 
         assert components == {
-            "ice_bofa_us_high_yield_spread",
-            "ice_bofa_us_ig_spread",
-            "sofr",
-            "fed_funds_rate",
+            "corporate_baa_spread",
+            "corporate_aaa_spread",
+            "cp_funding_spread",
             "vix",
-            "nfci",
         }
 
 

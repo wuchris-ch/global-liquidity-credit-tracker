@@ -32,7 +32,7 @@ def _snapshot(signal_date: str, computed_at: str, regime: int, glci: float) -> d
 def _save_prices(storage: DataStorage, dates, values) -> None:
     storage.save_raw(
         pd.DataFrame({"date": pd.to_datetime(dates), "value": values}),
-        "fred",
+        "yfinance",
         "sp500_price",
     )
 
@@ -59,6 +59,7 @@ def test_live_record_selects_first_publication_and_waits_for_later_bar(tmp_path)
     )
 
     assert result["ledger"] == {
+        "current_model_signal_dates": 1,
         "vintage_count": 2,
         "unique_signal_dates": 1,
         "duplicate_vintages": 1,

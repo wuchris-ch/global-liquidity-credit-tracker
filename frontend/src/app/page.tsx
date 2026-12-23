@@ -7,6 +7,8 @@ import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { useBacktestData } from "@/hooks/use-backtest-data";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useGLCITrust } from "@/hooks/use-glci-trust";
+import { useDrivers, useFedWatch } from "@/hooks/use-documents";
+import { driversSentence, flowDollars } from "@/lib/insights";
 import { GlciChart } from "@/components/glci-chart";
 import { ChartSection } from "@/components/chart-section";
 import { RangeTabs } from "@/components/range-tabs";
@@ -171,12 +173,14 @@ export default function TodayPage() {
   const backtest = useBacktestData();
   const flows = useFlowsData();
   const trust = useGLCITrust();
+  const fed = useFedWatch();
+  const drivers = useDrivers();
 
   const netLiquidity = useIndexData("fed_net_liquidity", VITALS_RANGE);
   const rrp = useSeriesData("fed_reverse_repo", VITALS_RANGE);
   const tga = useSeriesData("fed_treasury_general_account", VITALS_RANGE);
   const hySpread = useSeriesData("ice_bofa_us_high_yield_spread", VITALS_RANGE);
-  const sofr = useSeriesData("sofr", VITALS_RANGE);
+  const repoSpread = useSeriesData("sofr_iorb_spread", VITALS_RANGE);
   const stress = useIndexData("usd_funding_stress", VITALS_RANGE);
 
   const standing = useMemo(
@@ -193,11 +197,11 @@ export default function TodayPage() {
       { label: "The reverse-repo facility", data: rrp.data, scale: 1e9, unit: "usd", goodWhen: "down", flatBelow: 2e9 },
       { label: "The Treasury General Account", data: tga.data, scale: 1e6, unit: "usd", goodWhen: "down", flatBelow: 2e9 },
       { label: "High-yield spreads", data: hySpread.data, scale: 100, unit: "bps", goodWhen: "down", flatBelow: 4 },
-      { label: "SOFR", data: sofr.data, unit: "pct", goodWhen: "down", flatBelow: 0.02 },
+      { label: "Repo rates over the Fed's reserve rate", data: repoSpread.data, scale: 100, unit: "bps", goodWhen: "down", flatBelow: 2 },
       { label: "The credit-stress index", data: stress.data, unit: "index", goodWhen: "down", flatBelow: 0.15 },
     ];
     return buildChangeItems(specs);
-  }, [netLiquidity.data, rrp.data, tga.data, hySpread.data, sofr.data, stress.data]);
+  }, [netLiquidity.data, rrp.data, tga.data, hySpread.data, repoSpread.data, stress.data]);
 
   const flowsTeaser = useMemo(
     () => {
@@ -282,11 +286,54 @@ export default function TodayPage() {
           {standingSentence(g, standing)} {attributionSentence(g.pillars)}
         </p>
         {isStale && (
-          <p className="mt-3 font-mono text-xs text-negative">
-            Note: the latest data point is {formatShortDate(g.date)}; the pipeline may be behind.
+          <p role="alert" className="mt-4 max-w-[70ch] border-y border-negative py-3 font-serif text-negative">
+            This page is out of date. The latest reading is from {formatShortDate(g.date)}, so treat
+            everything here as history until the data updates.
           </p>
         )}
       </section>
+
+      {fed.data && (
+        <>
+          <div className="rule mt-10" />
+          <section className="mt-8" aria-labelledby="fed-brief-title">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 id="fed-brief-title" className="text-sm font-semibold tracking-tight">
+                What the Fed is doing
+              </h2>
+              <Link href="/fed" className="shrink-0 font-mono text-xs text-primary underline-offset-4 hover:underline">
+                The Fed in detail →
+              </Link>
+            </div>
+            <div className="mt-4 grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="font-serif text-2xl leading-snug tracking-tight">{fed.data.brief.headline}</p>
+                <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-muted-foreground">
+                  {fed.data.brief.sentences.slice(1).join(" ")}
+                </p>
+                <p className="mt-3 font-mono text-xs text-muted-foreground">
+                  Four weeks to {formatShortDate(fed.data.as_of)} · Fed{" "}
+                  {flowDollars(fed.data.balance_sheet.windows["4"].fed_created)} · Treasury and reverse repo{" "}
+                  {flowDollars(fed.data.balance_sheet.windows["4"].cash_moved)} · Net{" "}
+                  {flowDollars(fed.data.balance_sheet.windows["4"].net_liquidity_change)}
+                </p>
+              </div>
+              <ul className="space-y-3 border-t border-border pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                {fed.data.news.slice(0, 4).map((item) => (
+                  <li key={`${item.url}-${item.title}`}>
+                    <span className="font-mono text-[0.6875rem] text-muted-foreground">
+                      {formatShortDate(item.date)}
+                    </span>
+                    <a href={item.url} className="block font-serif leading-snug underline-offset-4 hover:underline">
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Decision frame */}
       <div className="rule mt-10" />
@@ -303,7 +350,7 @@ export default function TodayPage() {
               </span>
             </div>
             <p className="mt-2 font-serif text-[1.0625rem] leading-relaxed text-muted-foreground">
-              {transition.detail}
+              {driversSentence(drivers.data) ?? transition.detail}
             </p>
 
             <h3 className="mt-7 text-sm font-semibold tracking-tight">What changed</h3>
@@ -403,7 +450,16 @@ export default function TodayPage() {
               </span>
             </p>
           )}
-          {latestSignalRevision && (
+          {!reconstructedHistory && (
+            <p className="mt-2 max-w-[90ch] font-serif text-sm leading-relaxed">
+              <span className="font-medium">Real-time history.</span>{" "}
+              <span className="text-muted-foreground">
+                Each past reading uses only data published by that week and a model fitted on earlier
+                weeks, so later revisions do not rewrite it.
+              </span>
+            </p>
+          )}
+          {latestSignalRevision && latestSignalRevision.vintage_count > 1 && (
             <p className="mt-2 max-w-[90ch] font-serif text-sm leading-relaxed">
               <span className="font-medium">Recorded revision behavior.</span>{" "}
               <span className="text-muted-foreground">
@@ -419,7 +475,7 @@ export default function TodayPage() {
       <ChartSection
         className="mt-8"
         title="Global Liquidity & Credit Index"
-        reading="Shaded bands mark the regime in force in the reconstructed series; the index is scaled to mean 100, one band per 10 points."
+        reading="Shaded bands mark the regime called at the time. 100 is the long-run average and each 10 points is one standard deviation."
         source="Composite of liquidity (40%), credit (35%) and inverted funding-stress (25%) factors. Weekly."
         control={<RangeTabs value={chartRange} onChange={setChartRange} ranges={["1y", "2y", "5y", "10y", "all"]} />}
       >
@@ -491,11 +547,11 @@ export default function TodayPage() {
             spark={hySpread.data.map((d) => d.value)}
           />
           <Vital
-            label="SOFR"
-            value={latestOf(sofr.data) != null ? `${latestOf(sofr.data)!.toFixed(2)}%` : null}
-            delta={(() => { const d = deltaOverDays(sofr.data, 7); return d != null ? `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(2)}pp` : null; })()}
-            deltaGood={null}
-            spark={sofr.data.map((d) => d.value)}
+            label="Repo pressure"
+            value={latestOf(repoSpread.data) != null ? `${Math.round(latestOf(repoSpread.data)! * 100)}bp` : null}
+            delta={(() => { const d = deltaOverDays(repoSpread.data, 7); return d != null ? `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))}bp` : null; })()}
+            deltaGood={(() => { const d = deltaOverDays(repoSpread.data, 7); return d != null ? d <= 0 : null; })()}
+            spark={repoSpread.data.map((d) => d.value)}
           />
           <Vital
             label="Credit stress"

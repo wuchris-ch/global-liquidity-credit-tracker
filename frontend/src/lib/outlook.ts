@@ -9,7 +9,7 @@ import type {
 } from "@/lib/api";
 
 export const PAIRED_BOOTSTRAP_METHOD = "paired_full_calendar_moving_block";
-export const PRODUCTION_GLCI_REGIME_METHOD = "rolling_104_period_zscore";
+export const PRODUCTION_GLCI_REGIME_METHOD = "rolling_104_period_zscore_sticky";
 
 const HORIZON_PREFERENCE: BacktestHorizon[] = ["13", "4", "26"];
 const DEFAULT_MIN_OBSERVATIONS = 20;

@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import get_series_config
+from ..data_quality import rows_for_current_model
 from ..etl.storage import DataStorage
 
 
@@ -223,7 +224,10 @@ def compute_live_evaluation(
     snapshots = storage.load_curated("indices", "glci_vintages")
     if snapshots is None:
         snapshots = pd.DataFrame()
-    publications = _first_publications(snapshots)
+    # Signals from a retired model stay in the ledger but are not evidence about
+    # the current one.
+    current_model = rows_for_current_model(snapshots)
+    publications = _first_publications(current_model)
 
     signal_dates = pd.to_datetime(
         snapshots.get("signal_date", pd.Series(dtype=object)),
@@ -242,6 +246,7 @@ def compute_live_evaluation(
             signal_dates.max().strftime("%Y-%m-%d") if not signal_dates.empty else None
         ),
     }
+    ledger["current_model_signal_dates"] = int(len(publications))
     methodology = {
         "signal_selection": "first_publication_per_signal_date",
         "entry_rule": "first_complete_W-FRI_bar_after_computed_at",

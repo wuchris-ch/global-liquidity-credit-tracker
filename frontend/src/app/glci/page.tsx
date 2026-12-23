@@ -13,6 +13,8 @@ import {
 } from "recharts";
 import { useGLCIData } from "@/hooks/use-series-data";
 import { useRegimeHistory } from "@/hooks/use-regime-history";
+import { useDrivers, useInputFreshness } from "@/hooks/use-documents";
+import { driversSentence } from "@/lib/insights";
 import { GlciChart } from "@/components/glci-chart";
 import { ChartSection } from "@/components/chart-section";
 import { RangeTabs } from "@/components/range-tabs";
@@ -218,6 +220,87 @@ function IndexSkeleton() {
   );
 }
 
+const ROUTE_NOTE: Record<string, string> = { mirror: "backup source", last_good: "last good copy" };
+
+function InputTable() {
+  const drivers = useDrivers();
+  const freshness = useInputFreshness();
+  const moves = drivers.data?.windows;
+  if (!moves?.["4"] || !freshness.data) return null;
+  const points = (weeks: string, id: string) =>
+    moves[weeks]?.inputs.find((item) => item.series_id === id)?.points ?? 0;
+  const rows = moves["4"].inputs.map((item) => ({
+    ...item,
+    source: freshness.data.find((entry) => entry.series_id === item.series_id),
+  }));
+  const cell = "py-2.5 pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const head = "py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
+  return (
+    <>
+      <div className="rule mt-10" />
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold tracking-tight">What moved it, input by input</h2>
+        <p className="mt-2 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
+          {driversSentence(drivers.data)}
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[40rem] border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">Input</th>
+                <th className={head}>1 week</th>
+                <th className={head}>4 weeks</th>
+                <th className={head}>13 weeks</th>
+                <th className={head}>Data through</th>
+                <th className={head}>Next due</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.series_id} className="border-b border-border">
+                  <td className="py-2.5 pr-4">
+                    <span className="flex items-center gap-2">
+                      <PillarDot name={row.pillar} />
+                      {row.label}
+                    </span>
+                  </td>
+                  {["1", "4", "13"].map((weeks) => (
+                    <td key={weeks} className={cell}>{signed(points(weeks, row.series_id), 1)}</td>
+                  ))}
+                  <td className={cell}>{formatShortDate(row.source?.last_date)}</td>
+                  <td className={`${cell} ${row.source?.is_stale ? "text-negative" : "text-muted-foreground"}`}>
+                    {row.source?.is_stale ? "Overdue" : formatDueDate(row.source?.next_due)}
+                    {row.source?.route && ROUTE_NOTE[row.source.route] ? ` (${ROUTE_NOTE[row.source.route]})` : ""}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <td className="py-2.5 pr-4 font-semibold">Index change</td>
+                {["1", "4", "13"].map((weeks) => (
+                  <td key={weeks} className={`${cell} font-semibold`}>
+                    {moves[weeks] ? signed(moves[weeks].index_change, 1) : "–"}
+                  </td>
+                ))}
+                <td colSpan={2} />
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
+          Index points. Weekly refitting accounts for the remaining{" "}
+          {["1", "4", "13"].map((weeks) => signed(moves[weeks]?.refit ?? 0, 1)).join(", ")} points.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function formatDueDate(date: string | null | undefined): string {
+  if (!date) return "–";
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
@@ -288,8 +371,9 @@ export default function GlciPage() {
         <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground">
           The GLCI combines three weekly latent factors: central-bank liquidity (40%), private
           credit growth (35%), and inverted funding stress (25%). Higher readings mean easier
-          conditions. The index is scaled to a mean of 100 and a standard deviation of 10. A
-          104-week rolling z-score sets the Loose, Neutral, and Tight regimes at ±1σ.
+          conditions, and 100 is the long-run average. Loose and Tight compare the latest reading with
+          the past two years, so the index can be loose against recent history and still below
+          average overall.
         </p>
         <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-2">
           <RegimeStamp regime={g.regime} detail={`${ordinal(standing.weeks)} week`} />
@@ -410,6 +494,8 @@ export default function GlciPage() {
         )}
       </section>
 
+      <InputTable />
+
       {/* Regime history */}
       <div className="rule mt-10" />
       <section className="mt-8">
@@ -452,10 +538,10 @@ export default function GlciPage() {
           <div>
             <h3 className="text-sm font-semibold tracking-tight">The three pillars</h3>
             <p className="mt-2 font-serif leading-relaxed">
-              The liquidity pillar (40%) tracks central-bank balance sheets, reserve balances,
-              and monetary aggregates. The credit pillar (35%) tracks bank lending and BIS
-              private-credit data. The funding-stress pillar (25%) tracks credit spreads and
-              funding rates, then enters inverted so higher stress lowers the index. Each component
+              The liquidity pillar (40%) tracks Fed net liquidity, the ECB and Bank of Japan balance
+              sheets, and US M2. The credit pillar (35%) tracks bank lending and BIS
+              private-credit data. The funding-stress pillar (25%) tracks Baa and Aaa
+              corporate spreads, bank funding costs, and stock volatility, then enters inverted so higher stress lowers the index. Each component
               is resampled weekly and transformed with a 104-week rolling z-score, a 52-week growth
               rate, or both. Its economic sign is set before factor extraction.
             </p>
@@ -480,8 +566,9 @@ export default function GlciPage() {
             <p className="mt-2 font-serif leading-relaxed">
               Fixed weights combine liquidity (0.40), credit (0.35), and inverted stress (0.25).
               The result is scaled to mean 100 and standard deviation 10, so one chart band equals
-              one standard deviation. The 104-week rolling z-score defines Tight below −1σ, Loose
-              above +1σ, and Neutral between them. Four-week momentum shows direction. The
+              one standard deviation. The 104-week rolling z-score starts a Tight regime below −1σ and
+              a Loose regime above +1σ. A regime ends once the reading falls back inside ±0.5σ, which
+              keeps the label from flipping on small moves. Four-week momentum shows direction. The
               boundary-pressure score is uncalibrated and uses distance to the nearest threshold
               plus the z-score trend.
             </p>
@@ -494,14 +581,11 @@ export default function GlciPage() {
               different from 1.1σ. The sample, long as it is, overlaps a
               limited number of macro cycles, so regime statistics partly
               describe those specific episodes. The historical relationships
-              in the playbook are conditional averages, not causal claims. The
-              backtest uses the same rolling 104-week classifier with a 20-week minimum
-              and enters on the next weekly bar. That controls classification
-              and execution timing, but it does not turn the upstream index
-              into a point-in-time series. Source revisions and factor
-              re-estimation can rewrite the displayed history, which should be
-              read as a current-vintage reconstruction rather than a simulated
-              live record.
+              in the playbook are averages after similar readings and do not show cause.
+              History is rebuilt week by week from FRED&apos;s release archive: each point uses the
+              values published by that Friday and a model fitted on earlier weeks. Where the archive
+              begins later than a series, which affects the older ECB, Bank of Japan and BIS data,
+              the usual publication delay is assumed.
             </p>
           </div>
         </div>

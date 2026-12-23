@@ -141,7 +141,7 @@ export function transitionView(momentum: number): TransitionView {
 
 /**
  * State the observable condition that would invalidate the current regime read.
- * Regime boundaries are weekly z-scores of +1 (loose) and -1 (tight).
+ * A regime starts beyond a weekly z-score of 1 and ends once it falls back to 0.5.
  */
 export function invalidationSentence(
   glci: Pick<GLCIResponse, "regime" | "zscore" | "momentum">
@@ -152,17 +152,17 @@ export function invalidationSentence(
   if (glci.regime === "loose") {
     const momentumClause =
       glci.momentum < 0
-        ? "Four-week momentum is already negative, so the regime boundary is the next confirmation."
+        ? "Four-week momentum is already negative, so the exit line is the next confirmation."
         : "A turn in four-week momentum below zero would be the earlier challenge.";
-    return `A weekly z-score below +1.0σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
+    return `A weekly z-score below +0.5σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
   }
 
   if (glci.regime === "tight") {
     const momentumClause =
       glci.momentum > 0
-        ? "Four-week momentum is already positive, so the regime boundary is the next confirmation."
+        ? "Four-week momentum is already positive, so the exit line is the next confirmation."
         : "A turn in four-week momentum above zero would be the earlier challenge.";
-    return `A weekly z-score above −1.0σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
+    return `A weekly z-score above −0.5σ would move the signal back to neutral; it is now ${current}. ${momentumClause}`;
   }
 
   if (direction === "building") {
@@ -176,6 +176,15 @@ export function invalidationSentence(
   }
 
   return `The neutral read holds between −1.0σ and +1.0σ; the index is now ${current}. A weekly break beyond either boundary, confirmed by momentum in the same direction, would change the view.`;
+}
+
+/** Place the index against its whole history, where 100 is the average. */
+export function longRunSentence(value: number): string {
+  const gap = value - 100;
+  const reading = value.toFixed(1);
+  if (Math.abs(gap) < 2.5) return `Against its full history it is close to average at ${reading}.`;
+  const size = Math.abs(gap) >= 10 ? "well" : "somewhat";
+  return `Against its full history it is ${size} ${gap > 0 ? "above" : "below"} average at ${reading}, where 100 is normal.`;
 }
 
 /**
@@ -192,7 +201,7 @@ export function standingSentence(
     glci.regime === "neutral" ? "the neutral band" : `${glci.regime} territory`;
   const tenure =
     standing.weeks === 1 ? "its first week" : `a ${ordinal(standing.weeks)} week`;
-  return `The index stands at ${glci.value.toFixed(1)}, ${sigma}σ ${side} its 104-week mean, in ${band} for ${tenure}.`;
+  return `The index is ${sigma}σ ${side} its two-year average, in ${band} for ${tenure}. ${longRunSentence(glci.value)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -248,7 +257,7 @@ export function attributionSentence(pillars: GLCIPillar[]): string {
   const [first, ...rest] = ranked;
   if (!rest.length) return `${phrase(first, true)}.`;
   const tail = rest.map((p) => phrase(p, false)).join(" and ");
-  return `${phrase(first, true)}; ${tail}.`;
+  return `${phrase(first, true)}, while ${tail}.`;
 }
 
 // ---------------------------------------------------------------------------

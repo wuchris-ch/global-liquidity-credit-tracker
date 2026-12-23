@@ -8,6 +8,7 @@ import pandas as pd
 
 from .config import get_index_config
 from .etl.storage import DataStorage
+from .release_calendar import is_overdue
 
 
 STALENESS_ALLOWANCE_DAYS = {
@@ -55,6 +56,38 @@ def freshness_state(
         return -1, True
     days_old = int((current.normalize() - latest.normalize()).days)
     return days_old, days_old < 0 or days_old > staleness_allowance_days(frequency)
+
+
+def series_freshness(
+    last_date: Any,
+    series_config: dict,
+    *,
+    now: Any | None = None,
+) -> tuple[int, bool]:
+    """Return an observation's age and whether its successor is overdue."""
+    frequency = series_config.get("frequency")
+    days_old, _ = freshness_state(last_date, frequency, now=now)
+    if days_old < 0:
+        return days_old, True
+    return days_old, is_overdue(
+        last_date,
+        frequency,
+        series_config.get("availability_lag_days"),
+        now=now,
+    )
+
+
+def rows_for_current_model(snapshots: pd.DataFrame) -> pd.DataFrame:
+    """Keep ledger rows written by the most recent model version.
+
+    A changed model is a different signal. Comparing its readings with an
+    earlier model's would report the redesign as a data revision.
+    """
+    if snapshots is None or snapshots.empty or "model_version" not in snapshots:
+        return snapshots
+    order = pd.to_datetime(snapshots["computed_at"], errors="coerce", utc=True)
+    versions = snapshots["model_version"].fillna("")
+    return snapshots.loc[versions == versions.loc[order.idxmax()]]
 
 
 def _safe_number(value: Any) -> float | int | None:
@@ -125,9 +158,9 @@ def _snapshot_summary(storage: DataStorage) -> dict:
 
     latest_signal_revision = None
     if latest_signal_date is not None:
-        latest_rows = snapshots_df.loc[
-            signal_dates == pd.Timestamp(latest_signal_date)
-        ].copy()
+        latest_rows = rows_for_current_model(
+            snapshots_df.loc[signal_dates == pd.Timestamp(latest_signal_date)]
+        ).copy()
         latest_rows["_computed_at"] = pd.to_datetime(
             latest_rows.get("computed_at", pd.Series(index=latest_rows.index)),
             errors="coerce",
@@ -299,11 +332,7 @@ def build_glci_trust_payload(
                     pillar_missing.add(series_id)
                 continue
 
-            _, is_stale = freshness_state(
-                latest,
-                component_config.get("frequency"),
-                now=now,
-            )
+            _, is_stale = series_freshness(latest, component_config, now=now)
             if is_stale:
                 stale_components.add(series_id)
                 pillar_stale.add(series_id)
@@ -365,8 +394,13 @@ def build_glci_trust_payload(
 
     return {
         "as_of": as_of,
-        "historical_mode": "reconstructed_current_vintage",
-        "point_in_time": False,
+        "historical_mode": metadata.get(
+            "historical_mode", "reconstructed_current_vintage"
+        ),
+        "point_in_time": metadata.get("point_in_time") is True,
+        "model_version": metadata.get("model_version"),
+        "history_start": _format_date(metadata.get("start_date")),
+        "assumed_release_share": metadata.get("assumed_release_share") or {},
         "frequency": "W-FRI",
         "snapshots": _snapshot_summary(storage),
         "data_quality": {

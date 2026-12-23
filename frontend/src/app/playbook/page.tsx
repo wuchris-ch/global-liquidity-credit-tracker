@@ -15,6 +15,7 @@ import {
   PRODUCTION_GLCI_REGIME_METHOD,
 } from "@/lib/outlook";
 import api from "@/lib/api";
+import { evidenceLabel, percent } from "@/lib/insights";
 import type {
   AssetRiskMetrics,
   BacktestAssetResult,
@@ -775,6 +776,78 @@ function ObservedLiveRecord({ evaluation }: { evaluation: BacktestLiveEvaluation
 // Loading skeleton
 // ---------------------------------------------------------------------------
 
+const GAP_HORIZONS = ["4", "13", "26"] as const;
+
+/** The direct question: did loose weeks lead to different returns than tight ones? */
+function RegimeGapSection({ assets, tests }: { assets: BacktestAssetResult[]; tests: number }) {
+  const cells = assets.flatMap((asset) =>
+    GAP_HORIZONS.map((horizon) => ({ asset, horizon, gap: asset.regime_gaps?.[horizon] }))
+  );
+  const supported = cells.filter((cell) => cell.gap?.supported);
+  const stocks = assets.find((asset) => asset.id === "sp500_price")?.regime_gaps?.["13"];
+  const rows = assets.filter((asset) => asset.regime_gaps?.["13"]?.gap != null);
+  if (!rows.length) return null;
+  const figure = "py-2.5 pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const head = "py-2 pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
+  return (
+    <>
+      <div className="rule mt-10" />
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold tracking-tight">Does loose liquidity lead to better returns?</h2>
+        <p className="mt-3 max-w-[70ch] font-serif text-xl leading-snug">
+          {supported.length === 0
+            ? "Not reliably, for any asset here."
+            : `For ${supported.length} of ${tests} asset and horizon pairs, yes.`}
+        </p>
+        {stocks?.mean_loose != null && stocks.mean_tight != null && (
+          <p className="mt-3 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed text-muted-foreground">
+            The S&amp;P 500 averaged {percent(stocks.mean_loose, 1)} over the 13 weeks after loose readings
+            and {percent(stocks.mean_tight, 1)} after tight ones.{" "}
+            {stocks.supported
+              ? "That difference holds up."
+              : "A gap that size turns up often enough when the timing is shuffled that it should not be traded on."}
+          </p>
+        )}
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">
+                  Average over the next 13 weeks
+                </th>
+                <th className={head}>After loose</th>
+                <th className={head}>After neutral</th>
+                <th className={head}>After tight</th>
+                <th className={head}>Loose minus tight</th>
+                <th className={head}>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((asset) => {
+                const gap = asset.regime_gaps!["13"];
+                return (
+                  <tr key={asset.id} className="border-b border-border">
+                    <td className="py-2.5 pr-4">{asset.name}</td>
+                    <td className={figure}>{percent(gap.mean_loose, 1)}</td>
+                    <td className={figure}>{percent(gap.mean_neutral, 1)}</td>
+                    <td className={figure}>{percent(gap.mean_tight, 1)}</td>
+                    <td className={figure}>{percent(gap.gap, 1)}</td>
+                    <td className="py-2.5 pl-4 text-right text-muted-foreground">{evidenceLabel(gap)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-[90ch] font-mono text-[0.6875rem] text-muted-foreground/80">
+          Real-time readings only. The verdict compares each gap with every other alignment of the
+          same two histories and corrects for {tests} tests.
+        </p>
+      </section>
+    </>
+  );
+}
+
 function PlaybookSkeleton() {
   return (
     <div className="animate-pulse space-y-6 pt-10 sm:pt-14" aria-label="Loading the playbook">
@@ -882,10 +955,9 @@ export default function PlaybookPage() {
           horizons keep hit rate, median, and sample size visible for comparison.
         </p>
         <p className="mt-4 max-w-[80ch] font-serif text-[0.9375rem] leading-relaxed text-muted-foreground">
-          These are conditional forward returns from reconstructed, current-vintage history, not a
-          point-in-time forecast. The rolling classifier uses only composite readings through each
-          signal week, but source revisions and factor re-estimation can still
-          change the past.
+          {backtest.data?.point_in_time
+            ? "Every signal here is rebuilt from data published by that week, with a model fitted only on earlier weeks. That removes hindsight from the signal. It does not make a past pattern repeat."
+            : "These are conditional forward returns from reconstructed, current-vintage history. Source revisions and model refitting can still change the past."}
         </p>
       </section>
 
@@ -905,6 +977,11 @@ export default function PlaybookPage() {
 
       {data ? (
         <>
+          <RegimeGapSection
+            assets={data.assets}
+            tests={data.inference?.regime_gap_tests_in_family ?? 0}
+          />
+
           {/* Directional read */}
           <div className="rule mt-10" />
           <section className="mt-8" aria-labelledby="directional-read-title">
@@ -1004,10 +1081,11 @@ export default function PlaybookPage() {
               <p>
                 <span className="font-medium">Regime labels.</span> The 104-week rolling z-score uses
                 only composite readings available through each week, with a 20-week minimum.
-                Tight is below −1σ, Loose is above +1σ, and Neutral is between them. This removes
-                future composite readings from the threshold step, but the full pipeline is not
-                point-in-time. Source revisions and factor re-estimation can change past values and
-                labels.
+                A regime starts beyond ±1σ and ends once the reading falls back inside ±0.5σ. This removes
+                future composite readings from the threshold step.{" "}
+                {data.point_in_time
+                  ? "The inputs enter on their release dates with the values published then."
+                  : "Source revisions and factor re-estimation can still change past values and labels."}
               </p>
               <p>
                 <span className="font-medium">Confidence intervals.</span> Forward windows overlap:

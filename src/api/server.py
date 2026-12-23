@@ -562,6 +562,29 @@ async def get_glci_freshness():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+def _computed_document(*parts: str) -> dict:
+    """Serve a document written by scripts/update_data.py."""
+    path = CURATED_DATA_PATH.joinpath(*parts)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Not computed yet. Run scripts/update_data.py")
+    return json.loads(path.read_text())
+
+
+@app.get("/api/glci/drivers")
+async def get_glci_drivers():
+    return _computed_document("indices", "glci_drivers.json")
+
+
+@app.get("/api/fed")
+async def get_fed_watch():
+    return _computed_document("fed", "fed_watch.json")
+
+
+@app.get("/api/crypto")
+async def get_crypto():
+    return _computed_document("crypto", "crypto.json")
+
+
 @app.get("/api/glci/trust")
 async def get_glci_trust():
     """Get the same GLCI provenance and fitted-input coverage as static export."""

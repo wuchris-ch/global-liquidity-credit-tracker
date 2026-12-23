@@ -8,7 +8,7 @@ import pytest
 from src.config import get_all_indices, get_all_series, get_index_config
 from src.indicators.risk_metrics import ASSET_CONFIG
 
-VALID_SOURCES = {"fred", "bis", "worldbank", "nyfed", "yfinance"}
+VALID_SOURCES = {"fred", "bis", "worldbank", "nyfed", "yfinance", "defillama", "derived"}
 VALID_FREQUENCIES = {"daily", "weekly", "monthly", "quarterly", "annual"}
 
 

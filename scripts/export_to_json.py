@@ -44,7 +44,9 @@ from src.config import (
     get_all_series,
     get_index_config,
 )
-from src.data_quality import build_glci_trust_payload, freshness_state
+from src.data_quality import build_glci_trust_payload, series_freshness
+from src.etl.source_cache import SourceCache
+from src.release_calendar import next_release_due, period_end
 from src.etl.storage import DataStorage
 
 # Mirrors CATEGORY_MAP in src/api/server.py; kept here to avoid FastAPI import.
@@ -75,6 +77,7 @@ CATEGORY_MAP: Dict[str, str] = {
     "bitcoin_price": "Crypto",
     "ethereum_price": "Crypto",
     "zcash_price": "Crypto",
+    "ena_price": "Crypto",
     "long_bond_price": "Fixed Income",
     "vix": "Volatility",
     "move_index": "Volatility",
@@ -179,6 +182,8 @@ def export_series_list(
 def export_single_series(
     storage: DataStorage, series_id: str, cfg: dict, output_dir: Path
 ) -> bool:
+    if cfg.get("publish") is False:
+        return False
     source = cfg.get("source")
     df = storage.load_raw(source, series_id)
     if df is None or df.empty:
@@ -410,36 +415,39 @@ def export_glci_freshness(
     storage: DataStorage, series_cfg: Dict[str, dict], output_dir: Path
 ) -> None:
     index_cfg = get_index_config("global_liquidity_credit_index") or {}
+    cache = SourceCache.from_env()
+    statuses = cache.statuses() if cache is not None else {}
     freshness = []
     for pillar_name, pillar_cfg in index_cfg.get("pillars", {}).items():
         for comp in pillar_cfg.get("components", []):
             sid = comp["series"]
             src = series_cfg.get(sid, {}).get("source", "unknown")
             last_date = storage.get_latest_date(src, sid)
+            cfg = series_cfg.get(sid, {})
+            row = {
+                "series_id": sid,
+                "label": cfg.get("label", sid),
+                "pillar": pillar_name,
+                "last_date": "unknown",
+                "days_old": -1,
+                "is_stale": True,
+                "next_due": None,
+                "route": statuses.get(sid, {}).get("route"),
+            }
             if last_date is not None:
-                frequency = str(
-                    series_cfg.get(sid, {}).get("frequency", "")
-                ).lower()
-                days_old, is_stale = freshness_state(last_date, frequency)
-                freshness.append(
-                    {
-                        "series_id": sid,
-                        "pillar": pillar_name,
-                        "last_date": fmt_date(last_date),
-                        "days_old": int(days_old),
-                        "is_stale": is_stale,
-                    }
+                days_old, is_stale = series_freshness(last_date, cfg)
+                frequency = cfg.get("frequency")
+                row.update(
+                    last_date=fmt_date(period_end(last_date, frequency)),
+                    days_old=int(days_old),
+                    is_stale=is_stale,
+                    next_due=fmt_date(
+                        next_release_due(
+                            last_date, frequency, cfg.get("availability_lag_days")
+                        )
+                    ),
                 )
-            else:
-                freshness.append(
-                    {
-                        "series_id": sid,
-                        "pillar": pillar_name,
-                        "last_date": "unknown",
-                        "days_old": -1,
-                        "is_stale": True,
-                    }
-                )
+            freshness.append(row)
     write_json(output_dir / "api" / "glci" / "freshness" / "index.json", freshness)
 
 
@@ -503,7 +511,10 @@ def export_risk_metrics(storage: DataStorage, output_dir: Path) -> bool:
         # Try to load rolling sharpe data
         rolling_df = storage.load_curated("risk", f"rolling_sharpe_{row['asset_id']}")
         if rolling_df is not None and not rolling_df.empty:
+            # One point a week draws the same line at a fifth of the size.
             rolling_df = rolling_df.sort_values("date")
+            weeks = pd.to_datetime(rolling_df["date"]).dt.to_period("W-FRI")
+            rolling_df = rolling_df.loc[~weeks.duplicated(keep="last")]
             asset["rolling_sharpe"] = [
                 {"date": fmt_date(r["date"]), "value": round(float(r["value"]), 3)}
                 for _, r in rolling_df.iterrows()
@@ -580,6 +591,15 @@ def export_flows(output_dir: Path) -> bool:
     return True
 
 
+def export_document(source: Path, output_dir: Path, endpoint: str) -> bool:
+    """Publish a computed JSON document unchanged."""
+    if not source.exists():
+        return False
+    with open(source) as f:
+        write_json(output_dir / "api" / endpoint / "index.json", json.load(f))
+    return True
+
+
 def validate_required_exports(output_dir: Path) -> list[str]:
     """Validate the static endpoints that production pages need to render."""
     errors = []
@@ -635,7 +655,9 @@ def validate_required_exports(output_dir: Path) -> list[str]:
                     f"incomplete trust payload in {rel_path}: "
                     + ", ".join(missing_keys)
                 )
-            elif payload.get("point_in_time") is not False:
+            elif (payload.get("point_in_time") is True) != (
+                payload.get("historical_mode") == "real_time_reconstruction"
+            ):
                 errors.append(f"incorrect point-in-time claim in {rel_path}")
         elif rel_path == "api/risk/index.json" and not payload.get("assets"):
             errors.append(f"empty assets in {rel_path}")
@@ -784,6 +806,14 @@ def export_all(
         print("[export] Skipped flows (no data - run flows computation first)")
     else:
         print("[export] Exported liquidity flows")
+
+    for source, endpoint in (
+        (CURATED_DATA_PATH / "indices" / "glci_drivers.json", "glci/drivers"),
+        (CURATED_DATA_PATH / "fed" / "fed_watch.json", "fed"),
+        (CURATED_DATA_PATH / "crypto" / "crypto.json", "crypto"),
+    ):
+        exported = export_document(source, output_dir, endpoint)
+        print(f"[export] {'Exported' if exported else 'Skipped'} {endpoint}")
 
     if require_production:
         errors = validate_required_exports(output_dir)

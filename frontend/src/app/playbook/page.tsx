@@ -1,20 +1,21 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useBacktestData } from "@/hooks/use-backtest-data";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useRiskData } from "@/hooks/use-risk-data";
 import { RegimeStamp, regimeLabel } from "@/components/regime-stamp";
 import { DataLoadError } from "@/components/data-load-error";
-import { DirectionalOutlookView } from "@/components/directional-outlook";
+import { Disclosure } from "@/components/disclosure";
 import { formatShortDate } from "@/lib/data-status";
 import { signed } from "@/lib/brief";
 import {
-  buildDirectionalOutlook,
   PAIRED_BOOTSTRAP_METHOD,
   PRODUCTION_GLCI_REGIME_METHOD,
+  selectHorizon,
 } from "@/lib/outlook";
 import api from "@/lib/api";
+import { evidenceLabel, percent } from "@/lib/insights";
 import type {
   AssetRiskMetrics,
   BacktestAssetResult,
@@ -22,6 +23,7 @@ import type {
   BacktestHorizon,
   BacktestLiveEvaluation,
   BacktestStats,
+  FlowDestination,
   Regime,
 } from "@/lib/api";
 
@@ -63,12 +65,12 @@ function useCanonicalRegime(): { regime: Regime | null; date: string | null; isL
 // Formatting (true minus signs throughout, mono tabular figures in markup)
 // ---------------------------------------------------------------------------
 
-/** "84%" — hit rates as whole numbers. */
+/** "84%", hit rates as whole numbers. */
 function hitPct(v: number | null | undefined): string {
   return v == null ? "–" : `${Math.round(v * 100)}%`;
 }
 
-/** "+7.4%" / "−2.1%" — medians as signed percents, one decimal. */
+/** "+7.4%" / "−2.1%", medians as signed percents with one decimal. */
 function medPct(v: number | null | undefined): string {
   return v == null ? "–" : `${signed(v * 100, 1)}%`;
 }
@@ -598,12 +600,12 @@ function RiskRow({ asset }: { asset: AssetRiskMetrics }) {
       tone: asset.annualized_return >= 0 ? "text-positive" : "text-negative",
     },
     { label: "Annual volatility", value: `${num(asset.annualized_volatility)}%` },
-    { label: "Full-sample Sharpe", value: num(asset.current_sharpe, 2) },
-    { label: "Max drawdown", value: `${num(asset.max_drawdown)}%`, tone: "text-negative" },
-    { label: "Weekly GLCI-change corr.", value: num(asset.correlation_with_glci, 2) },
-    { label: "Sharpe · loose", value: num(asset.sharpe_by_regime.loose, 2) },
-    { label: "Sharpe · neutral", value: num(asset.sharpe_by_regime.neutral, 2) },
-    { label: "Sharpe · tight", value: num(asset.sharpe_by_regime.tight, 2) },
+    { label: "Sharpe ratio", value: num(asset.current_sharpe, 2) },
+    { label: "Largest fall", value: `${num(asset.max_drawdown)}%`, tone: "text-negative" },
+    { label: "Moves with the index", value: num(asset.correlation_with_glci, 2) },
+    { label: "Sharpe when loose", value: num(asset.sharpe_by_regime.loose, 2) },
+    { label: "Sharpe when neutral", value: num(asset.sharpe_by_regime.neutral, 2) },
+    { label: "Sharpe when tight", value: num(asset.sharpe_by_regime.tight, 2) },
   ];
 
   return (
@@ -684,23 +686,15 @@ function LiveHorizonCell({
 
 function ObservedLiveRecord({ evaluation }: { evaluation: BacktestLiveEvaluation }) {
   const { ledger, methodology } = evaluation;
-  const statusLabel =
-    evaluation.status === "reportable"
-      ? "Reportable"
-      : evaluation.status === "collecting"
-        ? "Collecting evidence"
-        : "Unavailable";
+  const horizons = evaluation.assets.flatMap((asset) => Object.values(asset.horizons ?? {}));
+  const anyMatured = horizons.some((horizon) => horizon.matured > 0);
+  const firstResult = horizons
+    .flatMap((horizon) => horizon.next_maturity_date ?? [])
+    .sort()
+    .at(0);
 
   return (
-    <section className="mt-8" aria-labelledby="observed-live-record-title">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 id="observed-live-record-title" className="text-sm font-semibold tracking-tight">
-          Observed live record
-        </h2>
-        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted-foreground">
-          {statusLabel}
-        </span>
-      </div>
+    <div>
       {evaluation.status === "unavailable" ? (
         <p className="mt-3 max-w-[70ch] font-serif text-[0.9375rem] italic leading-relaxed text-muted-foreground">
           The published payload cannot evaluate recorded signals against later returns yet.
@@ -708,20 +702,16 @@ function ObservedLiveRecord({ evaluation }: { evaluation: BacktestLiveEvaluation
       ) : (
         <>
           <p className="mt-3 max-w-[75ch] font-serif text-[1.0625rem] leading-relaxed">
-            The ledger contains {ledger.unique_signal_dates} unique signal {ledger.unique_signal_dates === 1 ? "date" : "dates"} across {ledger.vintage_count} recorded {ledger.vintage_count === 1 ? "vintage" : "vintages"}
-            {ledger.duplicate_vintages > 0
-              ? `, including ${ledger.duplicate_vintages} later recomputations`
-              : ""}.
-            {evaluation.status === "collecting"
-              ? ` Regime-conditioned outcomes stay hidden until at least ${methodology.min_observations} have matured for an asset, horizon, and regime.`
-              : " At least one asset, horizon, and regime now clears the reporting minimum."}
+            The site has saved what it said for {ledger.unique_signal_dates} separate{" "}
+            {ledger.unique_signal_dates === 1 ? "week" : "weeks"}, from {formatShortDate(ledger.first_signal_date)} to{" "}
+            {formatShortDate(ledger.latest_signal_date)}. Only readings from the current model are scored
+            here.
+            {!anyMatured && firstResult ? ` The first results arrive on ${scheduledDate(firstResult)}.` : ""}
+            {anyMatured && evaluation.status === "collecting"
+              ? ` Results stay hidden until ${methodology.min_observations} have matured for an asset, holding period and label.`
+              : ""}
           </p>
-          {(ledger.first_signal_date || ledger.latest_signal_date) && (
-            <p className="mt-1.5 font-mono text-xs text-muted-foreground">
-              Recorded signal dates {formatShortDate(ledger.first_signal_date)} to {formatShortDate(ledger.latest_signal_date)}
-            </p>
-          )}
-          {evaluation.assets.length > 0 && (
+          {anyMatured && (
             <div className="mt-5 overflow-x-auto">
               <table className="w-full min-w-[46rem] border-collapse text-left">
                 <thead>
@@ -760,20 +750,154 @@ function ObservedLiveRecord({ evaluation }: { evaluation: BacktestLiveEvaluation
             </div>
           )}
           <p className="mt-4 max-w-[75ch] font-serif text-sm leading-relaxed text-muted-foreground">
-            One signal per date is frozen at its first publication, before the evaluated outcome,
-            and entry waits for the first complete Friday bar after publication. This record is
-            forward-safe, but the underlying source series and realized adjusted-price outcomes
-            are not yet stored as complete immutable vintages.
+            Each week&apos;s first published reading is the one that counts, and returns are measured
+            from the first full Friday after it.
           </p>
         </>
       )}
-    </section>
+    </div>
   );
 }
 
 // ---------------------------------------------------------------------------
 // Loading skeleton
 // ---------------------------------------------------------------------------
+
+/** The page title and the sentence that backs it. */
+function historyAnswer(assets: BacktestAssetResult[]): { title: string; detail: string } {
+  const gaps = assets.flatMap((asset) => Object.values(asset.regime_gaps ?? {}));
+  const tested = gaps.filter((gap) => gap.p_value != null).length;
+  const supported = gaps.filter((gap) => gap.supported).length;
+  const stocks = assets.find((asset) => asset.id === "sp500_price")?.regime_gaps?.["13"];
+  const title = !tested
+    ? "What history says."
+    : supported === 0
+      ? "Easy money has not reliably led to better returns."
+      : `Easy money has led to different returns in ${supported} of ${tested} tests.`;
+  if (stocks?.mean_loose == null || stocks.mean_tight == null) return { title, detail: "" };
+  return {
+    title,
+    detail:
+      `The S&P 500 averaged ${percent(stocks.mean_loose, 1)} over the 13 weeks after loose readings and ${percent(stocks.mean_tight, 1)} after tight ones. ` +
+      (stocks.supported
+        ? "That difference holds up."
+        : "Gaps that size turn up often when the timing is shuffled, so this is no basis for a trade."),
+  };
+}
+
+function TodayTable({
+  assets,
+  destinations,
+  regime,
+  horizon,
+}: {
+  assets: BacktestAssetResult[];
+  destinations: FlowDestination[];
+  regime: Regime;
+  horizon: BacktestHorizon;
+}) {
+  const rows = assets
+    .map((asset) => ({
+      asset,
+      stats: asset.results?.glci?.[regime]?.[horizon],
+      base: asset.base_rates?.[horizon]?.hit_rate,
+      now: destinations.find((item) => item.series_id === asset.id)?.ret_13w,
+    }))
+    .filter((row) => row.stats?.hit_rate != null);
+  if (!rows.length) return null;
+  const figure = "py-2.5 pl-2 sm:pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const head = "py-2 pl-2 sm:pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
+  return (
+    <>
+      <div className="rule mt-10" />
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold tracking-tight">After {regime} readings like today&apos;s</h2>
+        <p className="mt-2 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
+          How often each asset was higher {horizon} weeks later, next to how often it is higher after
+          any week.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-xs sm:min-w-[36rem] sm:text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">
+                  Asset
+                </th>
+                <th className={head}>Higher after {regime}</th>
+                <th className={head}>Higher after any week</th>
+                <th className={head}>Typical return after {regime}</th>
+                <th className={`${head} hidden sm:table-cell`}>Last 13 weeks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ asset, stats, base, now }) => (
+                <tr key={asset.id} className="border-b border-border">
+                  <td className="py-2.5 pr-4">{asset.name}</td>
+                  <td className={figure}>{hitPct(stats?.hit_rate)}</td>
+                  <td className={`${figure} text-muted-foreground`}>{hitPct(base)}</td>
+                  <td className={figure}>{medPct(stats?.median)}</td>
+                  <td className={`${figure} hidden text-muted-foreground sm:table-cell`}>{medPct(now)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}
+
+
+/** The direct question: did loose weeks lead to different returns than tight ones? */
+function RegimeGapSection({ assets, tests }: { assets: BacktestAssetResult[]; tests: number }) {
+  const rows = assets.filter((asset) => asset.regime_gaps?.["13"]?.gap != null);
+  if (!rows.length) return null;
+  const figure = "py-2.5 pl-2 sm:pl-4 text-right font-mono tabular-nums whitespace-nowrap";
+  const head = "py-2 pl-2 sm:pl-4 text-right text-xs font-medium tracking-wide text-muted-foreground";
+  return (
+    <>
+      <div className="rule mt-10" />
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold tracking-tight">Average return over the next 13 weeks</h2>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full border-collapse text-xs sm:min-w-[36rem] sm:text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="py-2 pr-4 text-left text-xs font-medium tracking-wide text-muted-foreground">
+                  Asset
+                </th>
+                <th className={head}>After loose</th>
+                <th className={`${head} hidden sm:table-cell`}>After neutral</th>
+                <th className={head}>After tight</th>
+                <th className={`${head} hidden sm:table-cell`}>Loose minus tight</th>
+                <th className={head}>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((asset) => {
+                const gap = asset.regime_gaps!["13"];
+                return (
+                  <tr key={asset.id} className="border-b border-border">
+                    <td className="py-2.5 pr-4">{asset.name}</td>
+                    <td className={figure}>{percent(gap.mean_loose, 1)}</td>
+                    <td className={`${figure} hidden sm:table-cell`}>{percent(gap.mean_neutral, 1)}</td>
+                    <td className={figure}>{percent(gap.mean_tight, 1)}</td>
+                    <td className={`${figure} hidden sm:table-cell`}>{percent(gap.gap, 1)}</td>
+                    <td className="whitespace-nowrap py-2.5 pl-2 text-right text-muted-foreground sm:pl-4">{evidenceLabel(gap)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-[90ch] font-mono text-[0.6875rem] text-muted-foreground/80">
+          Real-time readings only. The verdict compares each gap with every other alignment of the
+          same two histories and corrects for {tests} tests.
+        </p>
+      </section>
+    </>
+  );
+}
 
 function PlaybookSkeleton() {
   return (
@@ -818,17 +942,6 @@ export default function PlaybookPage() {
     classifierRegime != null &&
     canonical.regime !== classifierRegime;
 
-  const outlook = useMemo(
-    () =>
-      buildDirectionalOutlook(
-        productionBacktest,
-        flows.data,
-        regime,
-        canonical.date ?? productionBacktest?.date_range?.end
-      ),
-    [productionBacktest, flows.data, regime, canonical.date]
-  );
-
   const bothFailed = Boolean(backtest.error && risk.error);
   const stillLoading =
     canonical.isLoading ||
@@ -859,7 +972,8 @@ export default function PlaybookPage() {
   const fdrAlpha = data?.inference?.multiple_testing_alpha ?? null;
   const inferenceReadiness = data?.inference?.readiness;
   const inferenceReady = inferenceReadiness?.ready === true;
-  const focusHorizon = outlook?.horizon ?? "13";
+  const focusHorizon = selectHorizon(data, regime);
+  const answer = historyAnswer(data?.assets ?? []);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
@@ -867,25 +981,16 @@ export default function PlaybookPage() {
       <section className="pt-10 sm:pt-14">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            The Playbook
-            {data?.date_range?.end && ` · Backtest through ${formatShortDate(data.date_range.end)}`}
+            What history says
+            {data?.date_range?.end && ` · Data through ${formatShortDate(data.date_range.end)}`}
           </span>
           <RegimeStamp regime={regime} />
         </div>
         <h1 className="mt-4 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
-          What may do well after this signal.
+          {answer.title}
         </h1>
         <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Start with the preferred reportable horizon: 13 weeks when available, then 4, then 26.
-          Current price leadership is a separate confirmation check. The highlighted horizon shows
-          hit rate, median, base rate, edge, paired edge CI, adjusted q-value, and sample size. Other
-          horizons keep hit rate, median, and sample size visible for comparison.
-        </p>
-        <p className="mt-4 max-w-[80ch] font-serif text-[0.9375rem] leading-relaxed text-muted-foreground">
-          These are conditional forward returns from reconstructed, current-vintage history, not a
-          point-in-time forecast. The rolling classifier uses only composite readings through each
-          signal week, but source revisions and factor re-estimation can still
-          change the past.
+          {answer.detail}
         </p>
       </section>
 
@@ -905,37 +1010,33 @@ export default function PlaybookPage() {
 
       {data ? (
         <>
-          {/* Directional read */}
-          <div className="rule mt-10" />
-          <section className="mt-8" aria-labelledby="directional-read-title">
-            <h2 id="directional-read-title" className="text-sm font-semibold tracking-tight">
-              What the evidence supports
-            </h2>
-            <p className="mt-0.5 max-w-[75ch] font-serif text-[0.9375rem] italic leading-snug text-muted-foreground">
-              History sets the direction; trailing price leadership can confirm or challenge it.
-              Neither is a promise about the next return.
-            </p>
-            <div className="mt-5 max-w-4xl">
-              {outlook ? (
-                <DirectionalOutlookView outlook={outlook} />
-              ) : (
-                <p className="font-serif text-[0.9375rem] italic text-muted-foreground">
-                  Historical forward-return results are unavailable right now.
-                </p>
-              )}
-            </div>
-          </section>
+          <RegimeGapSection
+            assets={data.assets}
+            tests={data.inference?.regime_gap_tests_in_family ?? 0}
+          />
 
+          <TodayTable
+            assets={data.assets}
+            destinations={flows.data?.destinations ?? []}
+            regime={regime}
+            horizon={focusHorizon}
+          />
+
+          <div className="mt-12 space-y-[-1px]">
           {data.live_evaluation && (
-            <>
-              <div className="rule mt-10" />
+            <Disclosure
+              title="Live track record"
+              summary="Each reading is saved when it is published and scored later."
+            >
               <ObservedLiveRecord evaluation={data.live_evaluation} />
-            </>
+            </Disclosure>
           )}
 
-          {/* Forward returns table */}
-          <div className="rule mt-10" />
-          <section className="mt-8">
+          <Disclosure
+            title="Every holding period and label"
+            summary="Results over 4, 13 and 26 weeks, with ranges and sample sizes."
+          >
+          <section>
             <h2 className="text-sm font-semibold tracking-tight">
               Forward returns in {regime} regimes
             </h2>
@@ -971,9 +1072,7 @@ export default function PlaybookPage() {
             </p>
           </section>
 
-          {/* Regime comparison */}
-          <div className="rule mt-10" />
-          <section className="mt-8">
+          <section className="mt-10">
             <h2 className="text-sm font-semibold tracking-tight">
               The same assets across all three regimes
             </h2>
@@ -994,20 +1093,19 @@ export default function PlaybookPage() {
             </p>
           </section>
 
-          {/* Method and limits */}
-          <div className="rule mt-10" />
-          <section className="mt-8">
-            <h2 className="text-sm font-semibold tracking-tight">
-              What the backtest does and does not prove
-            </h2>
-            <div className="mt-4 max-w-[70ch] space-y-4 font-serif text-[1.0625rem] leading-relaxed">
+          </Disclosure>
+
+          <Disclosure title="How the tests work" summary="The method, its safeguards and its limits.">
+          <section>
+            <div className="max-w-[70ch] space-y-4 font-serif text-[1.0625rem] leading-relaxed">
               <p>
                 <span className="font-medium">Regime labels.</span> The 104-week rolling z-score uses
                 only composite readings available through each week, with a 20-week minimum.
-                Tight is below −1σ, Loose is above +1σ, and Neutral is between them. This removes
-                future composite readings from the threshold step, but the full pipeline is not
-                point-in-time. Source revisions and factor re-estimation can change past values and
-                labels.
+                A regime starts beyond ±1σ and ends once the reading falls back inside ±0.5σ. This removes
+                future composite readings from the threshold step.{" "}
+                {data.point_in_time
+                  ? "The inputs enter on their release dates with the values published then."
+                  : "Source revisions and factor re-estimation can still change past values and labels."}
               </p>
               <p>
                 <span className="font-medium">Confidence intervals.</span> Forward windows overlap:
@@ -1080,28 +1178,22 @@ export default function PlaybookPage() {
             </p>
           </section>
 
-          {/* Risk profile footnote */}
+          </Disclosure>
+
           {risk.data && risk.data.assets.length > 0 && (
-            <>
-              <div className="rule mt-10" />
-              <section className="mt-8">
-                <h2 className="text-sm font-semibold tracking-tight">Risk profile</h2>
-                <p className="mt-0.5 max-w-[70ch] font-serif text-[0.9375rem] italic leading-snug text-muted-foreground">
-                  Full-sample risk statistics for the assets with computed metrics. Sharpe ratios
-                  use excess returns over the 3-month Treasury rate.
-                </p>
-                <div className="mt-5">
-                  {risk.data.assets.map((asset) => (
-                    <RiskRow key={asset.id} asset={asset} />
-                  ))}
-                </div>
-                <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
-                  Regime Sharpes condition daily returns on the GLCI regime in force · max drawdown
-                  is peak to trough over the full sample
-                </p>
-              </section>
-            </>
+            <Disclosure
+              title="Risk by asset"
+              summary="Return, volatility, worst fall and how each asset moves with the index."
+            >
+              {risk.data.assets.map((asset) => (
+                <RiskRow key={asset.id} asset={asset} />
+              ))}
+              <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
+                Full history. Sharpe ratios use returns above the 3-month Treasury rate.
+              </p>
+            </Disclosure>
           )}
+          </div>
         </>
       ) : (
         <>

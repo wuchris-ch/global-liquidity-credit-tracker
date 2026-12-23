@@ -301,6 +301,9 @@ class TestExportGlciTrust:
             "snapshots",
             "data_quality",
             "pillar_stats",
+            "model_version",
+            "history_start",
+            "assumed_release_share",
         }
         assert payload["as_of"] is None
         assert payload["historical_mode"] == "reconstructed_current_vintage"
@@ -380,14 +383,14 @@ class TestExportGlciTrust:
         today = pd.Timestamp.now(tz="UTC").normalize()
         storage.save_raw(
             pd.DataFrame(
-                {"date": [today - pd.Timedelta(days=11)], "value": [1.0]}
+                {"date": [today - pd.Timedelta(days=40)], "value": [1.0]}
             ),
             "fred",
-            "fed_reverse_repo",
+            "ecb_total_assets",
         )
         storage.save_raw(
             pd.DataFrame(
-                {"date": [today - pd.Timedelta(days=40)], "value": [1.0]}
+                {"date": [today - pd.Timedelta(days=30)], "value": [1.0]}
             ),
             "fred",
             "boj_total_assets",
@@ -403,10 +406,10 @@ class TestExportGlciTrust:
         )
 
         stale = payload["data_quality"]["stale_components"]
-        assert "fed_reverse_repo" in stale
+        assert "ecb_total_assets" in stale
         assert "boj_total_assets" not in stale
         liquidity_quality = payload["pillar_stats"]["liquidity"]["data_quality"]
-        assert "fed_reverse_repo" in liquidity_quality["stale_series"]
+        assert "ecb_total_assets" in liquidity_quality["stale_series"]
         assert "boj_total_assets" not in liquidity_quality["stale_series"]
 
         freshness = json.loads(
@@ -415,7 +418,7 @@ class TestExportGlciTrust:
             ).read_text()
         )
         freshness_by_id = {item["series_id"]: item for item in freshness}
-        assert freshness_by_id["fed_reverse_repo"]["is_stale"] is True
+        assert freshness_by_id["ecb_total_assets"]["is_stale"] is True
         assert freshness_by_id["boj_total_assets"]["is_stale"] is False
 
     def test_snapshot_summary_and_as_of_are_exported(self, tmp_path):

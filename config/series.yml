@@ -28,17 +28,21 @@ series:
     source_id: WALCL
     country: US
     frequency: weekly
+    availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Fed total assets"
     description: "Federal Reserve Total Assets"
 
   fed_treasury_general_account:
     source: fred
-    source_id: WTREGEN
+    source_id: WDTGAL  # Wednesday level, to match WALCL. WTREGEN is a weekly average.
     country: US
     frequency: weekly
+    availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Treasury cash account"
     description: "Treasury General Account at Fed"
 
   fed_reverse_repo:
@@ -46,8 +50,10 @@ series:
     source_id: RRPONTSYD
     country: US
     frequency: daily
+    availability_lag_days: 0
     type: stock
     unit: billions_usd
+    label: "Overnight reverse repo"
     description: "Overnight Reverse Repurchase Agreements"
 
   fed_reserve_balances:
@@ -55,15 +61,117 @@ series:
     source_id: WRBWFRBL
     country: US
     frequency: weekly
+    availability_lag_days: 1
     type: stock
     unit: millions_usd
+    label: "Bank reserves at the Fed"
     description: "Reserve Balances with Federal Reserve Banks"
+
+  fed_net_liquidity_level:
+    source: derived
+    source_id: fed_net_liquidity_level
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Fed net liquidity"
+    description: "Fed Assets minus Treasury Account minus Reverse Repo"
+    components:
+      - series: fed_total_assets
+        weight: 1
+      - series: fed_treasury_general_account
+        weight: -1
+      # Reported in billions. The facility had no balance on days without data.
+      - series: fed_reverse_repo
+        weight: -1000
+        when_missing: 0
+
+  fed_treasury_holdings:
+    source: fred
+    source_id: TREAST
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Treasury securities"
+    description: "Treasury Securities Held Outright by the Fed"
+
+  fed_bill_holdings:
+    source: fred
+    source_id: WSHOBL
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Treasury bills"
+    description: "Treasury Bills Held Outright by the Fed"
+
+  fed_mbs_holdings:
+    source: fred
+    source_id: WSHOMCB
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Mortgage securities"
+    description: "Mortgage-Backed Securities Held Outright by the Fed"
+
+  fed_repo_lending:
+    source: fred
+    source_id: WORAL
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Repo lending"
+    description: "Fed Repurchase Agreements"
+
+  fed_loans:
+    source: fred
+    source_id: WLCFLL
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Discount window and other loans"
+    description: "Fed Liquidity and Credit Facility Loans"
+
+  fed_swap_lines:
+    source: fred
+    source_id: SWPT
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Central bank swap lines"
+    description: "Fed Central Bank Liquidity Swaps"
+
+  fed_reverse_repo_total:
+    source: fred
+    source_id: WLRRAL
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Reverse repo"
+    description: "Fed Reverse Repurchase Agreements, All Counterparties"
 
   ecb_total_assets:
     source: fred
     source_id: ECBASSETSW
     country: EU
     frequency: weekly
+    availability_lag_days: 4
+    vintages: true
+    label: "ECB balance sheet"
     type: stock
     unit: millions_eur
     description: "ECB Total Assets"
@@ -73,6 +181,9 @@ series:
     source_id: JPNASSETS
     country: JP
     frequency: monthly
+    availability_lag_days: 5
+    vintages: true
+    label: "Bank of Japan balance sheet"
     type: stock
     unit: hundred_millions_jpy
     description: "Bank of Japan Total Assets"
@@ -163,6 +274,7 @@ series:
     frequency: daily
     type: rate
     unit: percent
+    label: "Overnight repo rate (SOFR)"
     description: "Secured Overnight Financing Rate"
 
   fed_funds_rate:
@@ -172,6 +284,7 @@ series:
     frequency: daily
     type: rate
     unit: percent
+    label: "Fed funds rate"
     description: "Effective Federal Funds Rate"
 
   euro_short_term_rate:
@@ -191,6 +304,9 @@ series:
     source_id: M2SL
     country: US
     frequency: monthly
+    availability_lag_days: 26
+    vintages: true
+    label: "US M2 money supply"
     type: stock
     unit: billions_usd
     description: "US M2 Money Stock"
@@ -241,6 +357,7 @@ series:
     frequency: daily
     type: spread
     unit: percent
+    label: "High-yield bond spread"
     description: "ICE BofA US High Yield Index Option-Adjusted Spread"
 
   ice_bofa_us_ig_spread:
@@ -250,6 +367,7 @@ series:
     frequency: daily
     type: spread
     unit: percent
+    label: "Investment-grade bond spread"
     description: "ICE BofA US Corporate Index Option-Adjusted Spread"
 
   treasury_3m:
@@ -279,12 +397,121 @@ series:
     unit: percent
     description: "2-Year Treasury Constant Maturity Rate"
 
+  fed_target_upper:
+    source: fred
+    source_id: DFEDTARU
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    description: "Federal Funds Target Range, Upper Limit"
+
+  fed_target_lower:
+    source: fred
+    source_id: DFEDTARL
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    description: "Federal Funds Target Range, Lower Limit"
+
+  # Long-history stress inputs. FRED only carries three years of the ICE spreads
+  # above, which is too short to define what "stress" looks like.
+  corporate_baa_spread:
+    source: fred
+    source_id: BAA10Y
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: spread
+    unit: percent
+    label: "Baa corporate spread"
+    description: "Moody's Baa Corporate Yield minus 10-Year Treasury"
+
+  corporate_aaa_spread:
+    source: fred
+    source_id: AAA10Y
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: spread
+    unit: percent
+    label: "Aaa corporate spread"
+    description: "Moody's Aaa Corporate Yield minus 10-Year Treasury"
+
+  cp_rate_financial_3m:
+    source: fred
+    source_id: RIFSPPFAAD90NB
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    description: "90-Day AA Financial Commercial Paper Rate"
+
+  treasury_bill_3m:
+    source: fred
+    source_id: DTB3
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    description: "3-Month Treasury Bill Secondary Market Rate"
+
+  cp_funding_spread:
+    source: derived
+    source_id: cp_funding_spread
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: spread
+    unit: percent
+    label: "Bank funding spread"
+    description: "3-Month Financial Commercial Paper minus 3-Month Treasury Bill"
+    components:
+      - series: cp_rate_financial_3m
+        weight: 1
+      - series: treasury_bill_3m
+        weight: -1
+
+  interest_on_reserves:
+    source: fred
+    source_id: IORB
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    description: "Interest Rate on Reserve Balances"
+
+  sofr_iorb_spread:
+    source: derived
+    source_id: sofr_iorb_spread
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: spread
+    unit: percent
+    label: "Repo pressure"
+    description: "SOFR minus Interest on Reserve Balances"
+    components:
+      - series: sofr
+        weight: 1
+      - series: interest_on_reserves
+        weight: -1
+
   # Volatility Indices
   vix:
     source: fred
     source_id: VIXCLS
     country: US
     frequency: daily
+    availability_lag_days: 0
+    label: "Stock volatility (VIX)"
+    publish: false
     type: index
     unit: index
     description: "CBOE Volatility Index (VIX)"
@@ -295,6 +522,7 @@ series:
     source_id: NFCI
     country: US
     frequency: weekly
+    availability_lag_days: 5
     type: index
     unit: index
     description: "Chicago Fed National Financial Conditions Index"
@@ -307,6 +535,9 @@ series:
     source_id: TOTBKCR
     country: US
     frequency: weekly
+    availability_lag_days: 9
+    vintages: true
+    label: "US bank credit"
     type: stock
     unit: billions_usd
     description: "Total Bank Credit at US Commercial Banks"
@@ -316,6 +547,9 @@ series:
     source_id: TOTLL
     country: US
     frequency: weekly
+    availability_lag_days: 9
+    vintages: true
+    label: "US bank loans"
     type: stock
     unit: billions_usd
     description: "Total Loans and Leases at US Commercial Banks"
@@ -325,8 +559,11 @@ series:
     source_id: TOTALSL
     country: US
     frequency: monthly
+    availability_lag_days: 38
+    vintages: true
+    label: "US consumer credit"
     type: stock
-    unit: billions_usd
+    unit: millions_usd
     description: "Total Consumer Credit Owned and Securitized"
 
   us_commercial_paper:
@@ -334,6 +571,9 @@ series:
     source_id: COMPOUT
     country: US
     frequency: weekly
+    availability_lag_days: 1
+    vintages: true
+    label: "US commercial paper outstanding"
     type: stock
     unit: billions_usd
     description: "Commercial Paper Outstanding"
@@ -348,7 +588,9 @@ series:
     source_id: CRDQUSAPABIS  # BIS Q.US.P.A.M.XDC.A
     country: US
     frequency: quarterly
-    availability_lag_days: 90
+    availability_lag_days: 165
+    vintages: true
+    label: "US private credit (BIS)"
     type: stock
     unit: local_currency
     description: "BIS Credit to Private Non-Financial Sector - US"
@@ -358,7 +600,9 @@ series:
     source_id: CRDQXMAPABIS  # BIS Q.XM.P.A.M.XDC.A
     country: EU
     frequency: quarterly
-    availability_lag_days: 90
+    availability_lag_days: 165
+    vintages: true
+    label: "Euro area private credit (BIS)"
     type: stock
     unit: local_currency
     description: "BIS Credit to Private Non-Financial Sector - Euro Area"
@@ -368,7 +612,9 @@ series:
     source_id: CRDQCNAPABIS  # BIS Q.CN.P.A.M.XDC.A
     country: CN
     frequency: quarterly
-    availability_lag_days: 90
+    availability_lag_days: 165
+    vintages: true
+    label: "China private credit (BIS)"
     type: stock
     unit: local_currency
     description: "BIS Credit to Private Non-Financial Sector - China"
@@ -378,7 +624,9 @@ series:
     source_id: CRDQJPAPABIS  # BIS Q.JP.P.A.M.XDC.A
     country: JP
     frequency: quarterly
-    availability_lag_days: 90
+    availability_lag_days: 165
+    vintages: true
+    label: "Japan private credit (BIS)"
     type: stock
     unit: local_currency
     description: "BIS Credit to Private Non-Financial Sector - Japan"
@@ -429,39 +677,51 @@ series:
   # Asset Prices (for Risk Dashboard)
   # ===================
   sp500_price:
-    source: fred
-    source_id: SP500
+    source: yfinance
+    source_id: ^GSPC
+    # FRED carries only the latest ten years of this index.
+    fallbacks:
+      - source: fred
+        source_id: SP500
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: index
+    label: "S&P 500"
     description: "S&P 500 Index"
 
   gold_price:
     source: yfinance
     source_id: GLD
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Gold (GLD)"
     description: "Gold ETF (GLD)"
 
   russell2000_price:
     source: yfinance
     source_id: IWM
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Small caps (IWM)"
     description: "Russell 2000 ETF (IWM)"
 
   silver_price:
     source: yfinance
     source_id: SLV
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Silver (SLV)"
     description: "Silver ETF (SLV)"
 
   # Crypto prices come from FRED's Coinbase series rather than Yahoo so the
@@ -473,6 +733,7 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Bitcoin"
     description: "Bitcoin Price (USD, Coinbase)"
 
   ethereum_price:
@@ -482,25 +743,114 @@ series:
     frequency: daily
     type: price
     unit: usd
+    label: "Ethereum"
     description: "Ethereum Price (USD, Coinbase)"
 
   # FRED has no Coinbase ZEC series, so Zcash comes from Yahoo like the ETFs.
   zcash_price:
     source: yfinance
     source_id: ZEC-USD
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Zcash"
     description: "Zcash Price (USD)"
+
+  ena_price:
+    source: yfinance
+    source_id: ENA-USD
+    history_start: "2024-04-01"
+    country: Global
+    frequency: daily
+    type: price
+    unit: usd
+    label: "Ethena (ENA)"
+    description: "Ethena (ENA-USD)"
+
+  stablecoin_supply:
+    source: defillama
+    source_id: "supply:all"
+    country: Global
+    frequency: daily
+    type: stock
+    unit: usd
+    label: "Dollar stablecoin supply"
+    description: "Dollar Stablecoins in Circulation"
+
+  usde_supply:
+    source: defillama
+    source_id: "supply:146"
+    country: Global
+    frequency: daily
+    type: stock
+    unit: usd
+    label: "USDe supply"
+    description: "Ethena USDe in Circulation"
+
+  susde_yield:
+    source: defillama
+    source_id: "yield:66985a81-9c51-46ca-9977-42b4fe7bc6df"
+    country: Global
+    frequency: daily
+    type: rate
+    unit: percent
+    label: "Staked USDe yield"
+    description: "Ethena Staked USDe Yield"
+
+  ethena_fees:
+    source: defillama
+    source_id: "fees:ethena"
+    country: Global
+    frequency: daily
+    type: flow
+    unit: usd
+    publish: false
+    label: "Ethena protocol fees"
+    description: "Ethena Protocol Fees"
+
+  ethena_revenue:
+    source: defillama
+    source_id: "revenue:ethena"
+    country: Global
+    frequency: daily
+    type: flow
+    unit: usd
+    publish: false
+    label: "Ethena retained revenue"
+    description: "Ethena Protocol Revenue"
+
+  zcash_shielded_supply:
+    source: zechub
+    source_id: shielded_supply
+    country: Global
+    frequency: daily
+    type: stock
+    unit: zec
+    label: "Shielded Zcash"
+    description: "Zcash Held in Shielded Addresses"
+
+  zcash_total_supply:
+    source: zechub
+    source_id: total_supply
+    country: Global
+    frequency: daily
+    type: stock
+    unit: zec
+    publish: false
+    label: "Zcash supply"
+    description: "Zcash Total Supply"
 
   long_bond_price:
     source: yfinance
     source_id: TLT
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Long Treasuries (TLT)"
     description: "20+ Year Treasury Bond ETF (TLT)"
 
   # ===================
@@ -509,10 +859,12 @@ series:
   semis_price:
     source: yfinance
     source_id: SMH
+    history_start: "2000-01-01"
     country: US
     frequency: daily
     type: price
     unit: usd
+    label: "Semiconductors (SMH)"
     description: "Semiconductor ETF (SMH), AI-hardware proxy"
 
   nasdaq100:
@@ -522,6 +874,7 @@ series:
     frequency: daily
     type: price
     unit: index
+    label: "Nasdaq 100"
     description: "Nasdaq-100 Index"
 
 # ===================
@@ -532,15 +885,10 @@ indices:
     description: "Fed Net Liquidity = Total Assets - TGA - Reverse Repo"
     frequency: weekly
     components:
-      - series: fed_total_assets
+      # Built as a series so every part is read on the same Wednesday.
+      - series: fed_net_liquidity_level
         operation: add
         weight: 1.0
-      - series: fed_treasury_general_account
-        operation: subtract
-        weight: 1.0
-      - series: fed_reverse_repo
-        operation: subtract
-        weight: 1000.0  # Convert billions to millions
 
   usd_funding_stress:
     name: "USD Credit Stress"
@@ -585,17 +933,10 @@ indices:
         sign: 1  # Higher liquidity = higher index
         transforms: ["zscore", "growth"]
         components:
-          # US Fed
-          - series: fed_total_assets
+          # Fed assets net of the Treasury account and reverse repo
+          - series: fed_net_liquidity_level
             country: US
             sign: 1
-          - series: fed_reserve_balances
-            country: US
-            sign: 1
-          - series: fed_reverse_repo
-            sign: -1  # Drains liquidity (NEGATIVE effect)
-          - series: fed_treasury_general_account
-            sign: -1  # Drains liquidity (NEGATIVE effect)
           # ECB
           - series: ecb_total_assets
             country: EU
@@ -644,22 +985,19 @@ indices:
         sign: -1  # Higher stress = LOWER index (inverted)
         transforms: ["zscore"]
         components:
-          # Credit Spreads
-          - series: ice_bofa_us_high_yield_spread
+          # Credit spreads
+          - series: corporate_baa_spread
             sign: 1  # Higher spread = more stress
-          - series: ice_bofa_us_ig_spread
+          - series: corporate_aaa_spread
             sign: 1
-          # Funding Rates (level indicates tightness)
-          - series: sofr
+          # Bank funding
+          - series: cp_funding_spread
             sign: 1
-          - series: fed_funds_rate
-            sign: 1
-          # Volatility (stress indicator)
+          # Volatility
           - series: vix
             sign: 1
-          # Financial Conditions (higher = tighter)
-          - series: nfci
-            sign: 1
+          # NFCI is deliberately absent. It is the benchmark the index is
+          # tested against, so it cannot also be an ingredient.
 
 # ===================
 # Country GDP Weights (for weighted indices)

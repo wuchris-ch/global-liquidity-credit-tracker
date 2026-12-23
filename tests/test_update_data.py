@@ -48,6 +48,7 @@ def test_build_glci_snapshot_captures_latest_state_and_pillars(monkeypatch):
         "signal_date": "2026-07-10",
         "historical_mode": "reconstructed_current_vintage",
         "point_in_time": False,
+        "model_version": None,
         "frequency": "W-FRI",
         "model_revision": "local",
         "factor_method": "auto",

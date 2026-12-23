@@ -31,6 +31,15 @@ function normalizeDate(value: string | null | undefined): string | null {
   return datePart > todayISO ? todayISO : datePart;
 }
 
+/** A scheduled date, which may lie in the future. */
+export function formatScheduledDate(date: string | null | undefined): string {
+  if (!date) return "–";
+  return parseLocalDate(date.slice(0, 10)).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 function dayDiff(latestDate: string): number {
   const latest = parseLocalDate(latestDate);
   const today = parseLocalDate(localDateISO());

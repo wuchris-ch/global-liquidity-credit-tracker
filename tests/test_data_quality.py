@@ -41,11 +41,11 @@ def test_trust_coverage_counts_fitted_components_and_reports_exclusions(tmp_path
         for pillar_name in ("credit", "stress")
         for component in configured_pillars[pillar_name]["components"]
     }
-    sofr_config = get_all_series()["sofr"]
+    vix_config = get_all_series()["vix"]
     storage.save_raw(
         pd.DataFrame({"date": [pd.Timestamp("2026-07-10")], "value": [5.0]}),
-        sofr_config["source"],
-        "sofr",
+        vix_config["source"],
+        "vix",
     )
     storage.save_curated(
         pd.DataFrame({"date": [pd.Timestamp("2026-07-03")], "value": [101.0]}),
@@ -76,7 +76,7 @@ def test_trust_coverage_counts_fitted_components_and_reports_exclusions(tmp_path
     assert payload["data_quality"]["excluded_components"] == [excluded]
     assert payload["data_quality"]["failed_pillars"] == ["credit", "stress"]
     assert failed_components <= set(payload["data_quality"]["missing_components"])
-    assert "sofr" in payload["data_quality"]["missing_components"]
+    assert "vix" in payload["data_quality"]["missing_components"]
     assert set(
         payload["pillar_stats"]["stress"]["data_quality"]["missing_series"]
     ) == {

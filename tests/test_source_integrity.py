@@ -109,7 +109,7 @@ class TestConfiguredSourceIdentity:
             "bis_credit_cn",
             "bis_credit_jp",
         ):
-            assert series[series_id]["availability_lag_days"] == 90
+            assert series[series_id]["availability_lag_days"] == 165
             assert series[series_id]["source"] == "fred"
 
 

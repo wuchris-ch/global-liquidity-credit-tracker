@@ -2,9 +2,9 @@
 
 Evaluates whether reconstructed GLCI regime classifications predict forward
 returns. The GLCI uses the production 104-week rolling classifier; NFCI uses
-an expanding-history benchmark. The upstream GLCI series is built from the
-current data vintage and is not point-in-time history. Compares both classifiers
-against unconditional buy-and-hold base rates.
+an expanding-history benchmark. Whether the GLCI history is real-time or a
+current-vintage reconstruction is read from the stored index metadata. Compares
+both classifiers against unconditional buy-and-hold base rates.
 
 Outputs:
   data/curated/backtest/track_record.parquet (long-format table)
@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 import numpy as np
@@ -27,6 +27,7 @@ from ..etl.fetcher import DataFetcher
 from ..etl.storage import DataStorage
 from .live_evaluation import compute_live_evaluation
 from .risk_metrics import ASSET_CONFIG
+from .transforms import classify_regimes
 
 
 HORIZONS = [4, 13, 26]
@@ -34,7 +35,6 @@ REGIME_LABELS = {-1: "tight", 0: "neutral", 1: "loose"}
 BURN_IN_PERIODS = 52
 GLCI_REGIME_WINDOW = 104
 GLCI_REGIME_MIN_PERIODS = 20
-REGIME_THRESHOLDS = (-1.0, 1.0)
 MIN_OBS_PER_REGIME = 20
 BOOTSTRAP_ITERATIONS = 5000
 BOOTSTRAP_METHOD = "paired_full_calendar_moving_block"
@@ -43,7 +43,8 @@ MIN_FINITE_BOOTSTRAP_FRACTION = 0.80
 EDGE_STANDARD_ERROR_METHOD = (
     "sample_standard_deviation_of_paired_moving_block_bootstrap_edge_draws"
 )
-EDGE_P_VALUE_METHOD = "two_sided_normal_approximation_from_bootstrap_standard_error"
+EDGE_P_VALUE_METHOD = "circular_shift_placebo"
+MIN_PLACEBO_SHIFT_WEEKS = 26
 MULTIPLE_TESTING_METHOD = "benjamini_yekutieli"
 MULTIPLE_TESTING_ALPHA = 0.10
 MULTIPLE_TESTING_FAMILY = (
@@ -56,8 +57,8 @@ FREQUENCY = "W-FRI"
 ENTRY_LAG_WEEKS = 1
 HISTORICAL_MODE = "reconstructed_current_vintage"
 POINT_IN_TIME_HISTORY = False
-GLCI_REGIME_METHOD = "rolling_104_period_zscore"
-NFCI_REGIME_METHOD = "expanding_zscore"
+GLCI_REGIME_METHOD = "rolling_104_period_zscore_sticky"
+NFCI_REGIME_METHOD = "expanding_zscore_sticky"
 GLCI_CARRY_FORWARD_WEEKS = 0
 MARKET_CARRY_FORWARD_WEEKS = 1
 
@@ -69,6 +70,7 @@ class AssetBacktestResult:
     category: str
     base_rates: dict[int, dict]
     results: dict[str, dict[str, dict[int, dict]]]
+    regime_gaps: dict[int, dict] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -83,6 +85,7 @@ class AssetBacktestResult:
                 }
                 for clf, by_r in self.results.items()
             },
+            "regime_gaps": {str(h): gap for h, gap in self.regime_gaps.items()},
         }
 
 
@@ -102,6 +105,7 @@ class BacktestResult:
     min_obs_per_regime: int = MIN_OBS_PER_REGIME
     regime_threshold_method: str = GLCI_REGIME_METHOD
     inference_test_count: int = 0
+    regime_gap_test_count: int = 0
     live_evaluation: dict | None = None
 
     def to_dict(self) -> dict:
@@ -124,6 +128,7 @@ class BacktestResult:
                 "multiple_testing_alpha": MULTIPLE_TESTING_ALPHA,
                 "multiple_testing_family": MULTIPLE_TESTING_FAMILY,
                 "tests_in_family": self.inference_test_count,
+                "regime_gap_tests_in_family": self.regime_gap_test_count,
                 "readiness": _inference_readiness(
                     self.classifiers,
                     point_in_time=self.point_in_time,
@@ -140,7 +145,6 @@ class BacktestResult:
 def expanding_zscore_regime(
     values: pd.Series,
     burn_in: int = BURN_IN_PERIODS,
-    thresholds: tuple[float, float] = REGIME_THRESHOLDS,
 ) -> pd.DataFrame:
     """Expanding-window z-score + regime classification without look-ahead.
 
@@ -152,21 +156,13 @@ def expanding_zscore_regime(
     expanding_std = values.expanding(min_periods=burn_in).std()
     zscore = (values - expanding_mean) / expanding_std
 
-    regime = pd.Series(np.nan, index=values.index)
-    mask = zscore.notna()
-    low, high = thresholds
-    regime.loc[mask & (zscore < low)] = -1
-    regime.loc[mask & (zscore >= low) & (zscore <= high)] = 0
-    regime.loc[mask & (zscore > high)] = 1
-
-    return pd.DataFrame({"zscore": zscore, "regime": regime})
+    return pd.DataFrame({"zscore": zscore, "regime": classify_regimes(zscore)})
 
 
 def rolling_zscore_regime(
     values: pd.Series,
     window: int = GLCI_REGIME_WINDOW,
     min_periods: int = GLCI_REGIME_MIN_PERIODS,
-    thresholds: tuple[float, float] = REGIME_THRESHOLDS,
 ) -> pd.DataFrame:
     """Reproduce the production GLCI rolling regime classifier.
 
@@ -179,13 +175,7 @@ def rolling_zscore_regime(
     rolling_std = values.rolling(window=window, min_periods=min_periods).std()
     zscore = (values - rolling_mean) / rolling_std
 
-    regime = pd.Series(np.nan, index=values.index)
-    finite = zscore.notna() & np.isfinite(zscore)
-    low, high = thresholds
-    regime.loc[finite & (zscore < low)] = -1
-    regime.loc[finite & (zscore >= low) & (zscore <= high)] = 0
-    regime.loc[finite & (zscore > high)] = 1
-    return pd.DataFrame({"zscore": zscore, "regime": regime})
+    return pd.DataFrame({"zscore": zscore, "regime": classify_regimes(zscore)})
 
 
 def _validate_weekly_grid(index: pd.Index, name: str = "series") -> None:
@@ -520,6 +510,135 @@ def _paired_regime_stats(
     return stats_by_regime
 
 
+def placebo_p_values(
+    returns: np.ndarray,
+    regimes: np.ndarray,
+    *,
+    block_size: int,
+) -> dict[str, float | None]:
+    """Compare each result with every other alignment of the same two histories.
+
+    Regimes last months and prices trend for years, so a handful of long
+    episodes can line up by chance. Sliding the whole regime history against
+    returns keeps both patterns intact and breaks only their timing. The
+    p-value is the share of alignments at least as extreme as the real one.
+    """
+    returns = np.asarray(returns, dtype=float)
+    regimes = np.asarray(regimes, dtype=float)
+    usable = np.isfinite(returns) & np.isfinite(regimes)
+    returns, regimes = returns[usable], regimes[usable]
+    n = len(returns)
+    shift = max(MIN_PLACEBO_SHIFT_WEEKS, block_size)
+    names = ("gap", *REGIME_LABELS.values())
+    if n < 4 * shift:
+        return dict.fromkeys(names)
+    gains = (returns > 0).astype(float)
+    base = gains.mean()
+
+    def measure(labels: np.ndarray) -> list[float]:
+        masks = {code: labels == code for code in REGIME_LABELS}
+        average = lambda values, code: (  # noqa: E731
+            values[masks[code]].mean()
+            if masks[code].sum() >= MIN_OBS_PER_REGIME
+            else np.nan
+        )
+        return [
+            average(returns, 1) - average(returns, -1),
+            *(average(gains, code) - base for code in REGIME_LABELS),
+        ]
+
+    actual = np.abs(measure(regimes))
+    placebo = np.abs([measure(np.roll(regimes, k)) for k in range(shift, n - shift)])
+    p_values = (1 + (placebo >= actual).sum(axis=0)) / (1 + len(placebo))
+    return {
+        name: float(p) if np.isfinite(value) else None
+        for name, value, p in zip(names, actual, p_values)
+    }
+
+
+def regime_gap(
+    forward_returns: np.ndarray,
+    regimes: np.ndarray,
+    *,
+    block_size: int,
+    rng: np.random.Generator,
+    n_iter: int = BOOTSTRAP_ITERATIONS,
+) -> dict:
+    """Test whether mean forward returns differ between loose and tight weeks.
+
+    This is the direct question the index raises. The interval resamples blocks
+    of consecutive weeks, so overlapping return windows are not counted as
+    independent evidence.
+    """
+    returns = np.asarray(forward_returns, dtype=float)
+    regimes = np.asarray(regimes, dtype=float)
+    finite = np.flatnonzero(np.isfinite(returns))
+    empty = {
+        "mean_loose": None, "mean_neutral": None, "mean_tight": None,
+        "gap": None, "ci_low": None, "ci_high": None, "p_value": None,
+        "q_value": None, "supported": False, "n_loose": 0, "n_tight": 0,
+    }
+    if not len(finite):
+        return empty
+    window = slice(finite[0], finite[-1] + 1)
+    returns, regimes = returns[window], regimes[window]
+    usable = np.isfinite(returns) & np.isfinite(regimes)
+    masks = {code: usable & (regimes == code) for code in (-1, 0, 1)}
+
+    def mean(code: int) -> float | None:
+        chosen = returns[masks[code]]
+        return float(chosen.mean()) if len(chosen) >= MIN_OBS_PER_REGIME else None
+
+    loose, neutral, tight = mean(1), mean(0), mean(-1)
+    result = {
+        **empty,
+        "mean_loose": loose,
+        "mean_neutral": neutral,
+        "mean_tight": tight,
+        "n_loose": int(masks[1].sum()),
+        "n_tight": int(masks[-1].sum()),
+    }
+    if loose is None or tight is None or len(returns) < block_size:
+        return result
+
+    filled = np.where(np.isfinite(returns), returns, 0.0)
+    draws = []
+    for _ in range(n_iter):
+        rows = _moving_block_indices(len(returns), block_size, rng)
+        up, down = masks[1][rows], masks[-1][rows]
+        if up.sum() < MIN_OBS_PER_REGIME or down.sum() < MIN_OBS_PER_REGIME:
+            continue
+        sample = filled[rows]
+        draws.append(sample[up].mean() - sample[down].mean())
+    result["gap"] = loose - tight
+    if len(draws) < _required_finite_draws(n_iter):
+        return result
+    low, high = np.percentile(draws, [2.5, 97.5])
+    result.update(
+        ci_low=float(low),
+        ci_high=float(high),
+        p_value=placebo_p_values(returns, regimes, block_size=block_size)["gap"],
+    )
+    return result
+
+
+def _adjust_regime_gaps(results: list[AssetBacktestResult]) -> int:
+    """Control false discoveries across every asset and horizon."""
+    cells = [
+        cell
+        for result in results
+        for cell in result.regime_gaps.values()
+        if cell["p_value"] is not None
+    ]
+    if cells:
+        for cell, q_value in zip(
+            cells, _benjamini_yekutieli_qvalues([c["p_value"] for c in cells])
+        ):
+            cell["q_value"] = float(q_value)
+            cell["supported"] = bool(q_value <= MULTIPLE_TESTING_ALPHA)
+    return len(cells)
+
+
 def _apply_multiple_testing(
     assets: list[AssetBacktestResult],
     *,
@@ -619,6 +738,12 @@ class BacktestComputer:
         if glci_df is None or glci_df.empty:
             raise ValueError("GLCI data not found. Run GLCI computation first.")
 
+        metadata = self.storage.load_curated_metadata("indices", "glci") or {}
+        history = {
+            "historical_mode": metadata.get("historical_mode", HISTORICAL_MODE),
+            "point_in_time": metadata.get("point_in_time") is True,
+        }
+
         glci_df["date"] = pd.to_datetime(glci_df["date"])
         glci_df = glci_df.sort_values("date").reset_index(drop=True)
         glci_series = _to_weekly_grid(
@@ -704,6 +829,7 @@ class BacktestComputer:
             )
 
         inference_test_count = _apply_multiple_testing(asset_results)
+        regime_gap_test_count = _adjust_regime_gaps(asset_results)
         live_evaluation = compute_live_evaluation(
             self.storage,
             ASSET_CONFIG,
@@ -726,9 +852,10 @@ class BacktestComputer:
             assets=asset_results,
             frequency=FREQUENCY,
             entry_lag_weeks=ENTRY_LAG_WEEKS,
-            historical_mode=HISTORICAL_MODE,
-            point_in_time=POINT_IN_TIME_HISTORY,
+            historical_mode=history["historical_mode"],
+            point_in_time=history["point_in_time"],
             inference_test_count=inference_test_count,
+            regime_gap_test_count=regime_gap_test_count,
             live_evaluation=live_evaluation,
         )
 
@@ -852,8 +979,16 @@ class BacktestComputer:
                     # rounded for presentation and must not enter inference.
                     base_hit_rate=None,
                 )
+                placebo = placebo_p_values(
+                    merged[f"fwd_{h}w"].to_numpy(dtype=float),
+                    regimes,
+                    block_size=h,
+                )
                 for regime_code, regime_label in REGIME_LABELS.items():
-                    results[clf_name][regime_label][h] = stats_by_code[regime_code]
+                    stats = stats_by_code[regime_code]
+                    if stats["p_value"] is not None:
+                        stats["p_value"] = placebo[regime_label]
+                    results[clf_name][regime_label][h] = stats
 
         return AssetBacktestResult(
             asset_id=asset_id,
@@ -861,6 +996,15 @@ class BacktestComputer:
             category=cfg["category"],
             base_rates=base_rates,
             results=results,
+            regime_gaps={
+                h: regime_gap(
+                    merged[f"fwd_{h}w"].to_numpy(dtype=float),
+                    merged["glci_regime"].to_numpy(dtype=float),
+                    block_size=h,
+                    rng=rng,
+                )
+                for h in HORIZONS
+            },
         )
 
     def _classifier_meta(

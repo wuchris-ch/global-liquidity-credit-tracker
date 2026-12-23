@@ -14,6 +14,10 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | [NY Fed Markets API](https://markets.newyorkfed.org/static/docs/markets-api.html) | `nyfed.py` | none | none documented | SOFR, repo operations |
 | [Yahoo Finance via yfinance](https://ranaroussi.github.io/yfinance/) | `yfinance_client.py` | none | unofficial; best-effort research use | Adjusted ETF and selected crypto prices |
 | [State Street Investment Management](https://www.ssga.com/us/en/intermediary/etfs/state-street-communication-services-select-sector-spdr-etf-xlc) | `state_street.py` | none | sponsor workbook availability | Select Sector SPDR NAV, shares outstanding, and net assets |
+| [Federal Reserve](https://www.federalreserve.gov/feeds/feeds.htm) | `fed_policy.py` | none | none documented | News feeds and FOMC statements |
+| [New York Fed operations](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details) | `fed_policy.py` | none | none documented | Bill purchase plan and results |
+| [DefiLlama](https://defillama.com/docs/api) | `defillama.py` | none | free tier | Stablecoin and USDe supply, staked USDe yield, Ethena fees and revenue |
+| [ZecHub](https://github.com/ZecHub/zechub-wiki) | `zechub.py` | none | files on GitHub, MIT license | Shielded and total Zcash supply |
 | [OCC Volume Query](https://marketdata.theocc.com/volume-query) | `occ.py` | none | public batch endpoint | Cleared sector ETF options activity |
 
 ## Series inventory
@@ -23,8 +27,8 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | Series ID | FRED ID | Frequency | Notes |
 |-----------|---------|-----------|-------|
 | `fed_total_assets` | WALCL | weekly | millions USD |
-| `fed_treasury_general_account` | WTREGEN | weekly | millions USD |
-| `fed_reverse_repo` | RRPONTSYD | daily | **billions** USD — converted ×1000 in the net-liquidity formula |
+| `fed_treasury_general_account` | WDTGAL | weekly | millions USD, Wednesday level |
+| `fed_reverse_repo` | RRPONTSYD | daily | **billions** USD, converted ×1000 in the net-liquidity formula |
 | `fed_reserve_balances` | WRBWFRBL | weekly | millions USD |
 | `ecb_total_assets` | ECBASSETSW | weekly | millions EUR |
 | `boj_total_assets` | JPNASSETS | monthly | 100 million JPY; title, units, and frequency are contract-checked before use |
@@ -44,9 +48,10 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | `treasury_3m` | DGS3MO | daily (risk-free rate for Sharpe ratios) |
 | `treasury_2y` / `treasury_10y` | DGS2 / DGS10 | daily |
 
-The live GLCI stress pillar uses SOFR, the effective federal funds rate, HY OAS,
-IG OAS, VIX, and NFCI. The separate USD Credit Stress composite uses HY OAS
-(weight 1.0) and IG OAS (weight 0.5); its API ID remains
+The live GLCI stress pillar uses the Baa and Aaa corporate spreads
+(`corporate_baa_spread`, `corporate_aaa_spread`), financial commercial paper over
+Treasury bills (`cp_funding_spread`) and VIX. The separate USD Credit Stress
+composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 `usd_funding_stress` for compatibility.
 
 ### Money & credit (FRED + BIS + World Bank)
@@ -60,7 +65,7 @@ IG OAS, VIX, and NFCI. The separate USD Credit Stress composite uses HY OAS
 | `us_bank_loans_leases` | TOTLL | weekly |
 | `us_consumer_credit` | TOTALSL | monthly |
 | `us_commercial_paper` | COMPOUT | weekly |
-| `bis_credit_us/eu/cn/jp` | `CRDQ{cc}APABIS` (FRED mirror of BIS `Q.{cc}.P.A.M.XDC.A`) | quarterly; predictive inputs enter 90 days after period end |
+| `bis_credit_us/eu/cn/jp` | `CRDQ{cc}APABIS` (FRED mirror of BIS `Q.{cc}.P.A.M.XDC.A`) | quarterly; enters 165 days after period end |
 | `wb_credit_gdp_us/eu/cn/jp` | FS.AST.PRVT.GD.ZS (World Bank) | annual; Explorer/context only, not a predictive GLCI input |
 
 ### FX & inflation (FRED, normalization)
@@ -73,12 +78,14 @@ IG OAS, VIX, and NFCI. The separate USD Credit Stress composite uses HY OAS
 
 | Series ID | Source | Ticker/ID |
 |-----------|--------|-----------|
-| `sp500_price` | FRED | SP500 |
+| `sp500_price` | Yahoo, FRED as backup | ^GSPC, SP500 |
 | `russell2000_price` | Yahoo | IWM |
 | `gold_price` | Yahoo | GLD |
 | `silver_price` | Yahoo | SLV |
 | `bitcoin_price` | FRED | CBBTCUSD |
 | `ethereum_price` | FRED | CBETHUSD |
+| `zcash_price` | Yahoo | ZEC-USD |
+| `ena_price` | Yahoo | ENA-USD |
 | `long_bond_price` | Yahoo | TLT |
 
 ### Sector rotation and market-flow evidence

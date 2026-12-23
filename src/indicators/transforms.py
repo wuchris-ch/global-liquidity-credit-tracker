@@ -260,6 +260,41 @@ def detect_regime(
     return df
 
 
+# A regime starts beyond the entry line and ends only after crossing back over
+# the exit line. A single line at one standard deviation changed the label every
+# few weeks as readings wobbled around it.
+REGIME_ENTRY = 1.0
+REGIME_EXIT = 0.5
+
+
+def classify_regimes(
+    zscore: pd.Series,
+    entry: float = REGIME_ENTRY,
+    exit_level: float = REGIME_EXIT,
+) -> pd.Series:
+    """Label z-scores tight (-1), neutral (0) or loose (1) with a sticky band.
+
+    Each label uses only the current and earlier readings. Non-finite readings
+    stay unlabeled.
+    """
+    if not 0 <= exit_level <= entry:
+        raise ValueError("exit_level must lie between zero and entry")
+    labels = np.full(len(zscore), np.nan)
+    state = 0.0
+    for position, value in enumerate(zscore.to_numpy(dtype=float)):
+        if not np.isfinite(value):
+            state = 0.0
+            continue
+        if value > entry:
+            state = 1.0
+        elif value < -entry:
+            state = -1.0
+        elif state * value < exit_level:
+            state = 0.0
+        labels[position] = state
+    return pd.Series(labels, index=zscore.index)
+
+
 def compute_growth_rate(
     df: pd.DataFrame,
     value_col: str = "value",

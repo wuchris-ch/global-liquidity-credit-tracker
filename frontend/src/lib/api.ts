@@ -119,6 +119,181 @@ export interface DataFreshnessItem {
   last_date: string;
   days_old: number;
   is_stale: boolean;
+  label?: string;
+  next_due?: string | null;
+  route?: "live" | "mirror" | "last_good" | null;
+}
+
+export interface DriversResponse {
+  as_of: string;
+  windows: Record<string, {
+    from: string;
+    index_change: number;
+    refit: number;
+    inputs: { series_id: string; label: string; pillar: string; points: number }[];
+  }>;
+}
+
+/** Mean forward returns after loose and tight weeks, and whether they differ. */
+export interface RegimeGap {
+  mean_loose: number | null;
+  mean_neutral: number | null;
+  mean_tight: number | null;
+  gap: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  p_value: number | null;
+  q_value: number | null;
+  supported: boolean;
+  n_loose: number;
+  n_tight: number;
+}
+
+export interface PurchasePeriod {
+  start: string;
+  end: string;
+  reinvestment_bn: number;
+  reserve_management_bn: number;
+}
+
+export interface FedWatchResponse {
+  computed_at: string;
+  as_of: string;
+  brief: { headline: string; sentences: string[] };
+  policy: {
+    lower: number;
+    upper: number;
+    stance: "raising" | "cutting" | "holding";
+    last_change_date: string;
+    last_change: number;
+    change_12m: number;
+  };
+  purchases: {
+    state: string;
+    peak_bn?: number;
+    total_since_restart_bn?: number;
+    current: (PurchasePeriod & { planned_bn: number; bought_bn: number; covers_today: boolean }) | null;
+    schedule: PurchasePeriod[];
+  };
+  balance_sheet: {
+    levels: Record<string, number>;
+    windows: Record<string, {
+      from: string;
+      net_liquidity_change: number;
+      fed_created: number;
+      cash_moved: number;
+      reserves_change: number;
+      flows: { id: string; label: string; change: number }[];
+    }>;
+    history: {
+      date: string;
+      total_assets: number;
+      reserves: number;
+      treasury_account: number;
+      reverse_repo: number;
+      net_liquidity: number;
+    }[];
+  };
+  repo: {
+    date: string;
+    spread_bp: number;
+    average_4w_bp: number;
+    average_percentile: number;
+    since: string;
+    data: DataPoint[];
+  };
+  news: { kind: "policy" | "speech" | "operations"; title: string; summary: string; url: string; date: string }[];
+  statement: {
+    date: string;
+    url: string;
+    previous_date: string;
+    previous_url: string;
+    changes: { before: string | null; after: string | null }[];
+    unchanged: number;
+  } | null;
+  signals: SignalTests;
+}
+
+export interface SignalTests {
+  labels: Record<string, string>;
+  tests: number;
+  alpha: number;
+  history_start: string;
+  results: (RegimeGap & { signal: string; asset_id: string; asset: string; horizon: number })[];
+}
+
+interface SupplyView {
+  date: string;
+  billions: number;
+  change_4w: number;
+  change_13w: number;
+  from_peak: number;
+  peak_billions: number;
+  peak_date: string;
+  data: DataPoint[];
+}
+
+type Correlation = { value: number; weeks: number } | null;
+
+export interface CoinView {
+  id: string;
+  name: string;
+  symbol: string;
+  price: number;
+  date: string;
+  history_start: string;
+  weeks: number;
+  enough_history_to_test: boolean;
+  returns: Record<string, number>;
+  drawdown: number;
+  peak_date: string;
+  volatility_90d: number;
+  bitcoin: {
+    beta: number;
+    variance_explained: number;
+    move_13w: number;
+    bitcoin_implied_13w: number;
+    own_move_13w: number;
+  } | null;
+  correlation_13w: Record<"net_liquidity" | "stablecoins" | "glci" | "shielded", Correlation>;
+  data: DataPoint[];
+}
+
+export interface CryptoResponse {
+  computed_at: string;
+  assets: CoinView[];
+  stablecoins: SupplyView;
+  signals: SignalTests;
+  zcash: {
+    /** Null when the on-chain source could not be read. */
+    shielded: {
+      date: string;
+      coins: number;
+      share: number;
+      share_year_ago: number;
+      change_4w: number;
+      change_13w: number;
+      change_52w: number;
+      peak_coins: number;
+      peak_date: string;
+      data: DataPoint[];
+    } | null;
+  };
+  ethena: {
+    usde: SupplyView;
+    yield_30d: number;
+    bill_rate: number;
+    yield_over_bills: number;
+    price_supply_correlation: Correlation;
+    revenue: {
+      date: string;
+      fees_30d: number;
+      fees_previous_30d: number;
+      kept_30d: number;
+      kept_previous_30d: number;
+      kept_1y: number;
+    } | null;
+  };
 }
 
 export interface GLCITrustResponse {
@@ -159,6 +334,8 @@ export interface GLCITrustResponse {
     failed_pillars?: string[];
   };
   pillar_stats: Record<string, unknown>;
+  model_version?: string | null;
+  history_start?: string | null;
 }
 
 export interface RegimePeriod {
@@ -241,6 +418,7 @@ export interface BacktestBaseRate {
 export type BacktestHorizon = "4" | "13" | "26";
 
 export interface BacktestAssetResult {
+  regime_gaps?: Record<BacktestHorizon, RegimeGap>;
   id: string;
   name: string;
   category: string;
@@ -320,6 +498,7 @@ export interface BacktestInference {
   multiple_testing_family:
     "all_classifier_asset_regime_horizon_edge_tests_with_finite_p_values";
   tests_in_family: number;
+    regime_gap_tests_in_family?: number;
   readiness?: {
     ready: boolean;
     policy: "point_in_time_minimum_history_and_all_regimes";
@@ -638,6 +817,18 @@ class ApiClient {
 
   async getGLCIFreshness(): Promise<DataFreshnessItem[]> {
     return this.fetch<DataFreshnessItem[]>("/api/glci/freshness");
+  }
+
+  async getDrivers(): Promise<DriversResponse> {
+    return this.fetch<DriversResponse>("/api/glci/drivers");
+  }
+
+  async getFedWatch(): Promise<FedWatchResponse> {
+    return this.fetch<FedWatchResponse>("/api/fed");
+  }
+
+  async getCrypto(): Promise<CryptoResponse> {
+    return this.fetch<CryptoResponse>("/api/crypto");
   }
 
   async getGLCITrust(): Promise<GLCITrustResponse> {

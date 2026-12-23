@@ -29,8 +29,13 @@ from .dynamic_factor import (
     combine_factors,
     find_sign_violations,
 )
+from .drivers import build_drivers, input_contributions
+from .realtime import HISTORICAL_MODE as REAL_TIME_MODE
+from .realtime import RealTimeFeatureBuilder, walk_forward
 from .transforms import (
-    detect_regime,
+    REGIME_ENTRY,
+    REGIME_EXIT,
+    classify_regimes,
     compute_zscore,
     compute_momentum,
     compute_regime_probability,
@@ -39,6 +44,10 @@ from .transforms import (
 
 HISTORICAL_MODE = "reconstructed_current_vintage"
 POINT_IN_TIME_HISTORY = False
+# Change this whenever inputs, weights or classification change, so recorded
+# signals from different models are never compared as if they were revisions.
+MODEL_VERSION = "2026.12"
+FACTOR_MAX_ITERATIONS = 5000
 TARGET_FREQUENCIES = {
     "D": "D",
     "W": "W-FRI",
@@ -191,6 +200,8 @@ class GLCIPillarResult:
     method: str
     data_quality: DataQualityReport | None
     metadata: dict = field(default_factory=dict)
+    model: DynamicFactorModel | None = None
+    matrix: pd.DataFrame | None = None
 
 
 @dataclass
@@ -203,6 +214,7 @@ class GLCIResult:
     metadata: dict  # Computation metadata
     pillar_results: dict[str, GLCIPillarResult] = field(default_factory=dict)
     data_quality: dict = field(default_factory=dict)  # Quality reports by pillar
+    drivers: dict | None = None  # Input-level attribution of recent moves
 
 
 class GLCIComputer:
@@ -216,12 +228,19 @@ class GLCIComputer:
         storage: DataStorage | None = None,
         artifact_sink=None,
         training_cutoff=None,
+        real_time: bool = False,
+        vintages=None,
     ) -> None:
+        self.real_time = real_time
         self.training_cutoff = training_cutoff
         self.artifact_sink = artifact_sink
         self.fetcher = fetcher or DataFetcher()
         self.storage = storage or DataStorage()
-        self.feature_builder = FeatureMatrixBuilder(self.fetcher)
+        self.feature_builder = (
+            RealTimeFeatureBuilder(self.fetcher, vintages)
+            if real_time
+            else FeatureMatrixBuilder(self.fetcher)
+        )
     
     def compute(
         self,
@@ -261,6 +280,9 @@ class GLCIComputer:
         pillar_weights = get_pillar_weights(self.INDEX_ID)
         pillar_signs = get_pillar_signs(self.INDEX_ID)
         pillar_names = list(pillar_weights.keys())
+        if self.real_time:
+            # The walk-forward history and the current fit must share one method.
+            factor_method = "pca_shrunk"
         
         if verbose:
             print(f"Computing GLCI with pillars: {pillar_names}")
@@ -321,30 +343,42 @@ class GLCIComputer:
         
         # Step 2: Apply each pillar-level sign exactly once. Component signs
         # have already oriented inputs within each pillar.
-        pillar_factors = _apply_pillar_signs(pillar_factors, pillar_signs)
-        pillar_factors = _require_complete_pillar_history(pillar_factors)
-        pillar_factors = _standardize_pillar_factors(pillar_factors)
-        if verbose:
-            for pillar_name in pillar_factors:
-                if pillar_signs.get(pillar_name, 1) < 0:
-                    print(f"\nApplied sign inversion for {pillar_name} pillar")
-        
-        # Step 3: Combine pillar factors into composite GLCI
-        if verbose:
-            print("\nCombining pillar factors...")
-        
         normalize_config = config.get("normalize", {"mean": 100, "stdev": 10})
-        
-        glci_series = combine_factors(
-            pillar_factors,
-            weights=pillar_weights,
-            normalize=True
-        )
-        
-        # Rescale to configured mean/stdev
         target_mean = normalize_config.get("mean", 100)
         target_stdev = normalize_config.get("stdev", 10)
-        glci_series = (glci_series - 100) / 10 * target_stdev + target_mean
+
+        def compose(factors: dict[str, pd.Series]):
+            pillars = _apply_pillar_signs(factors, pillar_signs)
+            pillars = _require_complete_pillar_history(pillars)
+            pillars = _standardize_pillar_factors(pillars)
+            combined = combine_factors(pillars, weights=pillar_weights, normalize=True)
+            return pillars, (combined - 100) / 10 * target_stdev + target_mean
+
+        if verbose:
+            print("\nCombining pillar factors...")
+        pillar_factors, glci_series = compose(pillar_factors)
+
+        # Step 3: In real-time mode, replace the fitted history with the value
+        # the model would have produced each week from what was known then.
+        drivers = None
+        if self.real_time:
+            if verbose:
+                print("Rebuilding history week by week...")
+            contributions = input_contributions(
+                pillar_results, glci_series, pillar_weights, pillar_signs, target_stdev
+            )
+            history = walk_forward(
+                {name: result.matrix for name, result in pillar_results.items()},
+                self._fit_factor,
+                compose,
+            )
+            if not np.isclose(history["value"].iloc[-1], glci_series.iloc[-1], atol=1e-4):
+                raise RuntimeError(
+                    "The real-time history does not end at the current fitted value"
+                )
+            glci_series = history["value"]
+            pillar_factors = {name: history[name] for name in pillar_factors}
+            drivers = build_drivers(contributions, glci_series)
 
         if target_freq == "W":
             _validate_weekly_friday_grid(glci_series.index)
@@ -362,7 +396,7 @@ class GLCIComputer:
             "value": glci_series.values
         })
         glci_df = compute_zscore(glci_df, window=104)  # 2-year rolling
-        glci_df = detect_regime(glci_df, thresholds=(-1.0, 1.0))
+        glci_df["regime"] = classify_regimes(glci_df["zscore"])
         
         # Add regime probability
         glci_df = compute_regime_probability(glci_df)
@@ -463,16 +497,30 @@ class GLCIComputer:
             "n_observations": len(glci_df),
             "target_frequency": target_freq,
             "frequency": TARGET_FREQUENCIES.get(target_freq, target_freq),
-            "historical_mode": HISTORICAL_MODE,
-            "point_in_time": POINT_IN_TIME_HISTORY,
-            "regime_threshold_method": "rolling_104_period_zscore",
+            "model_version": MODEL_VERSION,
+            "historical_mode": REAL_TIME_MODE if self.real_time else HISTORICAL_MODE,
+            "point_in_time": self.real_time or POINT_IN_TIME_HISTORY,
+            "regime_threshold_method": "rolling_104_period_zscore_sticky",
+            "regime_entry_zscore": REGIME_ENTRY,
+            "regime_exit_zscore": REGIME_EXIT,
             "historical_integrity_note": (
-                "History is reconstructed from the current upstream data vintage. "
+                "Each week uses only values published by that week and a model "
+                "fitted on earlier weeks. Where the archive starts later than a "
+                "series, its usual publication delay is assumed."
+                if self.real_time
+                else "History is reconstructed from the current upstream data vintage. "
                 "Rolling regime thresholds do not make upstream inputs point-in-time."
+            ),
+            "assumed_release_share": getattr(
+                self.feature_builder, "assumed_release_share", {}
             ),
             "factor_method": factor_method,
             "pillar_weight_policy": "fixed_configured",
-            "pillar_scaling": "full_sample_zscore_on_common_history",
+            "pillar_scaling": (
+                "expanding_zscore_on_common_history"
+                if self.real_time
+                else "full_sample_zscore_on_common_history"
+            ),
             "normalize": normalize_config,
             "pillar_stats": pillar_stats,
             "current_regime": {
@@ -491,7 +539,8 @@ class GLCIComputer:
             weights=weights,
             metadata=metadata,
             pillar_results=pillar_results,
-            data_quality=quality_reports
+            data_quality=quality_reports,
+            drivers=drivers,
         )
         
         # Step 7: Save if requested
@@ -500,6 +549,19 @@ class GLCIComputer:
         
         return result
     
+    @staticmethod
+    def _fit_factor(matrix: pd.DataFrame) -> pd.Series:
+        """Fit one pillar on the supplied history and return its factor."""
+        model = DynamicFactorModel(
+            n_factors=1,
+            sign_constraints={column: 1 for column in matrix.columns},
+            method="pca_shrunk",
+            shrinkage_alpha=0.1,
+            max_iter=FACTOR_MAX_ITERATIONS,
+        )
+        model.fit(matrix)
+        return model.transform().iloc[:, 0]
+
     def _compute_pillar_factor(
         self,
         pillar_name: str,
@@ -550,7 +612,8 @@ class GLCIComputer:
             n_factors=1,
             sign_constraints=sign_constraints,
             method=method,
-            shrinkage_alpha=0.1
+            shrinkage_alpha=0.1,
+            max_iter=FACTOR_MAX_ITERATIONS,
         )
         
         try:
@@ -623,7 +686,12 @@ class GLCIComputer:
             explained_variance=factor_result.explained_variance,
             method=factor_result.method,
             data_quality=quality_report,
+            model=model,
+            matrix=X,
             metadata={
+                "feature_sources": [
+                    (item.series_id, item.transform) for item in metadata
+                ],
                 "n_variables": len(used_features),
                 "n_observations": len(factor_series),
                 "converged": factor_result.converged,
@@ -701,6 +769,12 @@ class GLCIComputer:
         with open(meta_path, "w") as f:
             json.dump(result.metadata, f, indent=2, default=str)
         print("  ✓ Saved glci_meta.json")
+
+        if result.drivers is not None:
+            drivers_path = CURATED_DATA_PATH / "indices" / "glci_drivers.json"
+            with open(drivers_path, "w") as f:
+                json.dump(result.drivers, f, indent=2)
+            print("  ✓ Saved glci_drivers.json")
     
     def get_latest(self) -> dict | None:
         """Get the latest GLCI value and regime.

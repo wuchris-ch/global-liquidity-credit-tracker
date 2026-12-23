@@ -37,6 +37,7 @@ FLOW_DESTINATIONS = [
     {"id": "bitcoin", "series_id": "bitcoin_price", "name": "Bitcoin", "group": "Crypto"},
     {"id": "ethereum", "series_id": "ethereum_price", "name": "Ethereum", "group": "Crypto"},
     {"id": "zcash", "series_id": "zcash_price", "name": "Zcash", "group": "Crypto"},
+    {"id": "ethena", "series_id": "ena_price", "name": "Ethena", "group": "Crypto"},
     {"id": "sp500", "series_id": "sp500_price", "name": "S&P 500", "group": "Broad equities"},
     {"id": "small_caps", "series_id": "russell2000_price", "name": "Small caps (IWM)", "group": "Broad equities"},
     {"id": "gold", "series_id": "gold_price", "name": "Gold (GLD)", "group": "Hedges"},

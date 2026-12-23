@@ -13,12 +13,12 @@ Track global liquidity and credit metrics from central banks, BIS, World Bank, a
 
 The frontend combines a daily research note with an economic release laboratory:
 
-- [Today](https://global-liquidity-credit-tracker.vercel.app/), the 30-second brief: regime verdict, what changed, what it has meant, plumbing vitals
-- [Index](https://global-liquidity-credit-tracker.vercel.app/glci), the GLCI deep dive: pillar decomposition, regime history, methodology
-- [Flows](https://global-liquidity-credit-tracker.vercel.app/flows), cross-asset price leadership plus an 11-sector rotation map, State Street net issuance estimates, and non-directional OCC options activity
-- [Playbook](https://global-liquidity-credit-tracker.vercel.app/playbook), forward returns using the production rolling regime classifier, explicit timing, and confidence intervals
-- [Plumbing](https://global-liquidity-credit-tracker.vercel.app/plumbing), net liquidity vs S&P 500, TGA/RRP components, credit spreads, central banks
-- [Explorer](https://global-liquidity-credit-tracker.vercel.app/explorer), chart any series against any other, with preset overlays
+- [Today](https://global-liquidity-credit-tracker.vercel.app/), the short version: whether money is easy or tight, what is driving it, what the Fed is doing, what is leading markets
+- [The Fed](https://global-liquidity-credit-tracker.vercel.app/fed), rates, reserve management purchases, where net liquidity came from, news, and what changed in the policy statement, with [money market charts](https://global-liquidity-credit-tracker.vercel.app/plumbing)
+- [Index](https://global-liquidity-credit-tracker.vercel.app/glci), the index in real time and how much each input moved it
+- [Markets](https://global-liquidity-credit-tracker.vercel.app/flows), every asset ranked against its own history, sector rotation, and [what history says](https://global-liquidity-credit-tracker.vercel.app/playbook) about returns after loose and tight money
+- [Crypto](https://global-liquidity-credit-tracker.vercel.app/crypto), Zcash and Ethena against Bitcoin, dollar liquidity and their own on-chain data
+- [Explore](https://global-liquidity-credit-tracker.vercel.app/explorer), compare any series as growth, actual values, yearly change or distance from normal, with shareable links and CSV
 - [Research](https://global-liquidity-credit-tracker.vercel.app/research/lab), follow releases, study revisions, save typed comparisons and independently replay their source evidence
 
 (Old routes `/risk`, `/track-record`, `/liquidity`, `/spreads` redirect to the merged pages.)
@@ -42,7 +42,7 @@ Static-first architecture with a scheduled data pipeline:
 | **Frontend** | Next.js, React, Tailwind, shadcn/ui, Recharts | Vercel |
 | **Data Pipeline** | Python, pandas, statsmodels, scipy | GitHub Actions (scheduled) |
 | **Data Storage** | Pre-computed JSON | GitHub Pages |
-| **Data Sources** | FRED, BIS, World Bank, NY Fed, Yahoo Finance, State Street, OCC | External APIs and sponsor files |
+| **Data Sources** | FRED, Federal Reserve, New York Fed, BIS, World Bank, Yahoo Finance, State Street, OCC, DefiLlama, ZecHub | External APIs and sponsor files |
 
 **How it works:**
 1. GitHub Actions runs every 12 hours.
@@ -69,7 +69,7 @@ cd frontend && npm install && npm run dev
 
 The frontend will be available at http://localhost:3000. With
 `NEXT_PUBLIC_DATA_BASE_URL` set (see `frontend/.env.example`) it reads the
-pre-computed JSON from GitHub Pages — no local backend needed. To fetch and
+pre-computed JSON from GitHub Pages, with no local backend. To fetch and
 compute data yourself, add a free FRED API key:
 
 ```bash
@@ -84,7 +84,7 @@ python cli.py backtest --save
 Everything below runs offline (no API keys, no network):
 
 ```bash
-make test    # 200+ unit tests: transforms, GLCI factor model, Sharpe/regime
+make test    # 280+ unit tests: transforms, GLCI factor model, Sharpe/regime
              # metrics, backtest timing controls, export validation, and
              # shell-syntax checks on the GitHub Actions workflows
 make smoke   # config integrity + numerics + local artifact validation
@@ -112,6 +112,9 @@ again as a gate before anything is published to `gh-pages`
 | Yahoo Finance | Selected asset and sector ETF prices | yfinance (no key) |
 | State Street | Select Sector SPDR NAV, shares, net assets | Sponsor workbooks (no key) |
 | OCC | Cleared sector ETF call/put activity | Volume Query (no key) |
+| Federal Reserve | News, FOMC statements | Public feeds (no key) |
+| DefiLlama | Stablecoins, USDe, Ethena fees and yield | REST (no key) |
+| ZecHub | Shielded and total Zcash supply | Files on GitHub (no key) |
 
 ## Configured Series
 
@@ -141,7 +144,7 @@ again as a gate before anything is published to `gh-pages`
 - `us_cpi`, `eu_hicp`, `jp_cpi` - Inflation indices
 
 ### Asset Prices (for the Flows page, Playbook and Risk dashboards)
-- `sp500_price` - S&P 500 Index (FRED)
+- `sp500_price` - S&P 500 Index (Yahoo Finance, FRED as backup)
 - `nasdaq100` - Nasdaq-100 Index (FRED)
 - `semis_price` - Semiconductor ETF (SMH), AI-hardware proxy
 - `russell2000_price` - Russell 2000 ETF (IWM)
@@ -150,6 +153,7 @@ again as a gate before anything is published to `gh-pages`
 - `bitcoin_price` - Bitcoin (FRED, Coinbase CBBTCUSD)
 - `ethereum_price` - Ethereum (FRED, Coinbase CBETHUSD)
 - `zcash_price` - Zcash (Yahoo Finance, ZEC-USD)
+- `ena_price` - Ethena (Yahoo Finance, ENA-USD)
 - `long_bond_price` - 20+ Year Treasury Bond ETF (TLT)
 
 ## Composite Indices
@@ -158,7 +162,7 @@ again as a gate before anything is published to `gh-pages`
 ```
 Fed Total Assets - Treasury General Account - Reverse Repo
 ```
-A widely-used indicator of USD liquidity conditions.
+A widely-used indicator of USD liquidity conditions. Every part is read on the same Wednesday.
 
 ### USD Credit Stress
 Weighted z-score average of US high-yield OAS (weight 1.0) and investment-grade
@@ -171,9 +175,9 @@ Sum of major central bank balance sheets (USD-normalized).
 
 ### Global Liquidity & Credit Index (GLCI)
 Tri-pillar composite index combining:
-- **Liquidity** (40%): Central bank balance sheets, reserve balances, M2
+- **Liquidity** (40%): Fed net liquidity, ECB and Bank of Japan assets, US M2
 - **Credit** (35%): Bank credit, consumer credit, BIS credit data
-- **Stress** (25%, inverted): Credit spreads, VIX, funding rates
+- **Stress** (25%, inverted): Corporate bond spreads, bank funding spread, VIX
 
 All three pillars are required. If any pillar cannot be fitted, the update
 fails before saving or publishing instead of redistributing its weight. Pillar
@@ -184,20 +188,19 @@ distinct-source, exclusion-share, and source-concentration gates prevent a
 pillar from collapsing onto one input.
 The pillar weights are explicit policy choices, not return-fitted calibration.
 
-Regime classification: Tight (z-score < -1), Neutral (-1 to +1), Loose (> +1).
-Rows without a finite z-score during burn-in remain unclassified.
+Regime classification: tight starts below -1 standard deviation from the two-year
+average and loose above +1. A label ends once the reading falls back inside half
+a standard deviation. Rows without a finite z-score during burn-in remain
+unclassified.
 
-The displayed history is a reconstruction using the current source-data
-vintage and factor estimates. It is not a point-in-time vintage history.
-Append-only publication snapshots preserve what the model said on each run
-from the snapshot feature's introduction onward.
+The history is point-in-time. Each past reading uses values as published by that
+week, from FRED's release archive, and a model fitted only on earlier weeks. It
+starts in December 2005. Append-only publication snapshots preserve what the
+model said on each run.
 
-Monthly, quarterly, and annual observations are normalized to period end before
-they can enter a signal. BIS credit is then held back 90 calendar days after
-quarter end. Annual World Bank credit-to-GDP data remains available for context
-but is not used as a predictive GLCI component without historical release
-vintages. Critical FRED inputs can carry metadata contracts so a source identity
-or unit change fails closed.
+Each input enters on its real release delay, for example 165 days after quarter
+end for BIS credit. Critical FRED inputs can carry metadata contracts so a source
+identity or unit change fails closed.
 
 ## Risk by Regime Dashboard
 
@@ -213,10 +216,10 @@ The Risk by Regime dashboard shows how different asset classes perform under var
 **Assets tracked:**
 - Large Cap Equities: S&P 500, Nasdaq 100
 - AI Trade: Semiconductors (SMH)
-- Small Cap Equities: Russell 2000
+- Small Cap Equities: IWM
 - Commodities: Gold, Silver
-- Crypto: Bitcoin, Ethereum, Zcash
-- Fixed Income: Long Bonds (TLT)
+- Crypto: Bitcoin, Ethereum, Zcash, Ethena
+- Fixed Income: Long Treasuries (TLT)
 
 ## Flows and Sector Rotation
 
@@ -236,8 +239,7 @@ trailing three-year history.
 - Headline pair: bitcoin / SMH ratio, indexed to 100 three years back, i.e.
   "crypto priced in the AI trade"
 
-This is a bid gauge built from prices, not flow-of-funds accounting; the page
-says so explicitly.
+This is a price gauge. It does not measure money moving between assets.
 
 The same page separately ranks all 11 Select Sector SPDRs using a price-only
 cross-sectional score: 65% medium-term excess-return percentile versus SPY and
@@ -260,9 +262,9 @@ The Track Record dashboard backtests the GLCI regime classifier against forward 
 - Benjamini-Yekutieli q-values over the complete classifier x asset x regime x horizon family
 - A forward-only outcome record based on the first immutable publication for each signal date
 
-The rolling classifier uses no composite observations after the signal week.
-It does not make the upstream GLCI point-in-time: source revisions and factor
-re-estimation can still change reconstructed history. NFCI retains an expanding
+Both the index history and its labels use only information available at the time.
+A shuffled-timing test then slides the whole regime history against returns and
+asks how often chance does as well. No asset passes it. NFCI retains an expanding
 52-week classifier as an independent baseline.
 
 **Metrics shown:**
@@ -291,6 +293,10 @@ global_liquidity_tracker/
 │   ├── etl/                    # Data fetching and storage
 │   └── indicators/
 │       ├── glci.py             # GLCI index computation
+│       ├── realtime.py         # Point-in-time inputs and weekly refits
+│       ├── drivers.py          # How much each input moved the index
+│       ├── fed_watch.py        # Fed purchases, net liquidity split, news
+│       ├── crypto.py           # Zcash, Ethena and stablecoins
 │       ├── risk_metrics.py     # Risk by Regime metrics
 │       ├── backtest.py         # Track Record rolling-regime backtest
 │       ├── sector_rotation.py  # Sector prices, ETF issuance, options activity
@@ -347,7 +353,7 @@ Edit `config/series.yml`:
 ```yaml
 series:
   my_new_series:
-    source: fred           # fred, bis, worldbank, nyfed, yfinance
+    source: fred           # fred, bis, worldbank, nyfed, yfinance, defillama, zechub
     source_id: SERIES_ID   # Source-specific ID
     country: US
     frequency: weekly      # daily, weekly, monthly, quarterly, annual
@@ -451,7 +457,8 @@ branch and serve a static frontend (Vercel or GitHub Pages) without any external
 4) Artifacts structure (relative to the published root):
    - `latest/api/series/index.json`, `latest/api/series/{id}/index.json`, `latest/api/series/{id}/latest/index.json`
    - `latest/api/indices/index.json`, `latest/api/indices/{id}/index.json`
-   - `latest/api/glci/index.json`, `latest/api/glci/latest/index.json`, `latest/api/glci/pillars/index.json`, `latest/api/glci/trust/index.json`, `latest/api/glci/freshness/index.json`, `latest/api/glci/regime-history/index.json`
+   - `latest/api/glci/index.json`, `latest/api/glci/latest/index.json`, `latest/api/glci/pillars/index.json`, `latest/api/glci/trust/index.json`, `latest/api/glci/freshness/index.json`, `latest/api/glci/regime-history/index.json`, `latest/api/glci/drivers/index.json`
+   - `latest/api/fed/index.json`, `latest/api/crypto/index.json`
    - `latest/api/risk/index.json`, `latest/api/risk/{asset_id}/index.json`
    - `latest/api/backtest/track_record/index.json`
    - Snapshots mirror the same layout under `snapshots/YYYY-MM-DD/`.

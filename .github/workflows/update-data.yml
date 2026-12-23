@@ -19,6 +19,7 @@ jobs:
     env:
       DATA_PATH: ${{ github.workspace }}/data
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      SOURCE_CACHE_DIR: ${{ github.workspace }}/data/cache
 
     steps:
       - name: Checkout
@@ -38,6 +39,15 @@ jobs:
         run: |
           uv sync --locked --extra dev
           echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+      # Last good copy of every source, so one failing provider cannot stop a
+      # publish. Losing this cache is harmless: the next run downloads it again.
+      - name: Restore last good source data
+        uses: actions/cache@v5
+        with:
+          path: data/cache
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
 
       - name: Restore published GLCI snapshot ledger
         run: |
@@ -117,6 +127,18 @@ jobs:
 
       - name: Smoke-check artifacts before publishing
         run: python scripts/smoke.py
+
+      - name: Keep the last published Fed and crypto pages if either failed
+        run: |
+          for endpoint in fed crypto; do
+            target="data/export/latest/api/$endpoint/index.json"
+            source="origin/gh-pages:latest/api/$endpoint/index.json"
+            if [ ! -s "$target" ] && git cat-file -e "$source" 2>/dev/null; then
+              mkdir -p "$(dirname "$target")"
+              git show "$source" > "$target"
+              echo "::warning::Kept the previous $endpoint page"
+            fi
+          done
 
       - name: Copy artifacts aside
         run: |

@@ -439,7 +439,7 @@ class TestStressDirection:
         )
         pillars = get_pillar_signs("global_liquidity_credit_index")
 
-        assert components["ice_bofa_us_high_yield_spread"] == 1
+        assert components["corporate_baa_spread"] == 1
         assert pillars["stress"] == -1
 
     def test_positive_stress_shock_reduces_final_glci(self, monkeypatch):

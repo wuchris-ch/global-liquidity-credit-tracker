@@ -49,8 +49,8 @@ function driverClause(d: DriverChanges): string | null {
   if (d.tga != null)
     candidates.push({
       contribution: -d.tga,
-      lift: "a falling Treasury General Account was the largest support",
-      drain: "a rebuilding Treasury General Account was the largest drag",
+      lift: "a falling Treasury cash account was the largest support",
+      drain: "a rebuilding Treasury cash account was the largest drag",
     });
   if (d.rrp != null)
     candidates.push({
@@ -81,7 +81,7 @@ function buildLead(
     Math.abs(change4w.deltaAbs)
   )} over four weeks`;
   const clause = driverClause(drivers);
-  return clause ? `${base}; ${clause}.` : `${base}.`;
+  return clause ? `${base}. ${clause.charAt(0).toUpperCase()}${clause.slice(1)}.` : `${base}.`;
 }
 
 function spreadsReading(hyBp: number | null, igBp: number | null): string | undefined {
@@ -202,7 +202,7 @@ export default function PlumbingPage() {
   // Extra history behind the display window so the 52-week correlation holds.
   const analyticsRange = useMemo(() => getLiquidityAnalyticsRange(range), [range]);
 
-  const netLiquidity = useIndexData("fed_net_liquidity", analyticsRange);
+  const netLiquidity = useSeriesData("fed_net_liquidity_level", analyticsRange);
   const sp500 = useSeriesData("sp500_price", analyticsRange);
   const fedAssets = useSeriesData("fed_total_assets", dateRange);
   const tga = useSeriesData("fed_treasury_general_account", dateRange);
@@ -230,9 +230,14 @@ export default function PlumbingPage() {
     return buildLead(level, change4w, {
       fed: changeOverDays(fedAssets.data, 28, M),
       tga: changeOverDays(tga.data, 28, M),
-      rrp: changeOverDays(rrp.data, 28, B),
+      // Read reverse repo on the same Wednesday as the Fed's balance sheet.
+      rrp: changeOverDays(
+        rrp.data.filter((point) => point.date <= (netLiquidity.data.at(-1)?.date ?? "")),
+        28,
+        B
+      ),
     });
-  }, [netLiqDollars, change4w, fedAssets.data, tga.data, rrp.data]);
+  }, [netLiquidity.data, netLiqDollars, change4w, fedAssets.data, tga.data, rrp.data]);
 
   // --- Net liquidity vs S&P 500 ---------------------------------------------
   const merged = useMemo(
@@ -330,8 +335,8 @@ export default function PlumbingPage() {
     },
     {
       key: "tga",
-      title: "Treasury General Account",
-      source: "FRED, WTREGEN. Weekly.",
+      title: "Treasury cash account",
+      source: "FRED, WDTGAL. Wednesday level.",
       color: "var(--chart-3)",
       status: tgaStatus,
       data: scaleSeries(tga.data, M),
@@ -351,10 +356,10 @@ export default function PlumbingPage() {
       {/* Header */}
       <section className="pt-10 sm:pt-14">
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          The Plumbing
+          The Fed · Money market charts
         </span>
         <h1 className="mt-4 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
-          Where the dollars actually move.
+          The charts behind the money market.
         </h1>
         {netLiqStatus === "pending" ? (
           <div className="mt-5 max-w-[70ch] animate-pulse space-y-2" aria-label="Loading the lead">
@@ -374,7 +379,7 @@ export default function PlumbingPage() {
         className="mt-8"
         title="Net liquidity vs S&P 500"
         reading={overlayReading}
-        source="Net liquidity: Fed total assets − TGA − RRP, via FRED. Weekly. S&P 500: Yahoo Finance."
+        source="Net liquidity is Fed assets minus the Treasury cash account and reverse repo, from FRED. S&P 500 from Yahoo Finance. Weekly."
         control={<RangeTabs value={range} onChange={setRange} ranges={["1y", "2y", "5y", "10y", "all"]} />}
       >
         {netLiqStatus === "pending" || sp500.isLoading ? (
@@ -419,7 +424,7 @@ export default function PlumbingPage() {
           ))}
         </div>
         <p className="mt-6 font-mono text-[0.6875rem] text-muted-foreground/80">
-          Net liquidity = Fed assets − TGA − RRP.
+          Net liquidity is Fed total assets minus the other two.
         </p>
       </section>
 

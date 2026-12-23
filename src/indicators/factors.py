@@ -5,7 +5,7 @@ from typing import Literal
 from dataclasses import dataclass
 
 from ..config import get_series_config, get_index_config
-from ..data_quality import staleness_allowance_days
+from ..release_calendar import is_overdue
 from ..etl.fetcher import DataFetcher
 from .transforms import (
     compute_zscore,
@@ -362,8 +362,11 @@ class FeatureMatrixBuilder:
             if meta.last_updated == "unknown":
                 continue
             days_old = (pd.Timestamp.now() - pd.Timestamp(meta.last_updated)).days
-            stale_after_days = staleness_allowance_days(meta.source_frequency)
-            if days_old > stale_after_days:
+            if is_overdue(
+                meta.last_updated,
+                meta.source_frequency,
+                meta.availability_lag_days,
+            ):
                 stale_by_series[meta.series_id] = max(
                     stale_by_series.get(meta.series_id, 0),
                     days_old,

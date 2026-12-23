@@ -10,6 +10,8 @@ import pytest
 
 import src.indicators.backtest as backtest_module
 from src.indicators.backtest import (
+    placebo_p_values,
+    regime_gap,
     BOOTSTRAP_ITERATIONS,
     BOOTSTRAP_METHOD,
     BURN_IN_PERIODS,
@@ -117,6 +119,10 @@ class TestRollingZscoreRegime:
 class TestForwardReturns:
     def test_backtest_rejects_missing_glci_weeks_instead_of_carrying_them(self):
         class GappedStorage:
+            @staticmethod
+            def load_curated_metadata(_category, _name):
+                return None
+
             @staticmethod
             def load_curated(_category, _name):
                 return pd.DataFrame(
@@ -490,6 +496,7 @@ class TestBacktestMetadata:
             "multiple_testing_alpha": MULTIPLE_TESTING_ALPHA,
             "multiple_testing_family": MULTIPLE_TESTING_FAMILY,
             "tests_in_family": 0,
+            "regime_gap_tests_in_family": 0,
             "readiness": {
                 "ready": False,
                 "policy": "point_in_time_minimum_history_and_all_regimes",
@@ -558,3 +565,25 @@ class TestBacktestMetadata:
         assert glci_meta["min_periods"] == 20
         assert nfci_meta["window_periods"] is None
         assert nfci_meta["min_periods"] == 52
+
+
+class TestPlaceboInference:
+    def test_a_real_relationship_is_found_and_a_lucky_one_is_not(self):
+        rng = np.random.default_rng(5)
+        regimes = np.repeat(rng.integers(-1, 2, 60), 10).astype(float)
+        noise = rng.normal(0, 0.02, len(regimes))
+        real = placebo_p_values(noise + 0.03 * regimes, regimes, block_size=4)
+        none = placebo_p_values(noise, regimes, block_size=4)
+        assert real["gap"] < 0.01
+        assert none["gap"] > 0.05
+
+    def test_one_long_episode_in_a_trend_is_not_evidence(self):
+        # Prices rise for years and one long loose spell happens to sit there.
+        returns = np.r_[np.full(200, 0.01), np.full(200, 0.05)]
+        regimes = np.r_[np.full(200, -1.0), np.full(200, 1.0)]
+        assert placebo_p_values(returns, regimes, block_size=13)["gap"] > 0.0
+        result = regime_gap(
+            returns, regimes, block_size=13, rng=np.random.default_rng(1), n_iter=200
+        )
+        assert result["gap"] == pytest.approx(0.04)
+        assert result["supported"] is False

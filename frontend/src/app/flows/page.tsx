@@ -7,6 +7,7 @@ import { ChartSection } from "@/components/chart-section";
 import { RatioChart } from "@/components/ratio-chart";
 import { Sparkline } from "@/components/sparkline";
 import { DataLoadError } from "@/components/data-load-error";
+import { Disclosure } from "@/components/disclosure";
 import { formatShortDate, getFreshnessStatus } from "@/lib/data-status";
 import {
   flowsHeadline,
@@ -49,24 +50,24 @@ function ScoreboardRow({ dest }: { dest: FlowDestination }) {
           {dest.group}
         </span>
       </td>
-      <td className="py-3 pl-5 text-right align-middle font-mono text-sm tabular-nums">
+      <td className="py-3 pl-3 text-right align-middle sm:pl-5 font-mono text-sm tabular-nums">
         {signedPct(dest.ret_4w)}
       </td>
-      <td className="py-3 pl-5 text-right align-middle font-mono text-sm tabular-nums">
+      <td className="py-3 pl-3 text-right align-middle sm:pl-5 font-mono text-sm tabular-nums">
         {signedPct(dest.ret_13w)}
       </td>
-      <td className="py-3 pl-5 text-right align-middle font-mono text-sm tabular-nums">
+      <td className="hidden sm:table-cell py-3 pl-3 text-right align-middle sm:pl-5 font-mono text-sm tabular-nums">
         {signedPct(dest.ret_26w)}
       </td>
       <td
-        className={`py-3 pl-5 text-right align-middle font-mono text-sm tabular-nums ${flowTone(dest.flow_z)}`}
+        className={`py-3 pl-3 text-right align-middle sm:pl-5 font-mono text-sm tabular-nums ${flowTone(dest.flow_z)}`}
       >
         {signedSigma(dest.flow_z)}
       </td>
-      <td className="py-3 pl-5 text-right align-middle font-mono text-sm tabular-nums text-muted-foreground">
+      <td className="hidden sm:table-cell py-3 pl-3 text-right align-middle sm:pl-5 font-mono text-sm tabular-nums text-muted-foreground">
         {signedNum(dest.glci_corr_52w)}
       </td>
-      <td className="py-3 pl-6 text-right align-middle">
+      <td className="hidden sm:table-cell py-3 pl-6 text-right align-middle">
         <Sparkline
           values={dest.spark.map((d) => d.value)}
           width={104}
@@ -80,21 +81,21 @@ function ScoreboardRow({ dest }: { dest: FlowDestination }) {
 
 function Scoreboard({ destinations }: { destinations: FlowDestination[] }) {
   const head =
-    "border-b border-border pb-2 pl-5 text-right font-sans text-[0.6875rem] font-medium text-muted-foreground";
+    "border-b border-border pb-2 pl-3 text-right sm:pl-5 font-sans text-[0.6875rem] font-medium text-muted-foreground";
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[720px] border-collapse">
+      <table className="w-full border-collapse sm:min-w-[720px]">
         <thead>
           <tr>
             <th className="border-b border-border pb-2 text-left font-sans text-[0.6875rem] font-medium text-muted-foreground">
               Asset
             </th>
-            <th className={head}>4w</th>
-            <th className={head}>13w</th>
-            <th className={head}>26w</th>
-            <th className={head}>13w z-score</th>
-            <th className={head}>GLCI corr</th>
-            <th className={`${head} pl-6`}>1y</th>
+            <th className={head}>4 weeks</th>
+            <th className={head}>13 weeks</th>
+            <th className={`${head} hidden sm:table-cell`}>26 weeks</th>
+            <th className={head}>Versus own history</th>
+            <th className={`${head} hidden sm:table-cell`}>Moves with index</th>
+            <th className={`${head} hidden pl-6 sm:table-cell`}>1 year</th>
           </tr>
         </thead>
         <tbody>
@@ -119,9 +120,9 @@ const PHASE_LABELS: Record<SectorRotationPhase, string> = {
 };
 
 const CONFIRMATION_LABELS: Record<SectorFlowConfirmation, string> = {
-  supports: "Supports price phase",
-  diverges: "Diverges from price phase",
-  neutral: "Neutral issuance",
+  supports: "Agrees with price",
+  diverges: "Disagrees with price",
+  neutral: "Little change",
 };
 
 function naturalList(values: string[]): string {
@@ -182,32 +183,34 @@ function SectorOpportunitySummary({ data }: { data: SectorRotationResponse }) {
     <div className="mt-6 grid gap-5 sm:grid-cols-3">
       <div className="border-t border-border pt-3">
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-          Price leaders
+          Leading
         </p>
         <p className="mt-2 font-serif text-[0.9375rem] leading-relaxed">
           {leaders.length > 0
-            ? naturalList(leaders) + " rank highest on the price-only score."
+            ? naturalList(leaders) + " score highest."
             : "No complete leader set is available for this update."}
         </p>
       </div>
       <div className="border-t border-border pt-3">
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-          Early improvement
+          Catching up
         </p>
         <p className="mt-2 font-serif text-[0.9375rem] leading-relaxed">
           {improving.length > 0
             ? naturalList(improving) +
-              " still lag SPY over the medium term, but short-term relative momentum has turned up."
-            : "No lagging sector currently has positive short-term relative acceleration."}
+              (improving.length === 1
+                ? " still trails the S&P 500 over three to six months but has started to catch up."
+                : " still trail the S&P 500 over three to six months but have started to catch up.")
+            : "No lagging sector is catching up right now."}
         </p>
       </div>
       <div className="border-t border-border pt-3">
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-          Price laggards
+          Lagging
         </p>
         <p className="mt-2 font-serif text-[0.9375rem] leading-relaxed">
           {laggards.length > 0
-            ? naturalList(laggards) + " sit at the bottom of the current price ranking."
+            ? naturalList(laggards) + " score lowest."
             : "No complete laggard set is available for this update."}
         </p>
       </div>
@@ -221,7 +224,7 @@ function SectorRotationTable({ sectors }: { sectors: SectorRotationRow[] }) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[1040px] border-collapse">
+      <table className="w-full border-collapse sm:min-w-[1040px]">
         <caption className="sr-only">
           Select Sector SPDR price rotation, net issuance estimates, and OCC cleared options activity
         </caption>
@@ -234,13 +237,13 @@ function SectorRotationTable({ sectors }: { sectors: SectorRotationRow[] }) {
               Sector
             </th>
             <th className={head + " text-left"}>Phase</th>
-            <th className={head}>Price score</th>
-            <th className={head}>1m vs SPY</th>
-            <th className={head}>3m vs SPY</th>
-            <th className={head}>6m vs SPY</th>
-            <th className={head}>20d net issuance</th>
-            <th className={head}>Issuance z</th>
-            <th className={head}>OCC vs avg</th>
+            <th className={head}>Score</th>
+            <th className={head}>1 month vs S&amp;P</th>
+            <th className={head + " hidden sm:table-cell"}>3 months</th>
+            <th className={head + " hidden sm:table-cell"}>6 months</th>
+            <th className={head + " hidden sm:table-cell"}>Money in, 20 days</th>
+            <th className={head + " hidden sm:table-cell"}>Versus normal</th>
+            <th className={head + " hidden sm:table-cell"}>Options activity</th>
           </tr>
         </thead>
         <tbody>
@@ -252,7 +255,7 @@ function SectorRotationTable({ sectors }: { sectors: SectorRotationRow[] }) {
               <td className="py-3 pr-3 align-middle">
                 <span className="text-sm font-medium">{sector.name}</span>
                 <span className="block font-mono text-[0.6875rem] leading-4 text-muted-foreground">
-                  {sector.ticker} · {sector.above_200d ? "above" : "below"} 200d average
+                  {sector.ticker} · {sector.above_200d ? "above" : "below"} 200-day average
                 </span>
               </td>
               <td
@@ -268,13 +271,13 @@ function SectorRotationTable({ sectors }: { sectors: SectorRotationRow[] }) {
               <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {signedPct(sector.excess_21d)}
               </td>
-              <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
+              <td className="hidden sm:table-cell py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {signedPct(sector.excess_63d)}
               </td>
-              <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
+              <td className="hidden sm:table-cell py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {signedPct(sector.excess_126d)}
               </td>
-              <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
+              <td className="hidden sm:table-cell py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {signedPct(sector.fund_flow.flow_20d_pct_aum)}
                 <span className="block font-sans text-[0.625rem] leading-4 text-muted-foreground">
                   {formatUsd(sector.fund_flow.flow_20d_usd)}
@@ -288,10 +291,10 @@ function SectorRotationTable({ sectors }: { sectors: SectorRotationRow[] }) {
                   {CONFIRMATION_LABELS[sector.flow_confirmation]}
                 </span>
               </td>
-              <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
+              <td className="hidden sm:table-cell py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {signedSigma(sector.fund_flow.flow_20d_z)}
               </td>
-              <td className="py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
+              <td className="hidden sm:table-cell py-3 pl-4 text-right align-middle font-mono text-sm tabular-nums">
                 {formatMultiple(sector.options_activity?.activity_ratio)}
                 <span className="block font-sans text-[0.625rem] leading-4 text-muted-foreground">
                   {formatContracts(sector.options_activity?.total_volume)}
@@ -317,25 +320,22 @@ function SectorRotationSection({ data }: { data: SectorRotationResponse }) {
   const optionsCoverage =
     data.coverage.options + " of " + data.coverage.expected_sectors;
   const optionsAvailable = data.coverage.options > 0 && activeOptions.length > 0;
-  const priceBasis = "Yahoo Finance adjusted closes";
 
   return (
     <>
       <div className="rule mt-10" />
       <section className="mt-8">
         <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-          Select Sector SPDRs · Prices through {formatShortDate(data.price_as_of)}
+          US stock sectors · Prices to {formatShortDate(data.price_as_of)}
         </span>
         <h2 className="mt-3 max-w-3xl font-serif text-3xl font-medium leading-tight tracking-tight">
           {leaders.length > 0 && laggards.length > 0
-            ? naturalList(leaders) + " lead; " + naturalList(laggards) + " lag."
+            ? naturalList(leaders) + " lead. " + naturalList(laggards) + " lag."
             : "The sector rotation map"}
         </h2>
         <p className="mt-4 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed text-muted-foreground">
-          The ranking compares all {data.coverage.expected_sectors} Select Sector SPDRs with{" "}
-          {data.benchmark}. Its 0 to 100 score combines medium-term relative strength and
-          risk-adjusted absolute trend. It is a descriptive price signal, not a tested return
-          forecast.
+          All {data.coverage.expected_sectors} sectors, scored from 0 to 100 on how they have done
+          against {data.benchmark === "SPY" ? "the S&P 500" : data.benchmark} and on their own trend.
         </p>
 
         <SectorOpportunitySummary data={data} />
@@ -343,45 +343,28 @@ function SectorRotationSection({ data }: { data: SectorRotationResponse }) {
         <div className="mt-7">
           <SectorRotationTable sectors={sectors} />
         </div>
-        <p className="mt-3 font-mono text-[0.6875rem] leading-relaxed text-muted-foreground/80">
-          Price score: 65% medium-term relative-strength percentile + 35% absolute-trend
-          percentile · Relative returns are vs {data.benchmark} · Prices: {priceBasis} · OCC
-          activity: weekly daily average / prior-month daily average · Net issuance and OCC
-          activity are excluded from the score
-        </p>
-
-        <div className="mt-7 grid gap-6 sm:grid-cols-2">
-          <div className="border-t border-border pt-4">
-            <h3 className="text-sm font-semibold tracking-tight">
-              State Street net issuance estimates
-            </h3>
-            <p className="mt-2 font-serif text-[0.9375rem] leading-relaxed text-muted-foreground">
-              Through {formatShortDate(data.fund_flow_as_of)}, the strongest 20-session issuance
-              readings were {naturalList(inflows)}. The estimate is NAV multiplied by the
-              split-adjusted change in shares outstanding. It measures primary-market net
-              issuance, not secondary-market buying, investor intent, or a directional forecast.
-              Sponsor histories are current workbooks and may be revised.
-            </p>
-          </div>
-          <div className="border-t border-border pt-4">
-            <h3 className="text-sm font-semibold tracking-tight">
-              OCC cleared options activity
-            </h3>
-            <p className="mt-2 font-serif text-[0.9375rem] leading-relaxed text-muted-foreground">
-              {optionsAvailable
-                ? "Through " +
-                  formatShortDate(data.options_as_of) +
-                  ", activity was most elevated versus its prior-month daily average in " +
-                  naturalList(activeOptions) +
-                  ". Coverage is " +
-                  optionsCoverage +
-                  " sectors."
-                : "OCC activity is unavailable for this update; the price and net-issuance evidence remain usable."}{" "}
-              OCC cleared volume is non-directional: it does not identify buyer versus seller,
-              opening versus closing, or bullish versus bearish intent. Only standard product
-              roots are included; adjusted roots are excluded from the aggregate.
-            </p>
-          </div>
+        <div className="mt-6">
+          <Disclosure
+            title="What the sector columns mean"
+            summary="How the score, money flows and options activity are measured."
+          >
+            <div className="max-w-[75ch] space-y-3 font-serif text-[1.0625rem] leading-relaxed">
+              <p>
+                The score is 65% performance against the S&amp;P 500 over the medium term and 35% the
+                sector&apos;s own trend, using adjusted closing prices from Yahoo Finance.
+              </p>
+              <p>
+                Money in estimates new shares created or redeemed in each State Street sector fund
+                over 20 trading days, to {formatShortDate(data.fund_flow_as_of)}. The strongest were{" "}
+                {naturalList(inflows)}. It does not affect the score.
+              </p>
+              <p>
+                {optionsAvailable
+                  ? `Options activity is weekly cleared volume from OCC against the prior month, to ${formatShortDate(data.options_as_of)}. It was highest in ${naturalList(activeOptions)}. It counts trades in both directions and does not affect the score.`
+                  : "Options activity from OCC is unavailable for this update."}
+              </p>
+            </div>
+          </Disclosure>
         </div>
 
         {(!data.coverage.complete_price_universe ||
@@ -474,24 +457,23 @@ export default function FlowsPage() {
       {/* Header */}
       <section className="pt-10 sm:pt-14">
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          Price Leadership · Data through {formatShortDate(data.as_of)}
+          What is leading · Closing prices to {formatShortDate(data.as_of)}
         </span>
         <h1 className="mt-4 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
           {headline}
         </h1>
         <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Each asset&apos;s trailing {data.flow_window_weeks}-week return is compared with its own
-          three-year history. That puts volatile and stable assets on the same z-score scale. {lead}
+          {lead}
         </p>
       </section>
 
       {/* Scoreboard */}
       <div className="rule mt-10" />
       <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">The scoreboard</h2>
+        <h2 className="text-sm font-semibold tracking-tight">Every asset, strongest first</h2>
         <p className="mt-0.5 max-w-[70ch] font-serif text-[0.9375rem] italic leading-snug text-muted-foreground">
-          Strongest price leadership first. The z-score compares each asset with itself, not with
-          the return or volatility of another asset.
+          Ranked by how unusual the last {data.flow_window_weeks} weeks are for that asset, so calm and
+          volatile assets compare fairly. Beyond ±2σ is rare.
         </p>
         {ranked.length > 0 ? (
           <div className="mt-5">
@@ -505,10 +487,8 @@ export default function FlowsPage() {
           </p>
         )}
         <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
-          Weekly closes · 13w z-score compares the {data.flow_window_weeks}-week return with the
-          asset&apos;s own trailing {data.flow_history_weeks}-week history, colored beyond ±1σ · GLCI
-          corr is the {data.glci_corr_window_weeks}-week correlation of weekly returns with weekly
-          index changes
+          Own history is the past three years. Moves with index is the correlation of weekly changes
+          over {data.glci_corr_window_weeks} weeks, from −1 to 1.
         </p>
         {omittedDestinations > 0 && (
           <p className="mt-2 font-mono text-[0.6875rem] text-negative">
@@ -529,9 +509,9 @@ export default function FlowsPage() {
           <div className="rule mt-10" />
           <ChartSection
             className="mt-8"
-            title="Crypto vs the AI trade"
+            title="Bitcoin against semiconductors"
             reading={pairText ?? undefined}
-            source="Weekly ratio of bitcoin to the semiconductor ETF (SMH), indexed to 100 three years ago. Shaded bands mark the liquidity regime in force."
+            source="Bitcoin divided by the semiconductor ETF (SMH), weekly, starting at 100. Shading shows when money was loose or tight."
           >
             <RatioChart
               data={data.pair.ratio}
@@ -544,7 +524,7 @@ export default function FlowsPage() {
           {data.pair.spread_13w != null && (
             <p className="mt-4 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
               Over the past {data.flow_window_weeks} weeks bitcoin has{" "}
-              {data.pair.spread_13w >= 0 ? "outrun" : "trailed"} the semiconductor trade by{" "}
+              {data.pair.spread_13w >= 0 ? "beaten" : "trailed"} semiconductors by{" "}
               {Math.abs(data.pair.spread_13w * 100).toFixed(1)} percentage points.
             </p>
           )}
@@ -560,33 +540,9 @@ export default function FlowsPage() {
             <p className="mt-4 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
               {watch}
             </p>
-            <p className="mt-2 max-w-[70ch] font-serif text-sm leading-relaxed text-muted-foreground">
-              This is a momentum check, not a return forecast. Price leadership can confirm a
-              broader regime view, but it does not establish that strength will continue.
-            </p>
           </section>
         </>
       )}
-
-      {/* Method note */}
-      <div className="rule mt-10" />
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">How to read this</h2>
-        <div className="mt-4 max-w-[70ch] space-y-4 font-serif text-[1.0625rem] leading-relaxed">
-          <p>
-            The cross-asset scoreboard is a price-leadership gauge, not fund-flow accounting. It
-            shows which prices are moving unusually fast relative to their own history. {data.sector_rotation
-              ? "The sector section separately presents State Street net issuance estimates and OCC cleared activity; neither evidence layer changes a price score."
-              : "It does not show measured capital moving between assets."}
-          </p>
-          <p>
-            Each asset is normalized against itself: bitcoin uses bitcoin&apos;s history, not the
-            S&amp;P 500&apos;s. Consecutive {data.flow_window_weeks}-week windows overlap, so the
-            score moves slowly and a reading beyond ±2σ is rare. Use the rank and broad z-score
-            band; do not overread one decimal place.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

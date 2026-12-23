@@ -27,7 +27,7 @@ OKLCH throughout. Color strategy: Restrained. Regime color is the only committed
 
 ## Layout
 
-- Masthead top navigation (publication-style): wordmark left, six sections (Today, Index, Flows, Playbook, Plumbing, Explorer), dateline + data freshness right. Hairline rule below. No sidebar.
+- Masthead top navigation (publication-style): wordmark left, six sections (Today, The Fed, Index, Markets, Crypto, Explore), dateline right. Sections with two pages show them in a second row. Hairline rule below. No sidebar.
 - Content column: max-w ~72rem, generous top whitespace; prose blocks capped near 70ch.
 - Hairline horizontal rules separate sections, not cards. Cards only for genuinely card-shaped things (vitals tiles); never nested.
 - Charts sit directly on paper (no card chrome): title, one-line reading, chart, source line.
@@ -36,6 +36,8 @@ OKLCH throughout. Color strategy: Restrained. Regime color is the only committed
 
 - Regime stamp: small uppercase mono label with regime-tinted background (`color-mix` 12% on paper) and regime-color text, e.g. "LOOSE · 14TH WEEK".
 - Vitals strip: row of compact tiles, mono figures, tiny sparkline, change vs prior period.
+- Disclosure: method and long tables sit in a collapsed row with a one-line summary.
+- Tables on phones show only the columns that answer the question.
 - Tables: hairline rules, no zebra, right-aligned mono figures, regime columns tinted at 8%.
 - Tooltips: paper background, hairline border, small shadow.
 - Skeletons: paper-toned shimmer blocks matching final layout.

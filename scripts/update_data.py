@@ -20,10 +20,12 @@ import pandas as pd
 # Add parent to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.config import FRED_API_KEY, get_series_config
-from src.data_quality import freshness_state
+from src.config import FRED_API_KEY, get_index_config, get_series_config
+from src.data_quality import series_freshness
 from src.etl import DataFetcher, DataStorage
 from src.indicators import Aggregator, GLCIComputer
+from src.indicators.crypto import compute_crypto
+from src.indicators.fed_watch import compute_fed_watch
 
 
 HISTORICAL_MODE = "reconstructed_current_vintage"
@@ -59,8 +61,9 @@ def build_glci_snapshot(result) -> dict:
     snapshot = {
         "computed_at": computed_at,
         "signal_date": signal_date,
-        "historical_mode": HISTORICAL_MODE,
-        "point_in_time": False,
+        "historical_mode": result.metadata.get("historical_mode", HISTORICAL_MODE),
+        "point_in_time": result.metadata.get("point_in_time") is True,
+        "model_version": result.metadata.get("model_version"),
         "frequency": "W-FRI",
         "model_revision": os.getenv("GITHUB_SHA") or "local",
         "factor_method": result.metadata.get("factor_method"),
@@ -161,6 +164,7 @@ def main():
         "bitcoin_price",
         "ethereum_price",
         "zcash_price",
+        "ena_price",
         "long_bond_price",
         "semis_price",
         "nasdaq100",
@@ -201,7 +205,9 @@ def main():
     # 3. Compute the GLCI and preserve exactly what this run will publish.
     print("\n[3/4] Computing GLCI and preserving signal snapshot...")
     try:
-        glci_result = GLCIComputer(fetcher=fetcher, storage=storage).compute(
+        glci_result = GLCIComputer(
+            fetcher=fetcher, storage=storage, real_time=True
+        ).compute(
             start_date,
             end_date,
             target_freq="W",
@@ -223,6 +229,39 @@ def main():
         print("Aborting before export so the existing published data stays intact.")
         raise SystemExit(1) from exc
 
+    # Store every index input so its freshness is measured, not assumed.
+    glci_config = get_index_config("global_liquidity_credit_index")
+    inputs = [
+        component["series"]
+        for pillar in glci_config["pillars"].values()
+        for component in pillar["components"]
+    ]
+    for series_id in [*inputs, "sofr_iorb_spread", "fed_reserve_balances"]:
+        storage.append_raw(
+            fetcher.fetch_series(series_id),
+            get_series_config(series_id)["source"],
+            series_id,
+        )
+
+    # Explorer extras. Losing one of these small sources must not stop the update.
+    for series_id in ("stablecoin_supply", "usde_supply", "susde_yield", "zcash_shielded_supply"):
+        try:
+            storage.append_raw(
+                fetcher.fetch_series(series_id),
+                get_series_config(series_id)["source"],
+                series_id,
+            )
+        except Exception as exc:
+            print(f"::warning::{series_id} was not updated: {exc}")
+
+    # Fed and crypto pages keep their last published version if these fail.
+    for name, compute in (("Fed watch", compute_fed_watch), ("Crypto", compute_crypto)):
+        try:
+            compute(save=True, fetcher=fetcher)
+            print(f"  ✓ {name}")
+        except Exception as exc:
+            print(f"::warning::{name} was not updated: {exc}")
+
     # 4. Health check
     print("\n[4/4] Health check...")
     
@@ -230,12 +269,10 @@ def main():
     
     # Check for stale data
     for series_id in priority_series:
-        latest = storage.get_latest_date("fred", series_id)
+        config = get_series_config(series_id)
+        latest = storage.get_latest_date(config["source"], series_id)
         if latest:
-            days_old, is_stale = freshness_state(
-                latest,
-                get_series_config(series_id).get("frequency"),
-            )
+            days_old, is_stale = series_freshness(latest, config)
             if is_stale:
                 errors.append(f"{series_id}: data is {days_old} days old")
 
@@ -248,13 +285,15 @@ def main():
             errors.append(f"{series_id}: fetch returned no data this run")
             continue
         latest = pd.to_datetime(df["date"]).max()
-        days_old, is_stale = freshness_state(
-            latest,
-            get_series_config(series_id).get("frequency"),
-        )
+        days_old, is_stale = series_freshness(latest, get_series_config(series_id))
         if is_stale:
             errors.append(f"{series_id}: data is {days_old} days old")
     
+    if fetcher.cache is not None:
+        for series_id, status in sorted(fetcher.cache.statuses().items()):
+            if status["route"] != "live":
+                errors.append(f"{series_id}: served by {status['route']} copy")
+
     if errors:
         print("\n⚠️  Warnings:")
         for err in errors:

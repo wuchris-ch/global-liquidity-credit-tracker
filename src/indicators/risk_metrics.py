@@ -88,9 +88,9 @@ ASSET_CONFIG = {
     "sp500_price": {"name": "S&P 500", "category": "Large Cap Equities"},
     "nasdaq100": {"name": "Nasdaq 100", "category": "Large Cap Equities"},
     "semis_price": {"name": "Semiconductors (SMH)", "category": "AI Trade"},
-    "russell2000_price": {"name": "Russell 2000", "category": "Small Cap Equities"},
-    "gold_price": {"name": "Gold", "category": "Commodities"},
-    "silver_price": {"name": "Silver", "category": "Commodities"},
+    "russell2000_price": {"name": "Small caps (IWM)", "category": "Small Cap Equities"},
+    "gold_price": {"name": "Gold (GLD)", "category": "Commodities"},
+    "silver_price": {"name": "Silver (SLV)", "category": "Commodities"},
     "bitcoin_price": {
         "name": "Bitcoin", "category": "Crypto", "annualization_factor": 365
     },
@@ -100,7 +100,10 @@ ASSET_CONFIG = {
     "zcash_price": {
         "name": "Zcash", "category": "Crypto", "annualization_factor": 365
     },
-    "long_bond_price": {"name": "Long Bonds (TLT)", "category": "Fixed Income"},
+    "ena_price": {
+        "name": "Ethena", "category": "Crypto", "annualization_factor": 365
+    },
+    "long_bond_price": {"name": "Long Treasuries (TLT)", "category": "Fixed Income"},
 }
 
 

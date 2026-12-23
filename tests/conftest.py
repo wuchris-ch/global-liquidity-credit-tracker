@@ -17,6 +17,12 @@ if str(ROOT) not in sys.path:
 from src.etl.fetcher import DataFetcher  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def no_shared_source_cache(monkeypatch):
+    """The workflow sets a cache folder, which would leak data between tests."""
+    monkeypatch.delenv("SOURCE_CACHE_DIR", raising=False)
+
+
 class StubFetcher:
     """In-memory stand-in for DataFetcher; serves pre-built DataFrames."""
 

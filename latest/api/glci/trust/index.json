@@ -19,23 +19,23 @@
   },
   "frequency": "W-FRI",
   "snapshots": {
-    "count": 189,
+    "count": 190,
     "unique_signal_dates": 16,
-    "duplicate_vintages": 173,
+    "duplicate_vintages": 174,
     "first_signal_date": "2026-07-10",
     "latest_signal_date": "2026-12-18",
     "first_computed_at": "2026-07-11T04:12:17.432117Z",
-    "last_computed_at": "2026-12-23T20:43:46.645272Z",
+    "last_computed_at": "2026-12-23T20:47:26.725160Z",
     "latest_signal_revision": {
-      "vintage_count": 2,
+      "vintage_count": 3,
       "first_glci": 96.68029019255349,
       "latest_glci": 96.68029019255349,
       "glci_change": 0,
       "glci_min": 96.68029019255349,
       "glci_max": 96.68029019255349,
       "first_zscore": 1.4802893783156092,
-      "latest_zscore": 1.4802893783156092,
-      "zscore_change": 0,
+      "latest_zscore": 1.480289378315614,
+      "zscore_change": 4.6629367034256575e-15,
       "first_regime": "loose",
       "latest_regime": "loose",
       "regime_changed": false
@@ -92,13 +92,13 @@
       "constraint_exclusion_share": 0.125,
       "max_series_loading_share": 0.23191567518512954,
       "series_loading_shares": {
-        "bis_credit_eu": 0.06144445613752545,
-        "bis_credit_jp": 0.03801895425954406,
-        "bis_credit_us": 0.20219672048473603,
-        "us_bank_credit_total": 0.2156778694244381,
+        "bis_credit_eu": 0.06144445613752547,
+        "bis_credit_jp": 0.038018954259544054,
+        "bis_credit_us": 0.202196720484736,
+        "us_bank_credit_total": 0.21567786942443806,
         "us_bank_loans_leases": 0.23191567518512954,
         "us_commercial_paper": 0.032251105279796674,
-        "us_consumer_credit": 0.2184952192288302
+        "us_consumer_credit": 0.21849521922883022
       },
       "data_quality": {
         "total_series": 8,
@@ -127,16 +127,16 @@
     },
     "stress": {
       "method": "pca_shrunk",
-      "explained_variance": 0.6224693060259728,
+      "explained_variance": 0.622469306025973,
       "n_variables": 4,
       "loading_semantics": "joint_rank_one_decoder_loadings",
       "constraint_solver_iterations": 2,
       "constraint_exclusion_share": 0,
-      "max_series_loading_share": 0.30052933306616453,
+      "max_series_loading_share": 0.3005293330661645,
       "series_loading_shares": {
         "corporate_aaa_spread": 0.2840855731894156,
-        "corporate_baa_spread": 0.30052933306616453,
-        "cp_funding_spread": 0.1522251855790803,
+        "corporate_baa_spread": 0.3005293330661645,
+        "cp_funding_spread": 0.15222518557908035,
         "vix": 0.2631599081653396
       },
       "data_quality": {

@@ -10,6 +10,7 @@ import pandas as pd
 
 from ..config import CURATED_DATA_PATH
 from ..etl.fetcher import DataFetcher
+from ..parquet import read_frame
 from .fed_watch import _series, balance_sheet, describe_tests, signal_tests
 
 
@@ -234,7 +235,7 @@ def compute_crypto(
     glci = None
     glci_path = CURATED_DATA_PATH / "indices" / "glci.parquet"
     if glci_path.exists():
-        frame = pd.read_parquet(glci_path)
+        frame = read_frame(glci_path)
         glci = pd.Series(frame["value"].to_numpy(), index=pd.to_datetime(frame["date"]))
 
     assets = []

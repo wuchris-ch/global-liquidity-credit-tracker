@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 
 from ..config import RAW_DATA_PATH, CURATED_DATA_PATH
+from ..parquet import read_frame
 
 
 class DataStorage:
@@ -45,7 +46,7 @@ class DataStorage:
         file_path = self.raw_path / source / f"{clean_id}.parquet"
         
         if file_path.exists():
-            return pd.read_parquet(file_path)
+            return read_frame(file_path)
         return None
     
     def append_raw(self, df: pd.DataFrame, source: str, series_id: str) -> Path:
@@ -187,7 +188,7 @@ class DataStorage:
         file_path = self.curated_path / category / f"{name}.parquet"
         
         if file_path.exists():
-            return pd.read_parquet(file_path)
+            return read_frame(file_path)
         return None
     
     def load_curated_metadata(self, category: str, name: str) -> dict | None:

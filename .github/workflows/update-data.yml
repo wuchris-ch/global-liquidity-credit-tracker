@@ -59,14 +59,14 @@ jobs:
               git show origin/gh-pages:latest/api/glci/trust/index.json > /tmp/prior_glci_trust.json
               python - <<'PY'
           import json
-          import pandas as pd
+          import pyarrow.parquet as pq
 
-          ledger = pd.read_parquet("data/curated/indices/glci_vintages.parquet")
+          rows = pq.read_metadata("data/curated/indices/glci_vintages.parquet").num_rows
           with open("/tmp/prior_glci_trust.json") as handle:
               prior_count = int(json.load(handle)["snapshots"]["count"])
-          if len(ledger) < prior_count:
+          if rows < prior_count:
               raise SystemExit(
-                  f"Snapshot ledger regressed from {prior_count} to {len(ledger)} rows"
+                  f"Snapshot ledger regressed from {prior_count} to {rows} rows"
               )
           PY
             fi

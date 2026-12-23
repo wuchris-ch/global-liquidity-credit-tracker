@@ -4,6 +4,8 @@ import pandas as pd
 from pathlib import Path
 from datetime import datetime
 
+from ..parquet import read_frame
+
 
 class BaseClient(ABC):
     """Abstract base class for all data source clients."""
@@ -47,7 +49,7 @@ class BaseClient(ABC):
         """Load series from cache if available."""
         cache_file = self._cache_key(series_id)
         if cache_file.exists():
-            return pd.read_parquet(cache_file)
+            return read_frame(cache_file)
         return None
     
     def _save_to_cache(self, df: pd.DataFrame, series_id: str) -> None:

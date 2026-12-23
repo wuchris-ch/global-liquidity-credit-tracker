@@ -15,6 +15,7 @@ import pandas as pd
 import requests
 
 from ..config import FRED_API_KEY
+from ..parquet import read_frame
 
 
 OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
@@ -51,7 +52,7 @@ class VintageStore:
             return self._memory[fred_id].copy()
 
         file = self.path / f"{fred_id}.parquet" if self.path is not None else None
-        cached = pd.read_parquet(file) if file is not None and file.exists() else None
+        cached = read_frame(file) if file is not None and file.exists() else None
         since = "1776-07-04"
         if cached is not None and not cached.empty:
             since = cached["published"].max().strftime("%Y-%m-%d")

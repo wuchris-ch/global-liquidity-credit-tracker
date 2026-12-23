@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from ..parquet import read_frame
+
 
 DEFAULT_TTL_MINUTES = 180
 
@@ -60,7 +62,7 @@ class SourceCache:
             status = self.statuses().get(series_id, {})
             if (status.get("source"), status.get("source_id")) not in routes:
                 return None
-        frame = pd.read_parquet(path)
+        frame = read_frame(path)
         return None if frame.empty else frame
 
     def fresh(self, series_id: str, config: dict | None = None) -> pd.DataFrame | None:

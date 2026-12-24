@@ -49,6 +49,15 @@ function answers({ drivers, fed, flows, crypto, backtest }: AtAGlanceProps): Ans
       href: "/fed",
       link: "See where the money came from",
     });
+    if (fed.printing) {
+      rows.push({
+        question: "Is money printing lifting markets?",
+        answer: fed.printing.brief.answer,
+        detail: [fed.printing.brief.sentences[0].split(". ")[0] + ".", fed.printing.brief.sentences.at(-1)].join(" "),
+        href: "/fed#printing",
+        link: "Compare every program",
+      });
+    }
   }
 
   const byReturn = (flows?.destinations ?? [])

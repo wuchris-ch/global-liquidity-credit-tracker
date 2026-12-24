@@ -120,6 +120,17 @@ series:
     label: "Mortgage securities"
     description: "Mortgage-Backed Securities Held Outright by the Fed"
 
+  us_gdp:
+    source: fred
+    source_id: GDP
+    country: US
+    frequency: quarterly
+    availability_lag_days: 30
+    type: flow
+    unit: billions_usd
+    label: "US GDP"
+    description: "US Gross Domestic Product, Annual Rate"
+
   fed_repo_lending:
     source: fred
     source_id: WORAL

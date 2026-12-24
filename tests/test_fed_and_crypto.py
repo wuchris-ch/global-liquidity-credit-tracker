@@ -11,7 +11,7 @@ from src.data_sources.fed_policy import (
     parse_purchase_schedule,
     statement_sentences,
 )
-from src.indicators import crypto, fed_watch
+from src.indicators import crypto, fed_watch, printing
 
 
 PAGE = """
@@ -146,3 +146,60 @@ def test_signals_are_tested_only_on_the_assets_listed(monkeypatch):
         ("a", "bitcoin_price"), ("a", "zcash_price"), ("b", "zcash_price"),
     }
     assert all("q_value" in r for r in rows if r["p_value"] is not None)
+
+
+def _programs_input(inside=0.001, outside=0.0):
+    days = pd.bdate_range("2008-10-01", "2026-12-18")
+    moves = np.full(len(days), outside)
+    for program in printing.PROGRAMS:
+        if program["kind"] == "large":
+            moves[(days > program["start"]) & (days <= program["end"])] = inside
+    noise = np.random.default_rng(0).normal(0, 0.002, len(days))
+    return pd.Series(np.exp(np.cumsum(moves + noise)) * 1000, index=days)
+
+
+def test_large_programs_are_compared_with_random_periods():
+    strong = printing.large_program_returns(_programs_input(), n_iter=500)
+    assert strong["programs"] == 4
+    assert strong["sp500_year"] == pytest.approx(np.exp(0.252) - 1, abs=0.05)
+    assert strong["other_sp500_year"] == pytest.approx(0, abs=0.05)
+    assert strong["chance_share"] < 0.01
+    flat = printing.large_program_returns(_programs_input(inside=0.0), n_iter=500)
+    assert flat["chance_share"] > 0.05
+
+
+def test_skipping_rebounds_removes_gains_made_only_after_a_crash():
+    prices = _programs_input(inside=0.0)
+    moves = np.log(prices).diff().fillna(0)
+    for start in ("2008-11-25", "2020-03-16"):
+        first = pd.Timestamp(start)
+        moves[(moves.index > first) & (moves.index <= first + pd.Timedelta(days=182))] += 0.004
+    prices = np.exp(moves.cumsum()) * 1000
+    full = printing.large_program_returns(prices, n_iter=200)
+    later = printing.large_program_returns(prices, skip_rebounds=True, n_iter=200)
+    assert full["sp500_year"] > 0.1
+    assert abs(later["sp500_year"]) < 0.05
+
+
+@pytest.mark.parametrize(
+    ("bills", "bonds", "upper", "matches"),
+    [(20.0, 0.0, 4.25, 0), (5.0, 60.0, 4.25, 2), (0.0, 80.0, 0.25, 3)],
+)
+def test_check_recognizes_a_large_program(bills, bonds, upper, matches):
+    index = pd.date_range("2026-01-07", periods=20, freq="W-WED")
+    step = np.arange(20)
+    table = pd.DataFrame(
+        {"bills": 500 + bills * step, "treasuries": 4500 + (bills + bonds) * step,
+         "mortgage_securities": 2000.0}, index=index,
+    )
+    policy = {"lower": upper - 0.25, "upper": upper, "stance": "holding"}
+    rows = [{"kind": "large", "gdp_pct_quarter": pace} for pace in (1.2, 2.6)]
+    gdp = pd.Series([33000.0], index=[pd.Timestamp("2026-01-01")])
+    check = printing.current_check(table, gdp, policy, rows)
+    assert check["matches"] == matches
+
+
+def test_program_prices_start_after_the_announcement():
+    closes = pd.Series([1.0, 2.0, 3.0], index=pd.to_datetime(["2020-03-13", "2020-03-16", "2020-03-17"]))
+    span = printing._span(closes, pd.Timestamp("2020-03-15"), pd.Timestamp("2020-03-17"))
+    assert span.iloc[0] == 2.0

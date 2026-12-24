@@ -4,6 +4,7 @@ import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -32,10 +33,18 @@ interface PaperLineChartProps {
   format: (value: number) => string;
   height?: number;
   zeroLine?: boolean;
+  /** Shaded date ranges, drawn between the nearest points in the data. */
+  bands?: { start: string; end: string }[];
 }
 
 /** Plain line chart in the shared ink-on-paper style, with an inline legend. */
-export function PaperLineChart({ data, lines, format, height = 260, zeroLine }: PaperLineChartProps) {
+export function PaperLineChart({ data, lines, format, height = 260, zeroLine, bands = [] }: PaperLineChartProps) {
+  const dates = (data as { date: string }[]).map((point) => point.date);
+  const shaded = bands.flatMap(({ start, end }) => {
+    const first = dates.find((date) => date >= start);
+    const last = dates.findLast((date) => date <= end);
+    return first && last && first < last ? [{ first, last }] : [];
+  });
   return (
     <div>
       {lines.length > 1 && (
@@ -78,6 +87,9 @@ export function PaperLineChart({ data, lines, format, height = 260, zeroLine }: 
               labelFormatter={(label) => formatTooltipDate(String(label))}
               formatter={(value, name) => [format(Number(value)), String(name)]}
             />
+            {shaded.map(({ first, last }) => (
+              <ReferenceArea key={first} x1={first} x2={last} fill="var(--muted-foreground)" fillOpacity={0.12} />
+            ))}
             {zeroLine && <ReferenceLine y={0} stroke="var(--muted-foreground)" strokeOpacity={0.5} />}
             {lines.map((line) => (
               <Line

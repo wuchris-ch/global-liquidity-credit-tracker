@@ -56,6 +56,14 @@
     "unit": "hundred_millions_jpy"
   },
   {
+    "id": "fx_usdjpy",
+    "name": "Yen per dollar",
+    "source": "FRED",
+    "category": "Currencies and commodities",
+    "frequency": "daily",
+    "unit": "jpy_per_usd"
+  },
+  {
     "id": "sofr",
     "name": "Overnight repo rate (SOFR)",
     "source": "FRED",
@@ -80,6 +88,54 @@
     "unit": "billions_usd"
   },
   {
+    "id": "eu_m3",
+    "name": "Euro area M3 money supply",
+    "source": "WORLD_MONEY",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "millions_eur"
+  },
+  {
+    "id": "china_m2",
+    "name": "China M2 money supply",
+    "source": "WORLD_MONEY",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "hundred_millions_cny"
+  },
+  {
+    "id": "japan_m2",
+    "name": "Japan M2 money supply",
+    "source": "WORLD_MONEY",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "hundred_millions_jpy"
+  },
+  {
+    "id": "pboc_total_assets",
+    "name": "People's Bank of China balance sheet",
+    "source": "WORLD_MONEY",
+    "category": "Central banks",
+    "frequency": "monthly",
+    "unit": "billions_cny"
+  },
+  {
+    "id": "treasury_bill_share",
+    "name": "Treasury bills, share of debt",
+    "source": "WORLD_MONEY",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_buybacks",
+    "name": "Treasury buybacks, total so far",
+    "source": "WORLD_MONEY",
+    "category": "Money and credit",
+    "frequency": "weekly",
+    "unit": "millions_usd"
+  },
+  {
     "id": "ice_bofa_us_high_yield_spread",
     "name": "High-yield bond spread",
     "source": "FRED",
@@ -93,6 +149,46 @@
     "source": "FRED",
     "category": "Rates and spreads",
     "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "dollar_index",
+    "name": "Dollar against other currencies",
+    "source": "FRED",
+    "category": "Currencies and commodities",
+    "frequency": "daily",
+    "unit": "index"
+  },
+  {
+    "id": "real_yield_10y",
+    "name": "10-year yield after inflation",
+    "source": "FRED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "breakeven_10y",
+    "name": "Expected inflation, 10 years",
+    "source": "FRED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "term_premium_10y",
+    "name": "Extra yield for holding long bonds",
+    "source": "FRED",
+    "category": "Rates and spreads",
+    "frequency": "daily",
+    "unit": "percent"
+  },
+  {
+    "id": "japan_10y",
+    "name": "Japan 10-year yield",
+    "source": "FRED",
+    "category": "Rates and spreads",
+    "frequency": "monthly",
     "unit": "percent"
   },
   {
@@ -220,6 +316,22 @@
     "name": "Silver (SLV)",
     "source": "YFINANCE",
     "category": "Stocks, bonds and metals",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "oil_price",
+    "name": "Oil (WTI)",
+    "source": "FRED",
+    "category": "Currencies and commodities",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "copper_price",
+    "name": "Copper",
+    "source": "YFINANCE",
+    "category": "Currencies and commodities",
     "frequency": "daily",
     "unit": "usd"
   },

@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T07:54:02.860929",
+  "computed_at": "2026-12-24T08:25:04.761979",
   "as_of": "2026-12-18",
   "flow_window_weeks": 13,
   "flow_history_weeks": 156,
@@ -2862,7 +2862,7 @@
   "schema_version": "2.0",
   "sector_rotation": {
     "schema_version": "1.0",
-    "computed_at": "2026-12-24T07:54:19.982470Z",
+    "computed_at": "2026-12-24T08:25:18.850096Z",
     "status": "complete",
     "signal_status": "descriptive_not_backtested",
     "universe": "select_sector_spdr_11",
@@ -3010,7 +3010,7 @@
         "excess_126d": 0.062106,
         "relative_strength": 0.095494,
         "acceleration": -0.075342,
-        "absolute_trend": 0.526813,
+        "absolute_trend": 0.526814,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {

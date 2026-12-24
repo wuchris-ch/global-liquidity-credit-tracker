@@ -48,14 +48,24 @@ export const PILLAR_COLOR: Record<string, string> = {
   stress: "var(--pillar-stress)",
 };
 
+/** Calendar dates are read and shown in UTC, so they do not slip a day west of London. */
+function calendarDate(date: string): Date {
+  return new Date(date.slice(0, 10));
+}
+
 export function formatTickDate(date: string): string {
-  const d = new Date(date);
+  const d = calendarDate(date);
   if (Number.isNaN(d.getTime())) return date;
-  return d.toLocaleDateString("en-US", { month: "short", year: "2-digit" });
+  return d.toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
 }
 
 export function formatTooltipDate(date: string): string {
-  const d = new Date(date);
+  const d = calendarDate(date);
   if (Number.isNaN(d.getTime())) return date;
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }

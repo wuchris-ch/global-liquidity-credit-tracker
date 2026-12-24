@@ -12,7 +12,12 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | [BIS SDMX](https://stats.bis.org/api-doc/v1/) | `bis.py` | none | be polite | Credit to non-financial sector (quarterly) |
 | [World Bank](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) | `worldbank.py` | none | none documented | Credit-to-GDP ratios (annual) |
 | [NY Fed Markets API](https://markets.newyorkfed.org/static/docs/markets-api.html) | `nyfed.py` | none | none documented | SOFR, repo operations |
-| [Yahoo Finance via yfinance](https://ranaroussi.github.io/yfinance/) | `yfinance_client.py` | none | unofficial; best-effort research use | Adjusted ETF and selected crypto prices |
+| [Yahoo Finance via yfinance](https://ranaroussi.github.io/yfinance/) | `yfinance_client.py` | none | unofficial; best-effort research use | Adjusted ETF and crypto prices |
+| [Coinbase Exchange](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles) | `coinbase.py` | none | 300 candles a request | Ether price, backup for Bitcoin |
+| Fed funds futures, Yahoo chart endpoint | `ahead.py` | none | unofficial | Expected path of the Fed's rate |
+| [CFTC public reporting](https://publicreporting.cftc.gov/) | `ahead.py` | none | none documented | Futures positions of large funds |
+| [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api) | `ahead.py` | none | none documented | Funding for Bitcoin, Zcash and Ethena |
+| Release dates | `ahead.py`, `config/ahead.yml` | FRED key | none documented | FRED release calendar, BEA schedule, Fed meeting calendar, and the [OMB schedule for 2027](https://statspolicy.gov/assets/fcsm/files/docs/OMB_pfei_schedule_release_dates_cy2027.pdf) |
 | [State Street Investment Management](https://www.ssga.com/us/en/intermediary/etfs/state-street-communication-services-select-sector-spdr-etf-xlc) | `state_street.py` | none | sponsor workbook availability | Select Sector SPDR NAV, shares outstanding, and net assets |
 | [Federal Reserve](https://www.federalreserve.gov/feeds/feeds.htm) | `fed_policy.py` | none | none documented | News feeds and FOMC statements |
 | [New York Fed operations](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details) | `fed_policy.py` | none | none documented | Bill purchase plan and results |
@@ -21,7 +26,8 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | [Bank of Japan time series](https://www.stat-search.boj.or.jp/index_en.html) | `world_money.py` | none | none documented | Japan M2 |
 | [Eastmoney](https://data.eastmoney.com/cjsj/hbgyl.html) | `world_money.py` | none | unofficial | China M2, as released by the People's Bank of China |
 | [BIS central bank assets](https://data.bis.org/topics/CBTA) | `world_money.py` | none | bulk file | People's Bank of China balance sheet |
-| [Treasury Fiscal Data](https://fiscaldata.treasury.gov/api-documentation/) | `world_money.py`, `money_map.py` | none | none documented | Bill share, buybacks, federal debt |
+| [Treasury Fiscal Data](https://fiscaldata.treasury.gov/api-documentation/) | `world_money.py`, `money_map.py`, `ahead.py` | none | none documented | Bill share, buybacks, federal debt, daily cash balance, debt limit |
+| [Treasury borrowing estimates](https://home.treasury.gov/news/press-releases/sb0675) | `ahead.py`, `config/ahead.yml` | none | press feed | Cash balance targets |
 | [ZecHub](https://github.com/ZecHub/zechub-wiki) | `zechub.py` | none | files on GitHub, MIT license | Shielded and total Zcash supply |
 | [OCC Volume Query](https://marketdata.theocc.com/volume-query) | `occ.py` | none | public batch endpoint | Cleared sector ETF options activity |
 
@@ -102,6 +108,14 @@ composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 | `copper_price` / `gold_futures` | HG=F / GC=F (Yahoo) | daily |
 | `bond_volatility` | ^MOVE (Yahoo) | daily; used in the page, raw series not published |
 
+### Fed outlook (FRED)
+
+| Series ID | FRED ID | Frequency |
+|-----------|---------|-----------|
+| `core_cpi` | CPILFESL | monthly |
+| `unemployment_rate` | UNRATE | monthly |
+| `fed_rate_projection` | FEDTARMD | median of Fed officials' year-end projections |
+
 ### Asset prices (risk & track-record dashboards)
 
 | Series ID | Source | Ticker/ID |
@@ -110,13 +124,17 @@ composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 | `russell2000_price` | Yahoo | IWM |
 | `gold_price` | Yahoo | GLD |
 | `silver_price` | Yahoo | SLV |
-| `bitcoin_price` | FRED | CBBTCUSD |
-| `ethereum_price` | FRED | CBETHUSD |
+| `bitcoin_price` | Yahoo, Coinbase as backup | BTC-USD |
+| `ethereum_price` | Coinbase, Yahoo as backup | ETH-USD |
 | `zcash_price` | Yahoo | ZEC-USD |
 | `ena_price` | Yahoo | ENA-USD |
 | `monero_price` / `dash_price` | Yahoo | XMR-USD, DASH-USD |
 | `aave_price` / `lido_price` | Yahoo | AAVE-USD, LDO-USD |
 | `long_bond_price` | Yahoo | TLT |
+
+FRED's Coinbase series (CBBTCUSD, CBETHUSD) are not used. Against Coinbase and
+Yahoo they filed about 312 of 355 matched days in 2025 one day early, along with
+120 days in 2024 and 46 in 2026.
 
 ### Sector rotation and market-flow evidence
 

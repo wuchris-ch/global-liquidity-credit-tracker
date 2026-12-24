@@ -25,6 +25,10 @@ export interface PaperLine {
   key: string;
   name: string;
   color: string;
+  /** For plans and earlier views, so they do not read as history. */
+  dashed?: boolean;
+  /** Mark each value, for series with only a few. */
+  points?: boolean;
 }
 
 interface PaperLineChartProps {
@@ -66,8 +70,8 @@ export function PaperLineChart({ data, lines, format, height = 260, zeroLine, lo
             <span key={line.key} className="flex items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className="inline-block h-0.5 w-4"
-                style={{ backgroundColor: line.color }}
+                className="inline-block h-0 w-4 border-t-2"
+                style={{ borderColor: line.color, borderStyle: line.dashed ? "dashed" : "solid" }}
               />
               {line.name}
             </span>
@@ -114,7 +118,8 @@ export function PaperLineChart({ data, lines, format, height = 260, zeroLine, lo
                 name={line.name}
                 stroke={line.color}
                 strokeWidth={1.5}
-                dot={false}
+                strokeDasharray={line.dashed ? "5 4" : undefined}
+                dot={line.points ? { r: 2.5, fill: line.color, strokeWidth: 0, strokeDasharray: "0" } : false}
                 isAnimationActive={false}
                 connectNulls
               />

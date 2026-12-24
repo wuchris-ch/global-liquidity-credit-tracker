@@ -14,6 +14,7 @@ from src.config import (
 from src.indicators.risk_metrics import ASSET_CONFIG
 
 VALID_SOURCES = {
+    "coinbase",
     "fred", "bis", "worldbank", "nyfed", "yfinance", "defillama", "zechub", "world_money", "derived",
 }
 VALID_FREQUENCIES = {"daily", "weekly", "monthly", "quarterly", "annual"}

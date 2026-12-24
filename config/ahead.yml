@@ -1,0 +1,76 @@
+# Dates and official plans behind the forward-looking sections.
+# Everything here expires by date. The pipeline prefers live feeds and falls back to this file.
+
+releases:
+  # OMB, Schedule of Release Dates for Principal Federal Economic Indicators for 2027.
+  # BLS blocks automated readers, and FRED adds the new year late.
+  source: https://statspolicy.gov/assets/fcsm/files/docs/OMB_pfei_schedule_release_dates_cy2027.pdf
+  cpi:
+    - 2027-01-13
+    - 2027-02-11
+    - 2027-03-10
+    - 2027-04-13
+    - 2027-05-12
+    - 2027-06-10
+    - 2027-07-14
+    - 2027-08-11
+    - 2027-09-14
+    - 2027-10-14
+    - 2027-11-10
+    - 2027-12-10
+  jobs:
+    - 2027-01-08
+    - 2027-02-05
+    - 2027-03-05
+    - 2027-04-02
+    - 2027-05-07
+    - 2027-06-04
+    - 2027-07-02
+    - 2027-08-06
+    - 2027-09-03
+    - 2027-10-08
+    - 2027-11-05
+    - 2027-12-03
+
+# One-off events. They drop off the page after their date.
+events:
+  - date: 2027-01-05
+    name: Zcash vote closes on pausing withdrawals from its Sapling pool
+    url: https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414
+  - date: 2027-01-12
+    name: Proposed start of the Zcash Sapling withdrawal pause
+    url: https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414
+  - date: 2027-02-03
+    name: Treasury announces its next borrowing plan
+    url: https://home.treasury.gov/news/press-releases/sb0678
+
+# Cash balance the Treasury says it is aiming for, in billions of dollars.
+treasury_cash:
+  announced: 2026-11-02
+  url: https://home.treasury.gov/news/press-releases/sb0675
+  targets:
+    2026-12-31: 850
+    2027-03-31: 1000
+  # From the refunding statement of November 4, 2026.
+  peak:
+    date: 2027-01-31
+    billions: 1025
+    url: https://home.treasury.gov/news/press-releases/sb0678
+  # Target announced about a month into each past quarter. True marks a debt limit standoff.
+  record:
+    - [2022-12-31, 700, true]
+    - [2023-03-31, 500, true]
+    - [2023-06-30, 550, true]
+    - [2023-09-30, 650, false]
+    - [2023-12-31, 750, false]
+    - [2024-03-31, 750, false]
+    - [2024-06-30, 750, false]
+    - [2024-09-30, 850, false]
+    - [2024-12-31, 700, false]
+    - [2025-03-31, 850, true]
+    - [2025-06-30, 850, true]
+    - [2025-09-30, 850, false]
+    - [2025-12-31, 850, false]
+    - [2026-03-31, 850, false]
+    - [2026-06-30, 900, false]
+    - [2026-09-30, 950, false]

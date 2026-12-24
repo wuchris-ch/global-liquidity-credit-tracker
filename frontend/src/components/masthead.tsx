@@ -34,6 +34,7 @@ const SECTIONS: Section[] = [
     label: "Markets",
     pages: [
       { href: "/flows", label: "What is leading" },
+      { href: "/stress", label: "Stress test" },
       { href: "/playbook", label: "What history says" },
     ],
   },

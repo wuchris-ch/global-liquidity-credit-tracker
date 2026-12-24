@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type {
+  AheadResponse,
   BacktestResponse,
   CryptoResponse,
   DriversResponse,
@@ -17,6 +18,7 @@ interface AtAGlanceProps {
   flows?: FlowsResponse | null;
   crypto?: CryptoResponse;
   macro?: MacroResponse;
+  ahead?: AheadResponse;
   backtest?: BacktestResponse | null;
 }
 
@@ -28,7 +30,7 @@ interface Answer {
   link: string;
 }
 
-function answers({ drivers, fed, flows, crypto, macro, backtest }: AtAGlanceProps): Answer[] {
+function answers({ drivers, fed, flows, crypto, macro, ahead, backtest }: AtAGlanceProps): Answer[] {
   const rows: Answer[] = [];
   const driver = driverAnswer(drivers);
   if (driver) {
@@ -51,6 +53,15 @@ function answers({ drivers, fed, flows, crypto, macro, backtest }: AtAGlanceProp
       href: "/fed",
       link: "See where the money came from",
     });
+    if (ahead?.rates || ahead?.liquidity) {
+      rows.push({
+        question: "What comes next?",
+        answer: ahead.rates?.headline ?? ahead.liquidity?.headline ?? "",
+        detail: [ahead.rates?.next.text, ahead.rates ? ahead.liquidity?.headline : null].filter(Boolean).join(" "),
+        href: ahead.rates ? "/fed#expected" : "/fed#ahead",
+        link: "See the expected path",
+      });
+    }
     if (fed.printing) {
       rows.push({
         question: "Is money printing lifting markets?",

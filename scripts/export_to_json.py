@@ -766,6 +766,7 @@ def export_all(
         (CURATED_DATA_PATH / "fed" / "fed_watch.json", "fed"),
         (CURATED_DATA_PATH / "crypto" / "crypto.json", "crypto"),
         (CURATED_DATA_PATH / "macro" / "macro.json", "macro"),
+        (CURATED_DATA_PATH / "ahead" / "ahead.json", "ahead"),
     ):
         exported = export_document(source, output_dir, endpoint)
         print(f"[export] {'Exported' if exported else 'Skipped'} {endpoint}")

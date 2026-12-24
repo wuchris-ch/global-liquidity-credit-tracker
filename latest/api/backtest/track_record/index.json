@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T05:41:26.127087",
+  "computed_at": "2026-12-24T07:37:00.679603",
   "date_range": {
     "start": "2006-04-21",
     "end": "2026-12-18"
@@ -17297,9 +17297,9 @@
       "min_observations": 20
     },
     "ledger": {
-      "vintage_count": 191,
+      "vintage_count": 192,
       "unique_signal_dates": 16,
-      "duplicate_vintages": 175,
+      "duplicate_vintages": 176,
       "first_signal_date": "2026-07-10",
       "latest_signal_date": "2026-12-18",
       "current_model_signal_dates": 1

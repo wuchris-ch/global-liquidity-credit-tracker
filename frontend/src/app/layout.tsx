@@ -43,7 +43,7 @@ export default function RootLayout({
             <footer className="border-t border-border">
               <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8">
                 <p className="font-mono text-xs text-muted-foreground">
-                  Sources: Federal Reserve, New York Fed, U.S. Treasury, FRED, BIS, Yahoo Finance,
+                  Sources: Federal Reserve, New York Fed, U.S. Treasury, FRED, BIS, the ECB, the Bank of Japan, Eastmoney, Yahoo Finance,
                   BlackRock, State Street, OCC, DefiLlama and ZecHub. Updated every 12 hours. Not investment advice.
                 </p>
               </div>

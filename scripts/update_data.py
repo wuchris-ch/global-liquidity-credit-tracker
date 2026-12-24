@@ -26,9 +26,16 @@ from src.etl import DataFetcher, DataStorage
 from src.indicators import Aggregator, GLCIComputer
 from src.indicators.crypto import compute_crypto
 from src.indicators.fed_watch import compute_fed_watch
+from src.indicators.macro_picture import compute_macro_picture
 
 
 HISTORICAL_MODE = "reconstructed_current_vintage"
+EXPLORER_EXTRAS = (
+    "stablecoin_supply", "usde_supply", "susde_yield", "zcash_shielded_supply",
+    "us_m2", "eu_m3", "china_m2", "japan_m2", "pboc_total_assets", "treasury_bill_share",
+    "treasury_buybacks", "dollar_index", "fx_usdjpy", "real_yield_10y", "breakeven_10y",
+    "term_premium_10y", "japan_10y", "oil_price", "copper_price",
+)
 
 
 def _as_utc_iso(value=None) -> str:
@@ -244,7 +251,7 @@ def main():
         )
 
     # Explorer extras. Losing one of these small sources must not stop the update.
-    for series_id in ("stablecoin_supply", "usde_supply", "susde_yield", "zcash_shielded_supply"):
+    for series_id in EXPLORER_EXTRAS:
         try:
             storage.append_raw(
                 fetcher.fetch_series(series_id),
@@ -254,8 +261,12 @@ def main():
         except Exception as exc:
             print(f"::warning::{series_id} was not updated: {exc}")
 
-    # Fed and crypto pages keep their last published version if these fail.
-    for name, compute in (("Fed watch", compute_fed_watch), ("Crypto", compute_crypto)):
+    # These pages keep their last published version if one fails.
+    for name, compute in (
+        ("Fed watch", compute_fed_watch),
+        ("Crypto", compute_crypto),
+        ("Macro picture", compute_macro_picture),
+    ):
         try:
             compute(save=True, fetcher=fetcher)
             print(f"  ✓ {name}")

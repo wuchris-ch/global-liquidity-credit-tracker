@@ -765,6 +765,7 @@ def export_all(
         (CURATED_DATA_PATH / "indices" / "glci_drivers.json", "glci/drivers"),
         (CURATED_DATA_PATH / "fed" / "fed_watch.json", "fed"),
         (CURATED_DATA_PATH / "crypto" / "crypto.json", "crypto"),
+        (CURATED_DATA_PATH / "macro" / "macro.json", "macro"),
     ):
         exported = export_document(source, output_dir, endpoint)
         print(f"[export] {'Exported' if exported else 'Skipped'} {endpoint}")

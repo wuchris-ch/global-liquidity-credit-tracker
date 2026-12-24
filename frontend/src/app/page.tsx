@@ -7,7 +7,7 @@ import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { useBacktestData } from "@/hooks/use-backtest-data";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useGLCITrust } from "@/hooks/use-glci-trust";
-import { useCrypto, useDrivers, useFedWatch } from "@/hooks/use-documents";
+import { useCrypto, useDrivers, useFedWatch, useMacro } from "@/hooks/use-documents";
 import { AtAGlance } from "@/components/at-a-glance";
 import { Disclosure } from "@/components/disclosure";
 import { GlciChart } from "@/components/glci-chart";
@@ -135,6 +135,7 @@ export default function TodayPage() {
   const fed = useFedWatch();
   const drivers = useDrivers();
   const crypto = useCrypto();
+  const macro = useMacro();
 
   const netLiquidity = useSeriesData("fed_net_liquidity_level", VITALS_RANGE);
   const rrp = useSeriesData("fed_reverse_repo", VITALS_RANGE);
@@ -230,6 +231,7 @@ export default function TodayPage() {
           fed={fed.data}
           flows={flows.data}
           crypto={crypto.data}
+          macro={macro.data}
           backtest={backtest.data}
         />
       </section>

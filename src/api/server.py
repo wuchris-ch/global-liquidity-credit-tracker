@@ -540,6 +540,11 @@ async def get_crypto():
     return _computed_document("crypto", "crypto.json")
 
 
+@app.get("/api/macro")
+async def get_macro_picture():
+    return _computed_document("macro", "macro.json")
+
+
 @app.get("/api/glci/trust")
 async def get_glci_trust():
     """Get the same GLCI provenance and fitted-input coverage as static export."""

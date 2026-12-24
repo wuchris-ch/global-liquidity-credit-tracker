@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { ChartSection } from "@/components/chart-section";
+import { MoneySection } from "@/components/money-section";
 import { RatioChart } from "@/components/ratio-chart";
 import { Sparkline } from "@/components/sparkline";
 import { DataLoadError } from "@/components/data-load-error";
@@ -452,6 +453,22 @@ export default function FlowsPage() {
   const pairText = data.pair ? ratioReading(data.pair) : null;
   const omittedDestinations = data.destinations.length - currentDestinations.length;
 
+  const pairChart = data.pair && data.pair.ratio.length > 0 && (
+    <ChartSection
+      title="Bitcoin against chip stocks"
+      reading={pairText ?? undefined}
+      source="Bitcoin divided by the chip fund SMH, weekly, starting at 100. Shading shows when money was loose or tight."
+    >
+      <RatioChart
+        data={data.pair.ratio}
+        periods={history.data?.periods}
+        valueLabel="BTC / SMH"
+        baseline={100}
+        height={300}
+      />
+    </ChartSection>
+  );
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
       {/* Header */}
@@ -498,37 +515,16 @@ export default function FlowsPage() {
         )}
       </section>
 
+      {(data.money || pairChart) && <div className="rule mt-10" />}
+      {data.money ? (
+        <MoneySection money={data.money}>{pairChart}</MoneySection>
+      ) : (
+        pairChart && <div className="mt-8">{pairChart}</div>
+      )}
+
       {/* Sector rotation: optional while the static payload rolls forward */}
       {data.sector_rotation && data.sector_rotation.sectors.length > 0 && (
         <SectorRotationSection data={data.sector_rotation} />
-      )}
-
-      {/* Crypto vs the AI trade */}
-      {data.pair && data.pair.ratio.length > 0 && (
-        <>
-          <div className="rule mt-10" />
-          <ChartSection
-            className="mt-8"
-            title="Bitcoin against semiconductors"
-            reading={pairText ?? undefined}
-            source="Bitcoin divided by the semiconductor ETF (SMH), weekly, starting at 100. Shading shows when money was loose or tight."
-          >
-            <RatioChart
-              data={data.pair.ratio}
-              periods={history.data?.periods}
-              valueLabel="BTC / SMH"
-              baseline={100}
-              height={300}
-            />
-          </ChartSection>
-          {data.pair.spread_13w != null && (
-            <p className="mt-4 max-w-[70ch] font-serif text-[1.0625rem] leading-relaxed">
-              Over the past {data.flow_window_weeks} weeks bitcoin has{" "}
-              {data.pair.spread_13w >= 0 ? "beaten" : "trailed"} semiconductors by{" "}
-              {Math.abs(data.pair.spread_13w * 100).toFixed(1)} percentage points.
-            </p>
-          )}
-        </>
       )}
 
       {/* Directional watch */}

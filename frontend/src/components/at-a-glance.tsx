@@ -87,7 +87,7 @@ function answers({ drivers, fed, flows, crypto, backtest }: AtAGlanceProps): Ans
     rows.push({
       question: "What about crypto?",
       answer: `${moves.join(" and ")} this week.`,
-      detail: stablecoinSentence(crypto.stablecoins),
+      detail: [stablecoinSentence(crypto.stablecoins), flows?.money?.brief.short].filter(Boolean).join(" "),
       href: "/crypto",
       link: "See Zcash and Ethena",
     });

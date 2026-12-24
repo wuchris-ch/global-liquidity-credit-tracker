@@ -302,11 +302,44 @@ export interface CoinView {
     own_move_13w: number;
   } | null;
   correlation_13w: Record<"net_liquidity" | "stablecoins" | "glci" | "shielded", Correlation>;
+  /** Whose weekly moves the coin shares. Missing from older data. */
+  moves?: { weeks: number; layers: { label: string; share: number }[]; own: number } | null;
   data: DataPoint[];
+}
+
+/** Price against its level 28 days ago, and the record of following that. */
+export interface TrendRow {
+  id: string;
+  name: string;
+  date: string;
+  price: number;
+  earlier_price: number;
+  up: boolean;
+  since: string;
+  start: string;
+  rule: { multiple: number; worst_fall: number };
+  hold: { multiple: number; worst_fall: number };
+  held: number;
+  /** Results since the rule went on the site. Null for its first week. */
+  live: { start: string; rule: number; hold: number } | null;
+}
+
+export interface BuybackPath {
+  date: string;
+  average_billions: number;
+  share_now: number;
+  next_billions: number | null;
+  next_share: number | null;
+  growth_needed: number | null;
+  gap: number;
+  since: string;
+  bands: { low: number | null; high: number | null; median: number; grew: number; days: number; now: boolean }[];
 }
 
 export interface CryptoResponse {
   computed_at: string;
+  /** Missing from data published before this section existed. */
+  trend?: TrendRow[];
   assets: CoinView[];
   stablecoins: SupplyView;
   signals: SignalTests;
@@ -327,6 +360,7 @@ export interface CryptoResponse {
   };
   ethena: {
     usde: SupplyView;
+    buybacks?: BuybackPath;
     yield_30d: number;
     bill_rate: number;
     yield_over_bills: number;

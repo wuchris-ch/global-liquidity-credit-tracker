@@ -937,6 +937,50 @@ series:
     label: "Ethena (ENA)"
     description: "Ethena (ENA-USD)"
 
+  monero_price:
+    source: yfinance
+    source_id: XMR-USD
+    history_start: "2018-01-01"
+    country: Global
+    frequency: daily
+    type: price
+    unit: usd
+    label: "Monero"
+    description: "Monero Price (USD)"
+
+  dash_price:
+    source: yfinance
+    source_id: DASH-USD
+    history_start: "2018-01-01"
+    country: Global
+    frequency: daily
+    type: price
+    unit: usd
+    label: "Dash"
+    description: "Dash Price (USD)"
+
+  aave_price:
+    source: yfinance
+    source_id: AAVE-USD
+    history_start: "2020-10-02"
+    country: Global
+    frequency: daily
+    type: price
+    unit: usd
+    label: "Aave"
+    description: "Aave Price (USD)"
+
+  lido_price:
+    source: yfinance
+    source_id: LDO-USD
+    history_start: "2021-01-05"
+    country: Global
+    frequency: daily
+    type: price
+    unit: usd
+    label: "Lido"
+    description: "Lido Price (USD)"
+
   stablecoin_supply:
     source: defillama
     source_id: "supply:all"

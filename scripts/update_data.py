@@ -35,6 +35,7 @@ EXPLORER_EXTRAS = (
     "us_m2", "eu_m3", "china_m2", "japan_m2", "pboc_total_assets", "treasury_bill_share",
     "treasury_buybacks", "dollar_index", "fx_usdjpy", "real_yield_10y", "breakeven_10y",
     "term_premium_10y", "japan_10y", "oil_price", "copper_price",
+    "monero_price", "dash_price", "aave_price", "lido_price",
 )
 
 

@@ -1,5 +1,5 @@
 /** Sentences for the Fed, crypto and driver sections. Same data in, same words out. */
-import type { CoinView, CryptoResponse, DriversResponse, RegimeGap } from "@/lib/api";
+import type { CoinView, CryptoResponse, DriversResponse, RegimeGap, TrendRow } from "@/lib/api";
 import { signed } from "@/lib/brief";
 
 type DriverInput = DriversResponse["windows"][string]["inputs"][number];
@@ -81,7 +81,7 @@ export function coinSentences(coin: CoinView): string[] {
     const own = split.own_move_13w;
     const implied = split.bitcoin_implied_13w;
     sentences.push(
-      `It usually moves ${split.beta.toFixed(1)} times as much as Bitcoin, which explains ${Math.round(split.variance_explained * 100)}% of its weekly swings. Bitcoin alone would have meant ${percent(implied)} over the last 13 full weeks. ${coin.symbol} returned ${percent(split.move_13w)}, so it ${Math.abs(own) < 0.05 ? "did about what Bitcoin implied" : own > 0 ? "held up better than Bitcoin implied" : "did worse than Bitcoin implied"}.`
+      `It usually moves ${split.beta.toFixed(1)} times as much as Bitcoin. Bitcoin alone would have meant ${percent(implied)} over the last 13 full weeks. ${coin.symbol} returned ${percent(split.move_13w)}, so it ${Math.abs(own) < 0.05 ? "did about what Bitcoin implied" : own > 0 ? "held up better than Bitcoin implied" : "did worse than Bitcoin implied"}.`
     );
   }
   if (!coin.enough_history_to_test) {
@@ -90,6 +90,17 @@ export function coinSentences(coin: CoinView): string[] {
     );
   }
   return sentences;
+}
+
+/** "Ethena is in an uptrend. Bitcoin, Ether and Zcash are not." */
+export function trendHeadline(rows: TrendRow[] | undefined): string | null {
+  if (!rows?.length) return null;
+  const up = rows.filter((row) => row.up).map((row) => row.name);
+  const down = rows.filter((row) => !row.up).map((row) => row.name);
+  const verb = (names: string[]) => (names.length === 1 ? "is" : "are");
+  if (!up.length) return `${list(down)} ${verb(down)} all in downtrends.`;
+  const lead = `${list(up)} ${verb(up)} in ${up.length === 1 ? "an uptrend" : "uptrends"}.`;
+  return down.length ? `${lead} ${list(down)} ${verb(down)} not.` : lead;
 }
 
 /** Whether private use of Zcash is growing, and whether the price agrees. */

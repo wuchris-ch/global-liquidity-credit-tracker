@@ -1,0 +1,104 @@
+{
+  "tested": "2026-12-24",
+  "ideas": 60,
+  "trend": {
+    "before": {
+      "coins": 243,
+      "smaller_fall": 92,
+      "rule": "$0.99",
+      "hold": "$0.63"
+    },
+    "after": {
+      "coins": 280,
+      "smaller_fall": 98,
+      "rule": "$0.48",
+      "hold": "$0.09"
+    }
+  },
+  "dropped": [
+    {
+      "idea": "Rising US demand, from Coinbase volume",
+      "before": "+1.36",
+      "after": "−0.63",
+      "result": "Stopped working"
+    },
+    {
+      "idea": "Strongest coins against Bitcoin and their peers",
+      "before": "+1.00",
+      "after": "+0.17",
+      "result": "Stopped working for coins with a spot market"
+    },
+    {
+      "idea": "Aggressive futures buyers",
+      "before": "+1.39",
+      "after": "−0.27",
+      "result": "Now works only in tiny coins without a spot market"
+    },
+    {
+      "idea": "Low funding rates",
+      "before": "+0.92",
+      "after": "−0.63",
+      "result": "Stopped working"
+    },
+    {
+      "idea": "Cheap against on-chain cost",
+      "before": "+0.84",
+      "after": "−0.46",
+      "result": "Stopped working"
+    },
+    {
+      "idea": "Fading Korean trading volume",
+      "before": "+0.55",
+      "after": null,
+      "result": "Too weak to continue"
+    },
+    {
+      "idea": "Growing active addresses",
+      "before": "+0.42",
+      "after": null,
+      "result": "Too weak to continue"
+    },
+    {
+      "idea": "Rising Wikipedia views",
+      "before": "+0.40",
+      "after": null,
+      "result": "Too weak to continue"
+    },
+    {
+      "idea": "Few token unlocks ahead",
+      "before": "+0.09",
+      "after": null,
+      "result": "The typical coin lags 3% before a large unlock, but a few squeezes cancel it out"
+    },
+    {
+      "idea": "Fast-growing protocol fees",
+      "before": "−0.92",
+      "after": null,
+      "result": "Lost money"
+    },
+    {
+      "idea": "Buying a crash once leverage is flushed out",
+      "before": null,
+      "after": null,
+      "result": "Lost 0.8% a week on average against Bitcoin"
+    },
+    {
+      "idea": "Zcash moving into private addresses",
+      "before": null,
+      "after": null,
+      "result": "No link with later returns"
+    },
+    {
+      "idea": "Zcash fund flows",
+      "before": null,
+      "after": null,
+      "result": "They follow the price. Only four months of history"
+    },
+    {
+      "idea": "Growth in Ethena's fees",
+      "before": null,
+      "after": null,
+      "result": "No link with later returns"
+    }
+  ]
+}

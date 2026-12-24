@@ -368,6 +368,38 @@
     "unit": "usd"
   },
   {
+    "id": "monero_price",
+    "name": "Monero",
+    "source": "YFINANCE",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "dash_price",
+    "name": "Dash",
+    "source": "YFINANCE",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "aave_price",
+    "name": "Aave",
+    "source": "YFINANCE",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
+    "id": "lido_price",
+    "name": "Lido",
+    "source": "YFINANCE",
+    "category": "Crypto",
+    "frequency": "daily",
+    "unit": "usd"
+  },
+  {
     "id": "stablecoin_supply",
     "name": "Dollar stablecoin supply",
     "source": "DEFILLAMA",

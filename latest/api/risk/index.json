@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T08:25:30.161434",
+  "computed_at": "2026-12-24T09:07:24.167590",
   "current_regime": "loose",
   "assets": [
     {
@@ -14824,7 +14824,7 @@
         },
         {
           "date": "2006-02-24",
-          "value": 0.375
+          "value": 0.374
         },
         {
           "date": "2006-03-03",
@@ -15276,7 +15276,7 @@
         },
         {
           "date": "2008-04-25",
-          "value": -0.741
+          "value": -0.74
         },
         {
           "date": "2008-05-02",
@@ -19718,7 +19718,7 @@
         },
         {
           "date": "2003-11-28",
-          "value": 1.618
+          "value": 1.617
         },
         {
           "date": "2003-12-05",
@@ -21790,7 +21790,7 @@
         },
         {
           "date": "2013-11-01",
-          "value": 2.052
+          "value": 2.051
         },
         {
           "date": "2013-11-08",
@@ -24482,7 +24482,7 @@
         },
         {
           "date": "2026-09-25",
-          "value": 0.771
+          "value": 0.772
         },
         {
           "date": "2026-10-02",
@@ -37438,19 +37438,19 @@
       "id": "zcash_price",
       "name": "Zcash",
       "category": "Crypto",
-      "current_sharpe": 0.64,
-      "annualized_return": 75.83,
-      "annualized_volatility": 113.75,
+      "current_sharpe": 0.63,
+      "annualized_return": 74.81,
+      "annualized_volatility": 113.78,
       "max_drawdown": -97.92,
       "sharpe_by_regime": {
         "tight": -0.75,
         "neutral": 1.2,
-        "loose": 1.38
+        "loose": 1.35
       },
       "return_by_regime": {
         "tight": -69.33,
         "neutral": 152.21,
-        "loose": 167.44
+        "loose": 163.62
       },
       "correlation_with_glci": 0.088,
       "rolling_sharpe": [
@@ -39151,8 +39151,8 @@
           "value": 1.03
         },
         {
-          "date": "2026-12-22",
-          "value": 1.064
+          "date": "2026-12-23",
+          "value": 1.019
         }
       ]
     },
@@ -39160,19 +39160,19 @@
       "id": "ena_price",
       "name": "Ethena",
       "category": "Crypto",
-      "current_sharpe": 0.1,
-      "annualized_return": 17.81,
-      "annualized_volatility": 133.43,
+      "current_sharpe": 0.11,
+      "annualized_return": 19.05,
+      "annualized_volatility": 133.37,
       "max_drawdown": -95.14,
       "sharpe_by_regime": {
         "tight": null,
         "neutral": -0.94,
-        "loose": 1.15
+        "loose": 1.17
       },
       "return_by_regime": {
         "tight": null,
         "neutral": -115.2,
-        "loose": 163.12
+        "loose": 165.39
       },
       "correlation_with_glci": 0.197,
       "rolling_sharpe": [
@@ -39537,8 +39537,8 @@
           "value": 0.069
         },
         {
-          "date": "2026-12-22",
-          "value": 0.043
+          "date": "2026-12-23",
+          "value": 0.103
         }
       ]
     },
@@ -40948,7 +40948,7 @@
         },
         {
           "date": "2010-03-19",
-          "value": -0.548
+          "value": -0.549
         },
         {
           "date": "2010-03-26",
@@ -42544,7 +42544,7 @@
         },
         {
           "date": "2017-11-10",
-          "value": 0.335
+          "value": 0.334
         },
         {
           "date": "2017-11-17",
@@ -44516,12 +44516,12 @@
       [
         -0.75,
         1.2,
-        1.38
+        1.35
       ],
       [
         null,
         -0.94,
-        1.15
+        1.17
       ],
       [
         -0.37,
@@ -44573,12 +44573,12 @@
       [
         -69.33,
         152.21,
-        167.44
+        163.62
       ],
       [
         null,
         -115.2,
-        163.12
+        165.39
       ],
       [
         -3.5,

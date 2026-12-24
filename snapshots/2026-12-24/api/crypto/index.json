@@ -1,24 +1,106 @@
 {
-  "computed_at": "2026-12-24T08:24:15.342631+00:00",
+  "computed_at": "2026-12-24T09:05:23.819008+00:00",
+  "trend": [
+    {
+      "id": "bitcoin_price",
+      "name": "Bitcoin",
+      "date": "2026-12-23",
+      "price": 46886.18,
+      "earlier_price": 60643.93,
+      "up": false,
+      "since": "2026-10-19",
+      "start": "2020-01-01",
+      "rule": {
+        "multiple": 13.24,
+        "worst_fall": -0.568
+      },
+      "hold": {
+        "multiple": 6.55,
+        "worst_fall": -0.767
+      },
+      "held": 0.55,
+      "live": null
+    },
+    {
+      "id": "ethereum_price",
+      "name": "Ether",
+      "date": "2026-12-23",
+      "price": 1520.08,
+      "earlier_price": 1700.04,
+      "up": false,
+      "since": "2026-10-15",
+      "start": "2020-01-01",
+      "rule": {
+        "multiple": 45.52,
+        "worst_fall": -0.517
+      },
+      "hold": {
+        "multiple": 11.84,
+        "worst_fall": -0.793
+      },
+      "held": 0.54,
+      "live": null
+    },
+    {
+      "id": "zcash_price",
+      "name": "Zcash",
+      "date": "2026-12-23",
+      "price": 712.704956,
+      "earlier_price": 770.900757,
+      "up": false,
+      "since": "2026-12-23",
+      "start": "2020-01-01",
+      "rule": {
+        "multiple": 58.55,
+        "worst_fall": -0.707
+      },
+      "hold": {
+        "multiple": 25.8,
+        "worst_fall": -0.943
+      },
+      "held": 0.51,
+      "live": null
+    },
+    {
+      "id": "ena_price",
+      "name": "Ethena",
+      "date": "2026-12-23",
+      "price": 0.125923,
+      "earlier_price": 0.100851,
+      "up": true,
+      "since": "2026-12-17",
+      "start": "2024-04-30",
+      "rule": {
+        "multiple": 3.93,
+        "worst_fall": -0.516
+      },
+      "hold": {
+        "multiple": 0.14,
+        "worst_fall": -0.943
+      },
+      "held": 0.37,
+      "live": null
+    }
+  ],
   "assets": [
     {
       "id": "zcash_price",
       "name": "Zcash",
       "symbol": "ZEC",
-      "price": 784.326416,
-      "date": "2026-12-22",
+      "price": 712.704956,
+      "date": "2026-12-23",
       "history_start": "2017-11-09",
       "weeks": 476,
       "enough_history_to_test": true,
       "returns": {
-        "1": 0.2713,
-        "4": 0.0624,
-        "13": -0.5182,
-        "52": 0.8815
+        "1": 0.0921,
+        "4": -0.0755,
+        "13": -0.5243,
+        "52": 0.589
       },
-      "drawdown": -0.5248,
+      "drawdown": -0.5682,
       "peak_date": "2026-09-26",
-      "volatility_90d": 1.249,
+      "volatility_90d": 1.259,
       "bitcoin": {
         "beta": 1.59,
         "variance_explained": 0.2,
@@ -1086,29 +1168,51 @@
           "value": 675.133789
         },
         {
-          "date": "2026-12-22",
-          "value": 784.326416
+          "date": "2026-12-23",
+          "value": 712.704956
         }
-      ]
+      ],
+      "moves": {
+        "weeks": 104,
+        "layers": [
+          {
+            "label": "Bitcoin",
+            "share": 0.081
+          },
+          {
+            "label": "Ether",
+            "share": 0.004
+          },
+          {
+            "label": "Monero and Dash",
+            "share": 0.252
+          },
+          {
+            "label": "Rates, dollar, credit and oil",
+            "share": 0.0
+          }
+        ],
+        "own": 0.663
+      }
     },
     {
       "id": "ena_price",
       "name": "Ethena",
       "symbol": "ENA",
-      "price": 0.121727,
-      "date": "2026-12-22",
+      "price": 0.125923,
+      "date": "2026-12-23",
       "history_start": "2024-04-02",
       "weeks": 142,
       "enough_history_to_test": false,
       "returns": {
-        "1": 0.2605,
-        "4": 0.2404,
-        "13": -0.4375,
-        "52": -0.3908
+        "1": 0.233,
+        "4": 0.2486,
+        "13": -0.3895,
+        "52": -0.3731
       },
-      "drawdown": -0.9169,
+      "drawdown": -0.9141,
       "peak_date": "2024-04-10",
-      "volatility_90d": 1.256,
+      "volatility_90d": 1.245,
       "bitcoin": {
         "beta": 1.53,
         "variance_explained": 0.43,
@@ -1701,10 +1805,32 @@
           "value": 0.120317
         },
         {
-          "date": "2026-12-22",
-          "value": 0.121727
+          "date": "2026-12-23",
+          "value": 0.125923
         }
-      ]
+      ],
+      "moves": {
+        "weeks": 104,
+        "layers": [
+          {
+            "label": "Bitcoin",
+            "share": 0.33
+          },
+          {
+            "label": "Ether",
+            "share": 0.065
+          },
+          {
+            "label": "Aave and Lido",
+            "share": 0.085
+          },
+          {
+            "label": "Rates, dollar, credit and oil",
+            "share": 0.007
+          }
+        ],
+        "own": 0.512
+      }
     }
   ],
   "stablecoins": {
@@ -2758,7 +2884,7 @@
       },
       {
         "date": "2026-12-24",
-        "value": 278.191
+        "value": 278.192
       }
     ]
   },
@@ -2880,11 +3006,11 @@
         "horizon": 4,
         "mean_loose": 0.19298281888872773,
         "mean_neutral": 0.08003856383447581,
-        "mean_tight": 0.021545302276973825,
-        "gap": 0.1714375166117539,
-        "ci_low": -0.08456700267870505,
-        "ci_high": 0.48320685495995974,
-        "p_value": 0.2979274611398964,
+        "mean_tight": 0.020895066524497023,
+        "gap": 0.1720877523642307,
+        "ci_low": -0.08447922770295999,
+        "ci_high": 0.48322209486040835,
+        "p_value": 0.29533678756476683,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
@@ -2897,9 +3023,9 @@
         "horizon": 13,
         "mean_loose": 0.17580182326857327,
         "mean_neutral": 0.6067581788915013,
-        "mean_tight": 0.09600340763587899,
-        "gap": 0.07979841563269428,
-        "ci_low": -0.39307550356841464,
+        "mean_tight": 0.09567631865416143,
+        "gap": 0.08012550461441184,
+        "ci_low": -0.3929349749208568,
         "ci_high": 0.6209591431466218,
         "p_value": 0.9363395225464191,
         "q_value": 1.0,
@@ -2914,8 +3040,8 @@
         "horizon": 26,
         "mean_loose": 0.6452697998596826,
         "mean_neutral": 0.9727835181493341,
-        "mean_tight": 0.1322550993786576,
-        "gap": 0.513014700481025,
+        "mean_tight": 0.13091727027054906,
+        "gap": 0.5143525295891336,
         "ci_low": -0.2356581392334236,
         "ci_high": 1.506705100449818,
         "p_value": 0.7115384615384616,
@@ -2930,12 +3056,12 @@
         "asset": "Zcash",
         "horizon": 4,
         "mean_loose": 0.09955240943989117,
-        "mean_neutral": 0.056134674287840226,
+        "mean_neutral": 0.05578757335235438,
         "mean_tight": 0.09207102972562195,
         "gap": 0.0074813797142692234,
         "ci_low": -0.16642023710216464,
         "ci_high": 0.17835478450474307,
-        "p_value": 0.9572446555819477,
+        "p_value": 0.9596199524940617,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 92,
@@ -2947,12 +3073,12 @@
         "asset": "Zcash",
         "horizon": 13,
         "mean_loose": 0.12060382629754146,
-        "mean_neutral": 0.3999251007701466,
+        "mean_neutral": 0.3997555436141827,
         "mean_tight": 0.2838632506285104,
         "gap": -0.16325942433096896,
         "ci_low": -0.6263658984071286,
         "ci_high": 0.31824693373586166,
-        "p_value": 0.7038834951456311,
+        "p_value": 0.7063106796116505,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 92,
@@ -2965,8 +3091,8 @@
         "horizon": 26,
         "mean_loose": 1.6171026641234585,
         "mean_neutral": 0.2364667294095028,
-        "mean_tight": 0.4767348609670934,
-        "gap": 1.140367803156365,
+        "mean_tight": 0.4747889277189356,
+        "gap": 1.1423137364045228,
         "ci_low": -0.446206911335818,
         "ci_high": 3.614487088639261,
         "p_value": 0.2681704260651629,
@@ -4681,6 +4807,50 @@
         {
           "date": "2026-12-24",
           "value": 5.01
+        }
+      ]
+    },
+    "buybacks": {
+      "date": "2026-12-24",
+      "average_billions": 4.77,
+      "share_now": 0,
+      "next_billions": 7.5,
+      "next_share": 5,
+      "growth_needed": 0.571,
+      "gap": 0.6,
+      "since": "2024-02-22",
+      "bands": [
+        {
+          "low": null,
+          "high": 0.0,
+          "median": -0.086,
+          "grew": 0.24,
+          "days": 172,
+          "now": false
+        },
+        {
+          "low": 0.0,
+          "high": 5.0,
+          "median": -0.016,
+          "grew": 0.45,
+          "days": 538,
+          "now": true
+        },
+        {
+          "low": 5.0,
+          "high": 10.0,
+          "median": 0.04,
+          "grew": 0.6,
+          "days": 156,
+          "now": false
+        },
+        {
+          "low": 10.0,
+          "high": null,
+          "median": 0.318,
+          "grew": 0.8,
+          "days": 143,
+          "now": false
         }
       ]
     },

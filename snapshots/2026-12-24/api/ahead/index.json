@@ -1,0 +1,1381 @@
+{
+  "computed_at": "2026-12-24T11:33:19.747105+00:00",
+  "rates": {
+    "as_of": "2026-12-24",
+    "headline": "Markets expect rates to peak near 4.76% by late July.",
+    "sentences": [
+      "Markets put the chance of a quarter-point rise on Jan 27 at 86%.",
+      "From 4.14% today, that path means two or three quarter-point rises.",
+      "The expected peak was 4.54% four weeks ago and 4.82% three months ago.",
+      "Core inflation ran at 3.6% a year over the last three months, against 2.9% over twelve, so it is picking up."
+    ],
+    "current": 4.14,
+    "next": {
+      "date": "2027-01-27",
+      "move": 0.215,
+      "text": "Markets put the chance of a quarter-point rise on Jan 27 at 86%."
+    },
+    "extreme": {
+      "kind": "peak",
+      "rate": 4.76,
+      "month": "2027-10",
+      "meeting": "2027-07-28",
+      "before": {
+        "4": 4.54,
+        "13": 4.82
+      }
+    },
+    "meetings": [
+      {
+        "date": "2027-01-27",
+        "rate": 4.355
+      },
+      {
+        "date": "2027-03-17",
+        "rate": 4.54
+      },
+      {
+        "date": "2027-04-28",
+        "rate": 4.625
+      },
+      {
+        "date": "2027-06-09",
+        "rate": 4.725
+      },
+      {
+        "date": "2027-07-28",
+        "rate": 4.755
+      },
+      {
+        "date": "2027-09-15",
+        "rate": 4.76
+      }
+    ],
+    "chart": [
+      {
+        "date": "2026-12-15",
+        "now": 4.07,
+        "before": 4.195,
+        "fed": 4.1
+      },
+      {
+        "date": "2027-01-15",
+        "now": 4.17,
+        "before": 4.265,
+        "fed": null
+      },
+      {
+        "date": "2027-02-15",
+        "now": 4.355,
+        "before": 4.375,
+        "fed": null
+      },
+      {
+        "date": "2027-03-15",
+        "now": 4.44,
+        "before": 4.46,
+        "fed": null
+      },
+      {
+        "date": "2027-04-15",
+        "now": 4.54,
+        "before": 4.56,
+        "fed": null
+      },
+      {
+        "date": "2027-05-15",
+        "now": 4.625,
+        "before": 4.65,
+        "fed": null
+      },
+      {
+        "date": "2027-06-15",
+        "now": 4.695,
+        "before": 4.72,
+        "fed": null
+      },
+      {
+        "date": "2027-07-15",
+        "now": 4.725,
+        "before": 4.755,
+        "fed": null
+      },
+      {
+        "date": "2027-08-15",
+        "now": 4.755,
+        "before": 4.785,
+        "fed": null
+      },
+      {
+        "date": "2027-09-15",
+        "now": 4.75,
+        "before": 4.8,
+        "fed": null
+      },
+      {
+        "date": "2027-10-15",
+        "now": 4.76,
+        "before": 4.815,
+        "fed": null
+      },
+      {
+        "date": "2027-11-15",
+        "now": 4.735,
+        "before": 4.82,
+        "fed": null
+      },
+      {
+        "date": "2027-12-15",
+        "now": 4.695,
+        "before": 4.805,
+        "fed": 4.6
+      },
+      {
+        "date": "2028-01-15",
+        "now": 4.7,
+        "before": 4.795,
+        "fed": null
+      },
+      {
+        "date": "2028-02-15",
+        "now": 4.65,
+        "before": 4.775,
+        "fed": null
+      }
+    ],
+    "comparison_weeks": 13,
+    "inflation": {
+      "month": "2026-11",
+      "three_month": 3.6,
+      "year": 2.9
+    },
+    "unemployment": {
+      "month": "2026-11",
+      "now": 4.0,
+      "low": 4.0
+    },
+    "typical_miss": 0.4
+  },
+  "liquidity": {
+    "as_of": "2026-12-22",
+    "headline": "Treasury plans point to $59 billion more liquidity by Dec 31, then $165 billion less by Jan 31.",
+    "sentences": [
+      "The Treasury held $906 billion on Dec 22. When that balance falls, cash moves into markets. When it is rebuilt, cash comes out.",
+      "Reverse repo is nearly empty, so any cash the Treasury adds now comes straight out of bank reserves.",
+      "In 11 quarters without a debt limit standoff, the balance ended within $43 billion of its target every time.",
+      "Only $441 billion of borrowing room is left under the debt limit. At the past year's pace that runs out around late February.",
+      "In the last 5 standoff quarters the balance ended $148 billion to $444 billion below target, which put that cash into markets."
+    ],
+    "treasury_cash": 906,
+    "net_liquidity": 5844,
+    "monthly_buying": 10.0,
+    "steps": [
+      {
+        "date": "2026-12-31",
+        "kind": "target",
+        "treasury_cash": 850.0,
+        "net_liquidity": 5903,
+        "change": 59,
+        "from_now": 59
+      },
+      {
+        "date": "2027-01-31",
+        "kind": "peak",
+        "treasury_cash": 1025.0,
+        "net_liquidity": 5738,
+        "change": -165,
+        "from_now": -106
+      },
+      {
+        "date": "2027-03-31",
+        "kind": "target",
+        "treasury_cash": 1000.0,
+        "net_liquidity": 5783,
+        "change": 44,
+        "from_now": -62
+      }
+    ],
+    "chart": [
+      {
+        "date": "2025-12-17",
+        "actual": 5685,
+        "path": null
+      },
+      {
+        "date": "2025-12-24",
+        "actual": 5775,
+        "path": null
+      },
+      {
+        "date": "2025-12-31",
+        "actual": 5662,
+        "path": null
+      },
+      {
+        "date": "2026-01-07",
+        "actual": 5785,
+        "path": null
+      },
+      {
+        "date": "2026-01-14",
+        "actual": 5801,
+        "path": null
+      },
+      {
+        "date": "2026-01-21",
+        "actual": 5710,
+        "path": null
+      },
+      {
+        "date": "2026-01-28",
+        "actual": 5634,
+        "path": null
+      },
+      {
+        "date": "2026-02-04",
+        "actual": 5696,
+        "path": null
+      },
+      {
+        "date": "2026-02-11",
+        "actual": 5711,
+        "path": null
+      },
+      {
+        "date": "2026-02-18",
+        "actual": 5724,
+        "path": null
+      },
+      {
+        "date": "2026-02-25",
+        "actual": 5774,
+        "path": null
+      },
+      {
+        "date": "2026-03-04",
+        "actual": 5781,
+        "path": null
+      },
+      {
+        "date": "2026-03-11",
+        "actual": 5840,
+        "path": null
+      },
+      {
+        "date": "2026-03-18",
+        "actual": 5779,
+        "path": null
+      },
+      {
+        "date": "2026-03-25",
+        "actual": 5819,
+        "path": null
+      },
+      {
+        "date": "2026-04-01",
+        "actual": 5870,
+        "path": null
+      },
+      {
+        "date": "2026-04-08",
+        "actual": 5997,
+        "path": null
+      },
+      {
+        "date": "2026-04-15",
+        "actual": 5781,
+        "path": null
+      },
+      {
+        "date": "2026-04-22",
+        "actual": 5700,
+        "path": null
+      },
+      {
+        "date": "2026-04-29",
+        "actual": 5711,
+        "path": null
+      },
+      {
+        "date": "2026-05-06",
+        "actual": 5845,
+        "path": null
+      },
+      {
+        "date": "2026-05-13",
+        "actual": 5917,
+        "path": null
+      },
+      {
+        "date": "2026-05-20",
+        "actual": 5907,
+        "path": null
+      },
+      {
+        "date": "2026-05-27",
+        "actual": 5860,
+        "path": null
+      },
+      {
+        "date": "2026-06-03",
+        "actual": 5864,
+        "path": null
+      },
+      {
+        "date": "2026-06-10",
+        "actual": 5924,
+        "path": null
+      },
+      {
+        "date": "2026-06-17",
+        "actual": 5773,
+        "path": null
+      },
+      {
+        "date": "2026-06-24",
+        "actual": 5829,
+        "path": null
+      },
+      {
+        "date": "2026-07-01",
+        "actual": 5916,
+        "path": null
+      },
+      {
+        "date": "2026-07-08",
+        "actual": 5983,
+        "path": null
+      },
+      {
+        "date": "2026-07-15",
+        "actual": 5947,
+        "path": null
+      },
+      {
+        "date": "2026-07-22",
+        "actual": 5912,
+        "path": null
+      },
+      {
+        "date": "2026-07-29",
+        "actual": 5765,
+        "path": null
+      },
+      {
+        "date": "2026-08-05",
+        "actual": 5818,
+        "path": null
+      },
+      {
+        "date": "2026-08-12",
+        "actual": 5800,
+        "path": null
+      },
+      {
+        "date": "2026-08-19",
+        "actual": 5809,
+        "path": null
+      },
+      {
+        "date": "2026-08-26",
+        "actual": 5771,
+        "path": null
+      },
+      {
+        "date": "2026-09-02",
+        "actual": 5792,
+        "path": null
+      },
+      {
+        "date": "2026-09-09",
+        "actual": 5896,
+        "path": null
+      },
+      {
+        "date": "2026-09-16",
+        "actual": 5749,
+        "path": null
+      },
+      {
+        "date": "2026-09-23",
+        "actual": 5800,
+        "path": null
+      },
+      {
+        "date": "2026-09-30",
+        "actual": 5747,
+        "path": null
+      },
+      {
+        "date": "2026-10-07",
+        "actual": 5859,
+        "path": null
+      },
+      {
+        "date": "2026-10-14",
+        "actual": 5870,
+        "path": null
+      },
+      {
+        "date": "2026-10-21",
+        "actual": 5808,
+        "path": null
+      },
+      {
+        "date": "2026-10-28",
+        "actual": 5730,
+        "path": null
+      },
+      {
+        "date": "2026-11-04",
+        "actual": 5812,
+        "path": null
+      },
+      {
+        "date": "2026-11-11",
+        "actual": 5847,
+        "path": null
+      },
+      {
+        "date": "2026-11-18",
+        "actual": 5849,
+        "path": null
+      },
+      {
+        "date": "2026-11-25",
+        "actual": 5808,
+        "path": null
+      },
+      {
+        "date": "2026-12-02",
+        "actual": 5792,
+        "path": null
+      },
+      {
+        "date": "2026-12-09",
+        "actual": 5920,
+        "path": null
+      },
+      {
+        "date": "2026-12-16",
+        "actual": 5815,
+        "path": 5815
+      },
+      {
+        "date": "2026-12-22",
+        "actual": null,
+        "path": 5844
+      },
+      {
+        "date": "2026-12-31",
+        "actual": null,
+        "path": 5903
+      },
+      {
+        "date": "2027-01-31",
+        "actual": null,
+        "path": 5738
+      },
+      {
+        "date": "2027-03-31",
+        "actual": null,
+        "path": 5783
+      }
+    ],
+    "plan": {
+      "announced": "2026-11-02",
+      "url": "https://home.treasury.gov/news/press-releases/sb0675"
+    },
+    "record": [
+      {
+        "quarter": "2022-12-31",
+        "target": 700.0,
+        "actual": 447,
+        "miss": -253,
+        "standoff": true
+      },
+      {
+        "quarter": "2023-03-31",
+        "target": 500.0,
+        "actual": 178,
+        "miss": -322,
+        "standoff": true
+      },
+      {
+        "quarter": "2023-06-30",
+        "target": 550.0,
+        "actual": 402,
+        "miss": -148,
+        "standoff": true
+      },
+      {
+        "quarter": "2023-09-30",
+        "target": 650.0,
+        "actual": 657,
+        "miss": 7,
+        "standoff": false
+      },
+      {
+        "quarter": "2023-12-31",
+        "target": 750.0,
+        "actual": 769,
+        "miss": 19,
+        "standoff": false
+      },
+      {
+        "quarter": "2024-03-31",
+        "target": 750.0,
+        "actual": 775,
+        "miss": 25,
+        "standoff": false
+      },
+      {
+        "quarter": "2024-06-30",
+        "target": 750.0,
+        "actual": 778,
+        "miss": 28,
+        "standoff": false
+      },
+      {
+        "quarter": "2024-09-30",
+        "target": 850.0,
+        "actual": 886,
+        "miss": 36,
+        "standoff": false
+      },
+      {
+        "quarter": "2024-12-31",
+        "target": 700.0,
+        "actual": 722,
+        "miss": 22,
+        "standoff": false
+      },
+      {
+        "quarter": "2025-03-31",
+        "target": 850.0,
+        "actual": 406,
+        "miss": -444,
+        "standoff": true
+      },
+      {
+        "quarter": "2025-06-30",
+        "target": 850.0,
+        "actual": 457,
+        "miss": -393,
+        "standoff": true
+      },
+      {
+        "quarter": "2025-09-30",
+        "target": 850.0,
+        "actual": 891,
+        "miss": 41,
+        "standoff": false
+      },
+      {
+        "quarter": "2025-12-31",
+        "target": 850.0,
+        "actual": 873,
+        "miss": 23,
+        "standoff": false
+      },
+      {
+        "quarter": "2026-03-31",
+        "target": 850.0,
+        "actual": 893,
+        "miss": 43,
+        "standoff": false
+      },
+      {
+        "quarter": "2026-06-30",
+        "target": 900.0,
+        "actual": 919,
+        "miss": 19,
+        "standoff": false
+      },
+      {
+        "quarter": "2026-09-30",
+        "target": 950.0,
+        "actual": 984,
+        "miss": 34,
+        "standoff": false
+      }
+    ],
+    "debt_limit": {
+      "date": "2026-12-22",
+      "billions": 441,
+      "limit": 41104.0,
+      "reached": "2027-02-26"
+    }
+  },
+  "calendar": {
+    "events": [
+      {
+        "date": "2027-01-05",
+        "kind": "other",
+        "name": "Zcash vote closes on pausing withdrawals from its Sapling pool",
+        "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+        "note": null,
+        "typical": null
+      },
+      {
+        "date": "2027-01-08",
+        "kind": "jobs",
+        "name": "Jobs report",
+        "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+        "note": null,
+        "typical": {
+          "sp500": {
+            "move": 0.0092,
+            "ratio": 1.28
+          },
+          "bitcoin": {
+            "move": 0.023,
+            "ratio": 1.0
+          }
+        }
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "other",
+        "name": "Proposed start of the Zcash Sapling withdrawal pause",
+        "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+        "note": null,
+        "typical": null
+      },
+      {
+        "date": "2027-01-13",
+        "kind": "cpi",
+        "name": "Inflation report (CPI)",
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+        "note": null,
+        "typical": {
+          "sp500": {
+            "move": 0.0091,
+            "ratio": 1.26
+          },
+          "bitcoin": {
+            "move": 0.0291,
+            "ratio": 1.27
+          }
+        }
+      },
+      {
+        "date": "2027-01-27",
+        "kind": "fed",
+        "name": "Fed rate decision",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "note": "Markets put the chance of a quarter-point rise on Jan 27 at 86%.",
+        "typical": {
+          "sp500": {
+            "move": 0.0094,
+            "ratio": 1.3
+          },
+          "bitcoin": {
+            "move": 0.0253,
+            "ratio": 1.1
+          }
+        }
+      },
+      {
+        "date": "2027-01-28",
+        "kind": "pce",
+        "name": "The Fed's preferred inflation report (PCE)",
+        "url": "https://www.bea.gov/news/schedule",
+        "note": null,
+        "typical": {
+          "sp500": {
+            "move": 0.0088,
+            "ratio": 1.23
+          },
+          "bitcoin": {
+            "move": 0.0223,
+            "ratio": 0.97
+          }
+        }
+      },
+      {
+        "date": "2027-02-03",
+        "kind": "other",
+        "name": "Treasury announces its next borrowing plan",
+        "url": "https://home.treasury.gov/news/press-releases/sb0678",
+        "note": null,
+        "typical": null
+      },
+      {
+        "date": "2027-02-05",
+        "kind": "jobs",
+        "name": "Jobs report",
+        "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+        "note": null,
+        "typical": {
+          "sp500": {
+            "move": 0.0092,
+            "ratio": 1.28
+          },
+          "bitcoin": {
+            "move": 0.023,
+            "ratio": 1.0
+          }
+        }
+      }
+    ],
+    "quiet": {
+      "sp500": 0.0072,
+      "bitcoin": 0.023
+    }
+  },
+  "crowding": {
+    "as_of": "2026-12-21",
+    "headline": "Funds are unusually heavy in 10-year Treasuries and unusually light in Bitcoin, Ether and oil.",
+    "markets": [
+      {
+        "name": "S&P 500",
+        "group": "Stocks",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": 0.48,
+        "rank": 77,
+        "rank_4w_ago": 36,
+        "weeks": 156
+      },
+      {
+        "name": "Nasdaq 100",
+        "group": "Stocks",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": 0.281,
+        "rank": 63,
+        "rank_4w_ago": 46,
+        "weeks": 156
+      },
+      {
+        "name": "2-year Treasuries",
+        "group": "Bonds",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": 0.401,
+        "rank": 20,
+        "rank_4w_ago": 21,
+        "weeks": 156
+      },
+      {
+        "name": "10-year Treasuries",
+        "group": "Bonds",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": 0.515,
+        "rank": 98,
+        "rank_4w_ago": 99,
+        "weeks": 156
+      },
+      {
+        "name": "The dollar",
+        "group": "Currencies",
+        "holder": "Hedge funds",
+        "date": "2026-12-21",
+        "net": 0.117,
+        "rank": 83,
+        "rank_4w_ago": 54,
+        "weeks": 156
+      },
+      {
+        "name": "The yen",
+        "group": "Currencies",
+        "holder": "Hedge funds",
+        "date": "2026-12-21",
+        "net": -0.049,
+        "rank": 74,
+        "rank_4w_ago": 74,
+        "weeks": 156
+      },
+      {
+        "name": "Gold",
+        "group": "Commodities",
+        "holder": "Commodity funds",
+        "date": "2026-12-21",
+        "net": 0.285,
+        "rank": 45,
+        "rank_4w_ago": 33,
+        "weeks": 156
+      },
+      {
+        "name": "Oil",
+        "group": "Commodities",
+        "holder": "Commodity funds",
+        "date": "2026-12-21",
+        "net": 0.005,
+        "rank": 10,
+        "rank_4w_ago": 9,
+        "weeks": 156
+      },
+      {
+        "name": "Copper",
+        "group": "Commodities",
+        "holder": "Commodity funds",
+        "date": "2026-12-21",
+        "net": 0.081,
+        "rank": 27,
+        "rank_4w_ago": 18,
+        "weeks": 156
+      },
+      {
+        "name": "Bitcoin",
+        "group": "Crypto",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": 0.107,
+        "rank": 3,
+        "rank_4w_ago": 0,
+        "weeks": 156
+      },
+      {
+        "name": "Ether",
+        "group": "Crypto",
+        "holder": "Asset managers",
+        "date": "2026-12-21",
+        "net": -0.164,
+        "rank": 3,
+        "rank_4w_ago": 7,
+        "weeks": 156
+      }
+    ],
+    "funding": [
+      {
+        "name": "Bitcoin",
+        "date": "2026-12-23",
+        "rate": 0.0868,
+        "rank": 56,
+        "days": 120
+      },
+      {
+        "name": "Zcash",
+        "date": "2026-12-23",
+        "rate": 0.1338,
+        "rank": 87,
+        "days": 120
+      },
+      {
+        "name": "Ethena",
+        "date": "2026-12-23",
+        "rate": 0.109,
+        "rank": 64,
+        "days": 120
+      }
+    ]
+  },
+  "stress": {
+    "as_of": "2026-12-23",
+    "assets": [
+      {
+        "id": "sp500_price",
+        "name": "S&P 500",
+        "crypto": false,
+        "price": 7378.439941,
+        "low": -0.061,
+        "high": 0.065,
+        "bad": -0.087,
+        "volatility": 0.057,
+        "inside": 0.79
+      },
+      {
+        "id": "nasdaq100",
+        "name": "Nasdaq 100",
+        "crypto": false,
+        "price": 27865.04,
+        "low": -0.085,
+        "high": 0.117,
+        "bad": -0.119,
+        "volatility": 0.0858,
+        "inside": 0.82
+      },
+      {
+        "id": "semis_price",
+        "name": "Chip stocks",
+        "crypto": false,
+        "price": 451.679993,
+        "low": -0.171,
+        "high": 0.242,
+        "bad": -0.239,
+        "volatility": 0.1745,
+        "inside": 0.78
+      },
+      {
+        "id": "long_bond_price",
+        "name": "Long Treasuries",
+        "crypto": false,
+        "price": 79.889999,
+        "low": -0.033,
+        "high": 0.039,
+        "bad": -0.043,
+        "volatility": 0.0302,
+        "inside": 0.8
+      },
+      {
+        "id": "gold_price",
+        "name": "Gold",
+        "crypto": false,
+        "price": 331.309998,
+        "low": -0.08,
+        "high": 0.12,
+        "bad": -0.104,
+        "volatility": 0.0758,
+        "inside": 0.8
+      },
+      {
+        "id": "bitcoin_price",
+        "name": "Bitcoin",
+        "crypto": true,
+        "price": 46998.785156,
+        "low": -0.18,
+        "high": 0.355,
+        "bad": -0.264,
+        "volatility": 0.1793,
+        "inside": 0.77
+      },
+      {
+        "id": "ethereum_price",
+        "name": "Ether",
+        "crypto": true,
+        "price": 1524.34,
+        "low": -0.204,
+        "high": 0.345,
+        "bad": -0.292,
+        "volatility": 0.1823,
+        "inside": 0.8
+      },
+      {
+        "id": "zcash_price",
+        "name": "Zcash",
+        "crypto": true,
+        "price": 712.704956,
+        "low": -0.391,
+        "high": 0.7,
+        "bad": -0.452,
+        "volatility": 0.388,
+        "inside": 0.78
+      },
+      {
+        "id": "ena_price",
+        "name": "Ethena",
+        "crypto": true,
+        "price": 0.125923,
+        "low": -0.402,
+        "high": 0.631,
+        "bad": -0.454,
+        "volatility": 0.347,
+        "inside": 0.74
+      }
+    ],
+    "correlation": [
+      [
+        1.0,
+        0.95,
+        0.84,
+        -0.22,
+        0.24,
+        0.3,
+        0.29,
+        0.07,
+        0.31
+      ],
+      [
+        0.95,
+        1.0,
+        0.91,
+        -0.25,
+        0.23,
+        0.33,
+        0.31,
+        0.09,
+        0.31
+      ],
+      [
+        0.84,
+        0.91,
+        1.0,
+        -0.26,
+        0.19,
+        0.33,
+        0.28,
+        0.13,
+        0.29
+      ],
+      [
+        -0.22,
+        -0.25,
+        -0.26,
+        1.0,
+        0.03,
+        -0.06,
+        -0.05,
+        0.09,
+        -0.04
+      ],
+      [
+        0.24,
+        0.23,
+        0.19,
+        0.03,
+        1.0,
+        0.16,
+        0.09,
+        0.13,
+        0.09
+      ],
+      [
+        0.3,
+        0.33,
+        0.33,
+        -0.06,
+        0.16,
+        1.0,
+        0.83,
+        0.35,
+        0.6
+      ],
+      [
+        0.29,
+        0.31,
+        0.28,
+        -0.05,
+        0.09,
+        0.83,
+        1.0,
+        0.36,
+        0.68
+      ],
+      [
+        0.07,
+        0.09,
+        0.13,
+        0.09,
+        0.13,
+        0.35,
+        0.36,
+        1.0,
+        0.2
+      ],
+      [
+        0.31,
+        0.31,
+        0.29,
+        -0.04,
+        0.09,
+        0.6,
+        0.68,
+        0.2,
+        1.0
+      ]
+    ],
+    "shocks": [
+      {
+        "name": "Covid crash",
+        "why": "The economy shut down and everything was sold for cash.",
+        "start": "2020-02-19",
+        "end": "2020-03-23",
+        "moves": {
+          "sp500_price": {
+            "move": -0.339,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.279,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.312,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": 0.142,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": -0.036,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.334,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.47,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.489,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.478,
+            "estimated": true
+          }
+        }
+      },
+      {
+        "name": "2022 rate rises",
+        "why": "The Fed raised rates fast and stocks and bonds fell together.",
+        "start": "2022-01-03",
+        "end": "2022-06-16",
+        "moves": {
+          "sp500_price": {
+            "move": -0.236,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.326,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.354,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": -0.22,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": 0.026,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.561,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.717,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.609,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.733,
+            "estimated": true
+          }
+        }
+      },
+      {
+        "name": "FTX collapse",
+        "why": "A large crypto exchange failed. Stocks were fine.",
+        "start": "2022-11-05",
+        "end": "2022-11-21",
+        "moves": {
+          "sp500_price": {
+            "move": 0.048,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": 0.064,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": 0.127,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": 0.062,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": 0.035,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.258,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.32,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.298,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.38,
+            "estimated": true
+          }
+        }
+      },
+      {
+        "name": "Yen unwind",
+        "why": "Japan raised rates and trades funded in yen were closed.",
+        "start": "2024-07-31",
+        "end": "2024-08-05",
+        "moves": {
+          "sp500_price": {
+            "move": -0.061,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.076,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.136,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": 0.046,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": -0.018,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.164,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.251,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.104,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.348,
+            "estimated": false
+          }
+        }
+      },
+      {
+        "name": "Tariff shock",
+        "why": "The US announced broad tariffs.",
+        "start": "2025-04-02",
+        "end": "2025-04-08",
+        "moves": {
+          "sp500_price": {
+            "move": -0.121,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.127,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.159,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": -0.034,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": -0.045,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.075,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.18,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.094,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.179,
+            "estimated": false
+          }
+        }
+      },
+      {
+        "name": "Fall 2026 selloff",
+        "why": "AI stocks and crypto fell together.",
+        "start": "2026-09-25",
+        "end": "2026-11-20",
+        "moves": {
+          "sp500_price": {
+            "move": -0.108,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.182,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.34,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": 0.035,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": -0.179,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.3,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.398,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": -0.513,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.63,
+            "estimated": false
+          }
+        }
+      },
+      {
+        "name": "Encryption scare",
+        "why": "A US warning about encryption hit Bitcoin. Stocks held.",
+        "start": "2026-12-02",
+        "end": "2026-12-05",
+        "moves": {
+          "sp500_price": {
+            "move": -0.014,
+            "estimated": false
+          },
+          "nasdaq100": {
+            "move": -0.017,
+            "estimated": false
+          },
+          "semis_price": {
+            "move": -0.032,
+            "estimated": false
+          },
+          "long_bond_price": {
+            "move": 0.009,
+            "estimated": false
+          },
+          "gold_price": {
+            "move": 0.034,
+            "estimated": false
+          },
+          "bitcoin_price": {
+            "move": -0.269,
+            "estimated": false
+          },
+          "ethereum_price": {
+            "move": -0.193,
+            "estimated": false
+          },
+          "zcash_price": {
+            "move": 0.076,
+            "estimated": false
+          },
+          "ena_price": {
+            "move": -0.154,
+            "estimated": false
+          }
+        }
+      }
+    ]
+  }
+}

@@ -192,6 +192,22 @@
     "unit": "percent"
   },
   {
+    "id": "core_cpi",
+    "name": "US core consumer prices",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "index"
+  },
+  {
+    "id": "unemployment_rate",
+    "name": "US unemployment rate",
+    "source": "FRED",
+    "category": "Money and credit",
+    "frequency": "monthly",
+    "unit": "percent"
+  },
+  {
     "id": "corporate_baa_spread",
     "name": "Baa corporate spread",
     "source": "FRED",
@@ -338,7 +354,7 @@
   {
     "id": "bitcoin_price",
     "name": "Bitcoin",
-    "source": "FRED",
+    "source": "YFINANCE",
     "category": "Crypto",
     "frequency": "daily",
     "unit": "usd"
@@ -346,7 +362,7 @@
   {
     "id": "ethereum_price",
     "name": "Ethereum",
-    "source": "FRED",
+    "source": "COINBASE",
     "category": "Crypto",
     "frequency": "daily",
     "unit": "usd"

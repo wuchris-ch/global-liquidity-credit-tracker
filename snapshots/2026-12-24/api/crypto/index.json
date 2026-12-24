@@ -1,22 +1,22 @@
 {
-  "computed_at": "2026-12-24T09:05:23.819008+00:00",
+  "computed_at": "2026-12-24T11:32:52.596045+00:00",
   "trend": [
     {
       "id": "bitcoin_price",
       "name": "Bitcoin",
       "date": "2026-12-23",
-      "price": 46886.18,
-      "earlier_price": 60643.93,
+      "price": 46998.785156,
+      "earlier_price": 60378.199219,
       "up": false,
       "since": "2026-10-19",
       "start": "2020-01-01",
       "rule": {
-        "multiple": 13.24,
-        "worst_fall": -0.568
+        "multiple": 15.16,
+        "worst_fall": -0.559
       },
       "hold": {
-        "multiple": 6.55,
-        "worst_fall": -0.767
+        "multiple": 6.53,
+        "worst_fall": -0.766
       },
       "held": 0.55,
       "live": null
@@ -25,18 +25,18 @@
       "id": "ethereum_price",
       "name": "Ether",
       "date": "2026-12-23",
-      "price": 1520.08,
-      "earlier_price": 1700.04,
+      "price": 1524.34,
+      "earlier_price": 1690.38,
       "up": false,
       "since": "2026-10-15",
       "start": "2020-01-01",
       "rule": {
-        "multiple": 45.52,
-        "worst_fall": -0.517
+        "multiple": 47.42,
+        "worst_fall": -0.509
       },
       "hold": {
-        "multiple": 11.84,
-        "worst_fall": -0.793
+        "multiple": 11.86,
+        "worst_fall": -0.794
       },
       "held": 0.54,
       "live": null
@@ -102,11 +102,11 @@
       "peak_date": "2026-09-26",
       "volatility_90d": 1.259,
       "bitcoin": {
-        "beta": 1.59,
-        "variance_explained": 0.2,
+        "beta": 1.67,
+        "variance_explained": 0.22,
         "move_13w": -0.5666,
-        "bitcoin_implied_13w": -0.5772,
-        "own_move_13w": 0.0249
+        "bitcoin_implied_13w": -0.6152,
+        "own_move_13w": 0.1263
       },
       "correlation_13w": {
         "net_liquidity": {
@@ -1177,22 +1177,22 @@
         "layers": [
           {
             "label": "Bitcoin",
-            "share": 0.081
+            "share": 0.112
           },
           {
             "label": "Ether",
-            "share": 0.004
+            "share": 0.007
           },
           {
             "label": "Monero and Dash",
-            "share": 0.252
+            "share": 0.211
           },
           {
             "label": "Rates, dollar, credit and oil",
             "share": 0.0
           }
         ],
-        "own": 0.663
+        "own": 0.67
       }
     },
     {
@@ -1214,11 +1214,11 @@
       "peak_date": "2024-04-10",
       "volatility_90d": 1.245,
       "bitcoin": {
-        "beta": 1.53,
+        "beta": 1.54,
         "variance_explained": 0.43,
         "move_13w": -0.2864,
-        "bitcoin_implied_13w": -0.5635,
-        "own_move_13w": 0.6347
+        "bitcoin_implied_13w": -0.5857,
+        "own_move_13w": 0.7224
       },
       "correlation_13w": {
         "net_liquidity": {
@@ -1814,30 +1814,30 @@
         "layers": [
           {
             "label": "Bitcoin",
-            "share": 0.33
+            "share": 0.358
           },
           {
             "label": "Ether",
-            "share": 0.065
+            "share": 0.094
           },
           {
             "label": "Aave and Lido",
-            "share": 0.085
+            "share": 0.04
           },
           {
             "label": "Rates, dollar, credit and oil",
-            "share": 0.007
+            "share": 0.009
           }
         ],
-        "own": 0.512
+        "own": 0.498
       }
     }
   ],
   "stablecoins": {
     "date": "2026-12-24",
-    "billions": 278.19,
+    "billions": 278.2,
     "change_4w": -0.0112,
-    "change_13w": -0.0761,
+    "change_13w": -0.076,
     "from_peak": -0.1091,
     "peak_billions": 312.26,
     "peak_date": "2026-05-17",
@@ -2884,7 +2884,7 @@
       },
       {
         "date": "2026-12-24",
-        "value": 278.192
+        "value": 278.201
       }
     ]
   },
@@ -2902,13 +2902,13 @@
         "asset_id": "bitcoin_price",
         "asset": "Bitcoin",
         "horizon": 4,
-        "mean_loose": -0.014069277859827575,
-        "mean_neutral": 0.08326191762943884,
-        "mean_tight": -0.015457882816635082,
-        "gap": 0.0013886049568075064,
-        "ci_low": -0.07351863816444827,
-        "ci_high": 0.07523926141602771,
-        "p_value": 0.9844559585492227,
+        "mean_loose": -0.014613870992819609,
+        "mean_neutral": 0.08322466167049643,
+        "mean_tight": -0.015460070053632776,
+        "gap": 0.0008461990608131676,
+        "ci_low": -0.0740905270301921,
+        "ci_high": 0.0740419400032833,
+        "p_value": 0.9948186528497409,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
@@ -2919,12 +2919,12 @@
         "asset_id": "bitcoin_price",
         "asset": "Bitcoin",
         "horizon": 13,
-        "mean_loose": -0.0373452043014957,
-        "mean_neutral": 0.3242441970530886,
-        "mean_tight": -0.03200350221862739,
-        "gap": -0.005341702082868313,
-        "ci_low": -0.18548002659995738,
-        "ci_high": 0.15428712250587484,
+        "mean_loose": -0.03776430599208128,
+        "mean_neutral": 0.3234857111299035,
+        "mean_tight": -0.03209529385450565,
+        "gap": -0.0056690121375756325,
+        "ci_low": -0.18615824714792895,
+        "ci_high": 0.15361002542069985,
         "p_value": 0.9920424403183024,
         "q_value": 1.0,
         "supported": false,
@@ -2936,13 +2936,13 @@
         "asset_id": "bitcoin_price",
         "asset": "Bitcoin",
         "horizon": 26,
-        "mean_loose": 0.13706897337489374,
-        "mean_neutral": 0.6538855234856854,
-        "mean_tight": -0.035318762615582644,
-        "gap": 0.17238773599047638,
-        "ci_low": -0.17312858213586718,
-        "ci_high": 0.49108055726630984,
-        "p_value": 0.8434065934065934,
+        "mean_loose": 0.13778177582739412,
+        "mean_neutral": 0.6504098243478291,
+        "mean_tight": -0.035426511673290695,
+        "gap": 0.17320828750068482,
+        "ci_low": -0.1723012765443574,
+        "ci_high": 0.49225069890457845,
+        "p_value": 0.8406593406593407,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
@@ -2953,13 +2953,13 @@
         "asset_id": "ethereum_price",
         "asset": "Ethereum",
         "horizon": 4,
-        "mean_loose": -0.0022631705740883525,
-        "mean_neutral": 0.09138729266734413,
-        "mean_tight": -0.010733395131916961,
-        "gap": 0.008470224557828608,
-        "ci_low": -0.09945320873451426,
-        "ci_high": 0.11953318358063332,
-        "p_value": 0.9637305699481865,
+        "mean_loose": -0.003391118365829829,
+        "mean_neutral": 0.09163059769192149,
+        "mean_tight": -0.010699213300167853,
+        "gap": 0.007308094934338025,
+        "ci_low": -0.10125085071042186,
+        "ci_high": 0.12049747703601169,
+        "p_value": 0.9766839378238342,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
@@ -2970,12 +2970,12 @@
         "asset_id": "ethereum_price",
         "asset": "Ethereum",
         "horizon": 13,
-        "mean_loose": -0.02565631132915447,
-        "mean_neutral": 0.3519623864401663,
-        "mean_tight": -0.03104181594416418,
-        "gap": 0.005385504615009713,
-        "ci_low": -0.22028030776348542,
-        "ci_high": 0.2457420110237855,
+        "mean_loose": -0.024693576222583263,
+        "mean_neutral": 0.352441336812767,
+        "mean_tight": -0.031030701435281187,
+        "gap": 0.006337125212697924,
+        "ci_low": -0.2243062858207771,
+        "ci_high": 0.25167076688722306,
         "p_value": 0.9973474801061007,
         "q_value": 1.0,
         "supported": false,
@@ -2987,13 +2987,13 @@
         "asset_id": "ethereum_price",
         "asset": "Ethereum",
         "horizon": 26,
-        "mean_loose": 0.24904900383786788,
-        "mean_neutral": 0.7754506168564314,
-        "mean_tight": -0.07683521912871008,
-        "gap": 0.32588422296657793,
-        "ci_low": -0.1305628426450334,
-        "ci_high": 0.8206707572571674,
-        "p_value": 0.7417582417582418,
+        "mean_loose": 0.2509892794866126,
+        "mean_neutral": 0.7749410707268735,
+        "mean_tight": -0.07680578729977412,
+        "gap": 0.3277950667863867,
+        "ci_low": -0.13165361990678398,
+        "ci_high": 0.8271537317614601,
+        "p_value": 0.739010989010989,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,

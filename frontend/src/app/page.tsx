@@ -7,8 +7,9 @@ import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { useBacktestData } from "@/hooks/use-backtest-data";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useGLCITrust } from "@/hooks/use-glci-trust";
-import { useCrypto, useDrivers, useFedWatch, useMacro } from "@/hooks/use-documents";
+import { useAhead, useCrypto, useDrivers, useFedWatch, useMacro } from "@/hooks/use-documents";
 import { AtAGlance } from "@/components/at-a-glance";
+import { ComingUp } from "@/components/coming-up";
 import { Disclosure } from "@/components/disclosure";
 import { GlciChart } from "@/components/glci-chart";
 import { ChartSection } from "@/components/chart-section";
@@ -136,6 +137,7 @@ export default function TodayPage() {
   const drivers = useDrivers();
   const crypto = useCrypto();
   const macro = useMacro();
+  const ahead = useAhead();
 
   const netLiquidity = useSeriesData("fed_net_liquidity_level", VITALS_RANGE);
   const rrp = useSeriesData("fed_reverse_repo", VITALS_RANGE);
@@ -232,9 +234,14 @@ export default function TodayPage() {
           flows={flows.data}
           crypto={crypto.data}
           macro={macro.data}
+          ahead={ahead.data}
           backtest={backtest.data}
         />
       </section>
+
+      {ahead.data?.calendar && (
+        <ComingUp calendar={ahead.data.calendar} liquidity={ahead.data.liquidity} />
+      )}
 
       {/* The index */}
       <ChartSection

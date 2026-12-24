@@ -13,10 +13,10 @@ Track global liquidity and credit metrics from central banks, BIS, World Bank, a
 
 The frontend combines a daily research note with an economic release laboratory:
 
-- [Today](https://global-liquidity-credit-tracker.vercel.app/), the short version: whether money is easy or tight, what is driving it, what the Fed is doing, what is leading markets
-- [The Fed](https://global-liquidity-credit-tracker.vercel.app/fed), rates, reserve management purchases, where net liquidity came from, news, and what changed in the policy statement, with [money market charts](https://global-liquidity-credit-tracker.vercel.app/plumbing)
+- [Today](https://global-liquidity-credit-tracker.vercel.app/), the short version: whether money is easy or tight, what is driving it, what the Fed is doing, what comes next, and the dates that usually move markets
+- [The Fed](https://global-liquidity-credit-tracker.vercel.app/fed), the rate path markets expect, where liquidity goes if the Treasury hits its cash targets, reserve management purchases, where net liquidity came from, news, and what changed in the policy statement, with [money market charts](https://global-liquidity-credit-tracker.vercel.app/plumbing)
 - [Macro](https://global-liquidity-credit-tracker.vercel.app/macro), money and central banks in the US, China, Europe and Japan, and 28 things from reverse repo to the yen with what each is doing to Bitcoin, Ether, Zcash, Ethena, stocks and gold, plus [the liquidity index](https://global-liquidity-credit-tracker.vercel.app/glci)
-- [Markets](https://global-liquidity-credit-tracker.vercel.app/flows), every asset ranked against its own history, sector rotation, and [what history says](https://global-liquidity-credit-tracker.vercel.app/playbook) about returns after loose and tight money
+- [Markets](https://global-liquidity-credit-tracker.vercel.app/flows), every asset ranked against its own history, who is crowded, sector rotation, a [stress test](https://global-liquidity-credit-tracker.vercel.app/stress) for any portfolio, and [what history says](https://global-liquidity-credit-tracker.vercel.app/playbook) about returns after loose and tight money
 - [Crypto](https://global-liquidity-credit-tracker.vercel.app/crypto), a trend check for Bitcoin, Ether, Zcash and Ethena, what moves each coin, the distance to ENA buybacks, on-chain data, and the ideas that were tested and dropped
 - [Explore](https://global-liquidity-credit-tracker.vercel.app/explorer), compare any series as growth, actual values, yearly change or distance from normal, with shareable links and CSV
 - [Research](https://global-liquidity-credit-tracker.vercel.app/research/lab), follow releases, study revisions, save typed comparisons and independently replay their source evidence
@@ -42,7 +42,7 @@ Static-first architecture with a scheduled data pipeline:
 | **Frontend** | Next.js, React, Tailwind, shadcn/ui, Recharts | Vercel |
 | **Data Pipeline** | Python, pandas, statsmodels, scipy | GitHub Actions (scheduled) |
 | **Data Storage** | Pre-computed JSON | GitHub Pages |
-| **Data Sources** | FRED, Federal Reserve, New York Fed, BIS, World Bank, Yahoo Finance, State Street, OCC, DefiLlama, ZecHub | External APIs and sponsor files |
+| **Data Sources** | FRED, Federal Reserve, New York Fed, U.S. Treasury, CFTC, BIS, World Bank, Yahoo Finance, Coinbase, Hyperliquid, State Street, OCC, DefiLlama, ZecHub | External APIs and sponsor files |
 
 **How it works:**
 1. GitHub Actions runs every 12 hours.
@@ -109,7 +109,11 @@ again as a gate before anything is published to `gh-pages`
 | BIS | Credit to non-financial sector | FRED mirror (same free key) |
 | World Bank | Credit-to-GDP ratios | REST (no key) |
 | NY Fed | SOFR, repo operations | REST (no key) |
-| Yahoo Finance | Selected asset and sector ETF prices | yfinance (no key) |
+| Yahoo Finance | Asset and sector ETF prices, Fed funds futures | yfinance and chart endpoint (no key) |
+| Coinbase | Ether price, backup for Bitcoin | REST (no key) |
+| U.S. Treasury | Daily cash balance, debt limit, borrowing plans | Fiscal Data and press feed (no key) |
+| CFTC | How large funds are positioned in futures | Public reporting (no key) |
+| Hyperliquid | Crypto funding rates | REST (no key) |
 | State Street | Select Sector SPDR NAV, shares, net assets | Sponsor workbooks (no key) |
 | OCC | Cleared sector ETF call/put activity | Volume Query (no key) |
 | Federal Reserve | News, FOMC statements | Public feeds (no key) |
@@ -151,8 +155,8 @@ again as a gate before anything is published to `gh-pages`
 - `russell2000_price` - Russell 2000 ETF (IWM)
 - `gold_price` - Gold ETF (GLD)
 - `silver_price` - Silver ETF (SLV)
-- `bitcoin_price` - Bitcoin (FRED, Coinbase CBBTCUSD)
-- `ethereum_price` - Ethereum (FRED, Coinbase CBETHUSD)
+- `bitcoin_price` - Bitcoin (Yahoo Finance, Coinbase as backup)
+- `ethereum_price` - Ethereum (Coinbase, Yahoo Finance as backup)
 - `zcash_price` - Zcash (Yahoo Finance, ZEC-USD)
 - `ena_price` - Ethena (Yahoo Finance, ENA-USD)
 - `long_bond_price` - 20+ Year Treasury Bond ETF (TLT)

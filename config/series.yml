@@ -537,6 +537,38 @@ series:
     unit: percent
     description: "Federal Funds Target Range, Lower Limit"
 
+  core_cpi:
+    source: fred
+    source_id: CPILFESL
+    country: US
+    frequency: monthly
+    availability_lag_days: 15
+    type: index
+    unit: index
+    label: "US core consumer prices"
+    description: "Consumer Price Index, all items less food and energy, seasonally adjusted"
+
+  unemployment_rate:
+    source: fred
+    source_id: UNRATE
+    country: US
+    frequency: monthly
+    availability_lag_days: 10
+    type: rate
+    unit: percent
+    label: "US unemployment rate"
+    description: "Unemployment rate, seasonally adjusted"
+
+  fed_rate_projection:
+    source: fred
+    source_id: FEDTARMD
+    country: US
+    frequency: annual
+    type: rate
+    unit: percent
+    label: "Fed officials' rate projection"
+    description: "Median year-end federal funds rate in the Summary of Economic Projections"
+
   # Long-history stress inputs. FRED only carries three years of the ICE spreads
   # above, which is too short to define what "stress" looks like.
   corporate_baa_spread:
@@ -844,8 +876,6 @@ series:
     label: "Silver (SLV)"
     description: "Silver ETF (SLV)"
 
-  # Crypto prices come from FRED's Coinbase series rather than Yahoo so the
-  # scheduled CI pipeline depends on one keyed, stable API for them.
   bond_volatility:
     source: yfinance
     source_id: "^MOVE"
@@ -894,19 +924,29 @@ series:
     label: "Gold futures"
     description: "Gold Futures"
 
+  # FRED also carries Coinbase prices, but it filed many days from late 2024 to
+  # early 2026 one day early, which breaks every comparison with other markets.
   bitcoin_price:
-    source: fred
-    source_id: CBBTCUSD
+    source: yfinance
+    source_id: BTC-USD
+    fallbacks:
+      - source: coinbase
+        source_id: BTC-USD
+    history_start: "2014-12-01"
     country: US
     frequency: daily
     type: price
     unit: usd
     label: "Bitcoin"
-    description: "Bitcoin Price (USD, Coinbase)"
+    description: "Bitcoin Price (USD)"
 
   ethereum_price:
-    source: fred
-    source_id: CBETHUSD
+    source: coinbase
+    source_id: ETH-USD
+    fallbacks:
+      - source: yfinance
+        source_id: ETH-USD
+    history_start: "2016-05-18"
     country: US
     frequency: daily
     type: price
@@ -914,7 +954,6 @@ series:
     label: "Ethereum"
     description: "Ethereum Price (USD, Coinbase)"
 
-  # FRED has no Coinbase ZEC series, so Zcash comes from Yahoo like the ETFs.
   zcash_price:
     source: yfinance
     source_id: ZEC-USD

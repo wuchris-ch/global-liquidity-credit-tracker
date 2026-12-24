@@ -24,6 +24,7 @@ from src.config import FRED_API_KEY, get_index_config, get_series_config
 from src.data_quality import series_freshness
 from src.etl import DataFetcher, DataStorage
 from src.indicators import Aggregator, GLCIComputer
+from src.indicators.ahead import compute_ahead
 from src.indicators.crypto import compute_crypto
 from src.indicators.fed_watch import compute_fed_watch
 from src.indicators.macro_picture import compute_macro_picture
@@ -36,6 +37,7 @@ EXPLORER_EXTRAS = (
     "treasury_buybacks", "dollar_index", "fx_usdjpy", "real_yield_10y", "breakeven_10y",
     "term_premium_10y", "japan_10y", "oil_price", "copper_price",
     "monero_price", "dash_price", "aave_price", "lido_price",
+    "core_cpi", "unemployment_rate",
 )
 
 
@@ -267,6 +269,7 @@ def main():
         ("Fed watch", compute_fed_watch),
         ("Crypto", compute_crypto),
         ("Macro picture", compute_macro_picture),
+        ("Looking ahead", compute_ahead),
     ):
         try:
             compute(save=True, fetcher=fetcher)

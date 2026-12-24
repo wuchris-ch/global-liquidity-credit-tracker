@@ -454,6 +454,105 @@ export interface MacroResponse {
   factors: MacroFactor[];
 }
 
+export interface RateOutlook {
+  as_of: string;
+  headline: string;
+  sentences: string[];
+  current: number;
+  next: { date: string; move: number; text: string };
+  extreme: { kind: "peak" | "low"; rate: number; month: string; meeting: string; before: Record<string, number> };
+  meetings: { date: string; rate: number }[];
+  chart: { date: string; now: number; before: number | null; fed: number | null }[];
+  comparison_weeks: number | null;
+  inflation: { month: string; three_month: number; year: number };
+  unemployment: { month: string; now: number; low: number };
+  typical_miss: number;
+}
+
+export interface LiquidityPath {
+  as_of: string;
+  headline: string;
+  sentences: string[];
+  treasury_cash: number;
+  net_liquidity: number;
+  monthly_buying: number;
+  steps: {
+    date: string;
+    kind: "target" | "peak";
+    treasury_cash: number;
+    net_liquidity: number;
+    change: number;
+    from_now: number;
+  }[];
+  chart: { date: string; actual: number | null; path: number | null }[];
+  plan: { announced: string; url: string };
+  record: { quarter: string; target: number; actual: number; miss: number; standoff: boolean }[];
+  debt_limit: { date: string; billions: number; limit: number; reached: string | null } | null;
+}
+
+export interface AheadCalendar {
+  events: {
+    date: string;
+    kind: string;
+    name: string;
+    url: string;
+    note: string | null;
+    typical: Record<"sp500" | "bitcoin", { move: number; ratio: number } | null> | null;
+  }[];
+  quiet: Record<"sp500" | "bitcoin", number>;
+}
+
+export interface CrowdingView {
+  as_of: string;
+  headline: string;
+  markets: {
+    name: string;
+    group: string;
+    holder: string;
+    date: string;
+    net: number;
+    rank: number;
+    rank_4w_ago: number | null;
+    weeks: number;
+  }[];
+  funding: { name: string; date: string; rate: number; rank: number; days: number }[];
+}
+
+export interface StressAsset {
+  id: string;
+  name: string;
+  crypto: boolean;
+  price: number;
+  low: number;
+  high: number;
+  bad: number;
+  volatility: number;
+  inside: number | null;
+}
+
+export interface StressView {
+  as_of: string;
+  assets: StressAsset[];
+  correlation: number[][];
+  shocks: {
+    name: string;
+    why: string;
+    start: string;
+    end: string;
+    moves: Record<string, { move: number; estimated: boolean } | null>;
+  }[];
+}
+
+/** Forward-looking blocks. Each is null when its source failed on the last update. */
+export interface AheadResponse {
+  computed_at: string;
+  rates: RateOutlook | null;
+  liquidity: LiquidityPath | null;
+  calendar: AheadCalendar | null;
+  crowding: CrowdingView | null;
+  stress: StressView | null;
+}
+
 export interface GLCITrustResponse {
   as_of: string | null;
   historical_mode: string;
@@ -1017,6 +1116,10 @@ class ApiClient {
 
   async getMacro(): Promise<MacroResponse> {
     return this.fetch<MacroResponse>("/api/macro");
+  }
+
+  async getAhead(): Promise<AheadResponse> {
+    return this.fetch<AheadResponse>("/api/ahead");
   }
 
   async getGLCITrust(): Promise<GLCITrustResponse> {

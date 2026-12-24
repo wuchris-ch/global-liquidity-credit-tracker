@@ -10,11 +10,12 @@ import {
   YAxis,
 } from "recharts";
 import { ChartSection } from "@/components/chart-section";
+import { LiquidityAhead, RateExpectations } from "@/components/fed-outlook";
 import { DataLoadError } from "@/components/data-load-error";
 import { Disclosure } from "@/components/disclosure";
 import { PaperLineChart } from "@/components/paper-line-chart";
 import { PrintingSection } from "@/components/printing-section";
-import { useFedWatch } from "@/hooks/use-documents";
+import { useAhead, useFedWatch } from "@/hooks/use-documents";
 import type { FedWatchResponse } from "@/lib/api";
 import {
   AXIS_LINE,
@@ -281,6 +282,7 @@ function SignalTable({ signals }: { signals: FedWatchResponse["signals"] }) {
 
 export default function FedPage() {
   const { data, error, isLoading, refetch } = useFedWatch();
+  const ahead = useAhead().data;
 
   if (error) {
     return (
@@ -314,6 +316,22 @@ export default function FedPage() {
           ))}
         </div>
       </section>
+
+      {ahead?.rates && (
+        <>
+          <div className="rule mt-10" />
+          <RateExpectations rates={ahead.rates} />
+        </>
+      )}
+      {ahead?.liquidity && (
+        <>
+          <div className="rule mt-10" />
+          <LiquidityAhead
+            path={ahead.liquidity}
+            tested={{ supported: data.signals.results.filter((row) => row.supported).length }}
+          />
+        </>
+      )}
 
       <div className="rule mt-10" />
       <section className="mt-8">

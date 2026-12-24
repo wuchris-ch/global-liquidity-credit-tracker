@@ -15,6 +15,10 @@ export function useMacro() {
   return useQuery({ queryKey: ["macro"], queryFn: () => api.getMacro(), staleTime: FIVE_MINUTES, retry: 1 });
 }
 
+export function useAhead() {
+  return useQuery({ queryKey: ["ahead"], queryFn: () => api.getAhead(), staleTime: FIVE_MINUTES, retry: 1 });
+}
+
 export function useDrivers() {
   return useQuery({ queryKey: ["glci-drivers"], queryFn: () => api.getDrivers(), staleTime: FIVE_MINUTES, retry: 1 });
 }

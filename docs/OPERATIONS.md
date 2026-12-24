@@ -52,6 +52,7 @@ with one directory per endpoint containing `index.json`:
 | Markets, what history says | `/api/backtest/track_record/index.json`, `/api/risk/index.json` |
 | Macro (full picture) | `/api/macro/index.json` |
 | Crypto | `/api/crypto/index.json` |
+| Stress test, and the forward-looking parts of Today, The Fed and Markets | `/api/ahead/index.json` |
 | Explore | `/api/series/index.json`, `/api/series/{id}/index.json` |
 
 Note the backtest path: it is `/api/backtest/track_record/index.json`, not
@@ -59,8 +60,9 @@ Note the backtest path: it is `/api/backtest/track_record/index.json`, not
 
 ## Adding a new asset
 
-1. `config/series.yml`: register the series (FRED has Coinbase series for BTC
-   and ETH only; other crypto comes from Yahoo via `yfinance`).
+1. `config/series.yml`: register the series. Crypto comes from Yahoo via
+   `yfinance`, or from Coinbase via `coinbase`. FRED's Coinbase series filed many days
+   from late 2024 to early 2026 one day early, so do not use them.
 2. `src/indicators/risk_metrics.py`: add to `ASSET_CONFIG` (drives the risk
    dashboard and the Playbook backtest).
 3. `src/indicators/flows.py`: add to `FLOW_DESTINATIONS` (drives Flows).
@@ -89,9 +91,18 @@ copy from `SOURCE_CACHE_DIR`, which the workflow keeps between runs with
 `actions/cache`. A copy is used only while the next release is not overdue. The
 Index page shows which inputs came from a backup or a saved copy.
 
-The Fed and Crypto pages are optional. If either cannot be computed, the workflow
+The Fed, Crypto, Macro and forward-looking files are optional. If one cannot be computed, the workflow
 republishes its last version. Losing a small coin-specific source, such as
 ZecHub, drops only that section.
+
+`/api/ahead/index.json` has five blocks (rates, liquidity, calendar, crowding,
+stress). Each one is optional, and the site hides a block that is missing.
+[`config/ahead.yml`](../config/ahead.yml) holds the parts no feed supplies. Update it when:
+
+- the statistics agencies publish next year's CPI and jobs dates
+- a one-off event is worth adding. Events drop off after their date.
+- the Treasury announces new cash targets, about once a quarter. The press feed is
+  read first, so this matters only if the announcement leaves the feed before a run.
 
 The pipeline aborts before publishing if any production-critical series fails
 to fetch, so a bad upstream day leaves the last good publish intact. Asset

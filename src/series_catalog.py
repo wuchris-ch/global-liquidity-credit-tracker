@@ -10,7 +10,8 @@ GROUPS = {
         "us_m2", "eu_m3", "china_m2", "japan_m2", "us_bank_credit_total",
         "us_bank_loans_leases", "us_consumer_credit", "us_commercial_paper",
         "bis_credit_us", "bis_credit_eu", "bis_credit_cn", "bis_credit_jp", "us_gdp",
-        "us_money_market_funds", "treasury_bill_share", "treasury_buybacks",
+        "us_money_market_funds", "treasury_bill_share", "treasury_buybacks", "core_cpi",
+        "unemployment_rate",
     ),
     "Rates and spreads": (
         "sofr", "fed_funds_rate", "euro_short_term_rate", "sofr_iorb_spread",

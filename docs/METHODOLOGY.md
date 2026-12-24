@@ -226,8 +226,7 @@ than being reported as zero. The Sharpe calculation has an epsilon guard
 
 Assets: S&P 500, Nasdaq 100, Semiconductors (SMH), small caps (IWM),
 Gold (GLD), Silver (SLV), Bitcoin, Ethereum, Zcash, Ethena, long Treasuries (TLT).
-Bitcoin and Ethereum prices come from FRED's Coinbase series (CBBTCUSD,
-CBETHUSD); Zcash and Ethena come from Yahoo Finance (ZEC-USD, ENA-USD).
+Bitcoin, Zcash and Ethena come from Yahoo Finance and Ethereum from Coinbase.
 
 ## 5. Track Record backtest
 
@@ -566,6 +565,52 @@ A source that fails uses its last good copy. If that is too old, only the rows
 that need it are dropped.
 
 Tests: `tests/test_macro_picture.py`.
+
+## 11. Looking ahead
+
+**Code:** [`src/indicators/ahead.py`](../src/indicators/ahead.py),
+[`src/data_sources/ahead.py`](../src/data_sources/ahead.py),
+[`config/ahead.yml`](../config/ahead.yml)
+
+**Expected Fed rate.** A Fed funds future settles on the average rate over its
+month, so 100 minus the price is the expected average. The rate after each meeting
+comes from the following month's contract. When another meeting falls early in that
+month, the meeting month is split into the days before and after the decision. The chance of a move is the expected change divided by a quarter
+point. The peak is the highest monthly average on the curve, dated by the meeting
+that gets there. Since 2000 the one-year Treasury has missed the average funds rate
+over the following year by 0.37 points on average.
+
+**Liquidity path.** Net liquidity is moved one for one against the Treasury's
+announced cash targets, starting from its latest daily balance and the latest
+reverse repo, plus reserve management purchases at their current pace. In the 11
+quarters since 2022 without a debt limit standoff the balance ended within $43
+billion of target. The debt limit date divides the remaining room by the past
+year's borrowing pace.
+
+**Calendar.** Each event's average absolute daily move since 2021 is divided by the
+average on weekdays with no listed event.
+
+**Crowding.** Net futures positions as a share of open interest, ranked against the
+past 156 weeks. Fading funds at extremes, and following asset managers, were tested
+over 4 and 13 weeks on 14 markets since 2006. No version had a t-statistic above 2
+in both halves, so the page shows positions as context.
+
+**Monthly ranges.** Four-week log moves since each asset began are divided by the
+volatility at the time (40-day half-life). The 10th, 90th and 5th percentiles of
+those ratios are multiplied by today's volatility. Each year since 2020 is checked
+with percentiles from earlier years only.
+
+**Stress test.** Portfolio risk uses each asset's bad month and two years of weekly
+correlations. Past shocks apply what each asset did over fixed dates. Coins that
+did not exist yet use their two-year beta to Bitcoin and are marked. The number of
+separate bets is the squared sum of the individual risks over the portfolio
+variance. Amounts stay in the browser's storage.
+
+**Tested and left out.** Sorting months by whether growth and inflation were rising
+or falling did no better than shuffled months for the S&P 500, the Nasdaq, long
+Treasuries, gold, Bitcoin or chip stocks (p-values from 0.41 to 0.99).
+
+Tests: `tests/test_ahead.py`, `tests/test_coinbase.py`.
 
 ## Verification
 

@@ -7,6 +7,7 @@ from typing import Literal
 from ..config import get_series_config, get_all_series, RAW_DATA_PATH
 from ..data_sources import FredClient, BISClient, WorldBankClient, NYFedClient, YFinanceClient
 from ..data_sources.base import BaseClient
+from ..data_sources.coinbase import CoinbaseClient
 from ..data_sources.defillama import DefiLlamaClient
 from ..data_sources.world_money import WorldMoneyClient
 from ..data_sources.zechub import ZecHubClient
@@ -51,6 +52,8 @@ class DataFetcher:
                 self._clients[source] = NYFedClient(cache_path=cache_path)
             elif source == "yfinance":
                 self._clients[source] = YFinanceClient(cache_path=cache_path)
+            elif source == "coinbase":
+                self._clients[source] = CoinbaseClient(cache_path=cache_path)
             elif source == "defillama":
                 self._clients[source] = DefiLlamaClient(cache_path=cache_path)
             elif source == "zechub":

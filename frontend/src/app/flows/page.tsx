@@ -1,12 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
+import { useAhead } from "@/hooks/use-documents";
 import { useFlowsData } from "@/hooks/use-flows-data";
 import { useRegimeHistory } from "@/hooks/use-regime-history";
 import { ChartSection } from "@/components/chart-section";
 import { MoneySection } from "@/components/money-section";
 import { RatioChart } from "@/components/ratio-chart";
 import { Sparkline } from "@/components/sparkline";
+import { Crowding } from "@/components/crowding";
 import { DataLoadError } from "@/components/data-load-error";
 import { Disclosure } from "@/components/disclosure";
 import { formatShortDate, getFreshnessStatus } from "@/lib/data-status";
@@ -407,6 +409,7 @@ function FlowsSkeleton() {
 
 export default function FlowsPage() {
   const flows = useFlowsData();
+  const crowding = useAhead().data?.crowding;
   const history = useRegimeHistory();
 
   const currentDestinations = useMemo(
@@ -514,6 +517,13 @@ export default function FlowsPage() {
           </p>
         )}
       </section>
+
+      {crowding && (
+        <>
+          <div className="rule mt-10" />
+          <Crowding view={crowding} />
+        </>
+      )}
 
       {(data.money || pairChart) && <div className="rule mt-10" />}
       {data.money ? (

@@ -28,6 +28,7 @@ import pandas as pd
 from ..config import CURATED_DATA_PATH, get_series_config
 from ..etl.fetcher import DataFetcher
 from ..etl.storage import DataStorage
+from .money_map import compute_money_map
 from .sector_rotation import compute_sector_rotation
 
 # Destinations, in display order. Group is editorial, not computational.
@@ -262,6 +263,7 @@ def compute_flows(
     verbose: bool = True,
     include_sector_rotation: bool = True,
     include_options: bool = True,
+    include_money_map: bool = True,
 ) -> dict:
     """Compute the combined leadership, issuance, options, and rotation payload."""
     payload = FlowsComputer().compute(save_output=False, verbose=verbose)
@@ -271,6 +273,8 @@ def compute_flows(
             include_options=include_options,
             verbose=verbose,
         )
+    if include_money_map:
+        payload["money"] = compute_money_map()
 
     if save:
         out_dir = CURATED_DATA_PATH / "flows"

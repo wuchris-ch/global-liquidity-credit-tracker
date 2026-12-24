@@ -393,7 +393,29 @@ to 100 at the start of a 156-week window. This is a **bid gauge built from
 prices**, not flow-of-funds accounting (Z.1 data is quarterly and lagged);
 the page discloses that limitation.
 
-Tests: `tests/test_flows.py` (return arithmetic, z-score vs a manual
+### 6.1 Where the money goes
+
+**Code:** [`src/indicators/money_map.py`](../src/indicators/money_map.py),
+[`src/data_sources/money_map.py`](../src/data_sources/money_map.py)
+
+Prices cannot show where money went, because every share bought is also sold.
+This section counts what does take in money, in dollars, for the last two
+calendar years and the past 52 weeks.
+
+- **Funds.** Daily change in shares outstanding times NAV, from BlackRock (SOXX,
+  IBIT, ETHA) and State Street (GLD). Share splits are removed.
+- **AI spending and borrowing.** Capital spending and net debt issuance of
+  Microsoft, Alphabet, Amazon, Meta and Oracle. Years are fiscal years, by the
+  calendar year they end in. The past year is each company's latest 12 months.
+- **Government.** Change in federal debt held by the public.
+- **Four signs.** AI spending rose, the chip fund took in money, crypto lost
+  money, and Bitcoin fell in weeks when chip stocks beat the Nasdaq 100. The last
+  is a regression of weekly Bitcoin returns on the Nasdaq 100 and on SMH minus
+  the Nasdaq 100, and needs a t-statistic of −2 or lower.
+
+A source that fails uses its last good copy, or drops only its own row.
+
+Tests: `tests/test_money_map.py`, `tests/test_flows.py` (return arithmetic, z-score vs a manual
 computation, weekly collapse of seven-day data, missing-series resilience).
 
 ## 7. Sector rotation, ETF net issuance, and options activity

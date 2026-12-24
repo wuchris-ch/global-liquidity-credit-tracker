@@ -120,6 +120,17 @@ series:
     label: "Mortgage securities"
     description: "Mortgage-Backed Securities Held Outright by the Fed"
 
+  us_money_market_funds:
+    source: fred
+    source_id: MMMFFAQ027S
+    country: US
+    frequency: quarterly
+    availability_lag_days: 75
+    type: stock
+    unit: millions_usd
+    label: "Money market funds"
+    description: "Total Financial Assets of US Money Market Funds"
+
   us_gdp:
     source: fred
     source_id: GDP

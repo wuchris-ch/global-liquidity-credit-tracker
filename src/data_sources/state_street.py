@@ -52,7 +52,7 @@ class StateStreetETFClient:
         if raw.shape[0] < 5 or raw.shape[1] < 4:
             raise ValueError("State Street workbook is missing its data table")
 
-        file_ticker = str(raw.iloc[1, 1]).strip().upper()
+        file_ticker = str(raw.iloc[1, 1]).strip().rstrip("\u00ae\u2122").upper()
         expected = expected_ticker.strip().upper()
         if file_ticker != expected:
             raise ValueError(

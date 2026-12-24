@@ -31,6 +31,12 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | `fed_reverse_repo` | RRPONTSYD | daily | **billions** USD, converted ×1000 in the net-liquidity formula |
 | `fed_reserve_balances` | WRBWFRBL | weekly | millions USD |
 | `us_gdp` | GDP | quarterly | billions USD, annual rate; scales Fed purchases on the Fed page |
+| `us_money_market_funds` | MMMFFAQ027S | quarterly | millions USD |
+
+The "Where is the money going?" section also reads, without storing a series:
+fund histories for SOXX, IBIT and ETHA (BlackRock product pages) and GLD (State
+Street), federal debt held by the public (Treasury Fiscal Data, Debt to the
+Penny), and company cash flow statements (Yahoo Finance, unofficial).
 | `ecb_total_assets` | ECBASSETSW | weekly | millions EUR |
 | `boj_total_assets` | JPNASSETS | monthly | 100 million JPY; title, units, and frequency are contract-checked before use |
 

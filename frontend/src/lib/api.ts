@@ -737,6 +737,32 @@ export interface FlowsResponse {
   pair: FlowsPair | null;
   /** Optional while static deployments roll forward to the sector-rotation schema. */
   sector_rotation?: SectorRotationResponse | null;
+  /** Missing from data published before this section existed. */
+  money?: MoneyMap | null;
+}
+
+interface MoneySign {
+  text: string;
+  match: boolean | null;
+}
+
+export interface MoneyMap {
+  /** The last two full calendar years. Row values are keyed by these and "past". */
+  years: string[];
+  brief: {
+    headline: string;
+    short: string | null;
+    sentences: string[];
+    matches: { previous: number; past: number };
+  };
+  checks: { id: string; label: string; previous: MoneySign; past: MoneySign }[];
+  rows: {
+    id: string;
+    label: string;
+    group: "source" | "use" | "fund" | "price";
+    values: Record<string, number | null>;
+    as_of: string | null;
+  }[];
 }
 
 class ApiClient {

@@ -3,18 +3,18 @@
   "name": "Bitcoin",
   "category": "Crypto",
   "current_sharpe": 0.9,
-  "annualized_return": 66.11,
-  "annualized_volatility": 71.16,
+  "annualized_return": 66.0,
+  "annualized_volatility": 71.15,
   "max_drawdown": -83.8,
   "sharpe_by_regime": {
     "tight": 0.16,
     "neutral": 0.73,
-    "loose": 1.84
+    "loose": 1.83
   },
   "return_by_regime": {
     "tight": 14.31,
     "neutral": 63.04,
-    "loose": 109.82
+    "loose": 109.5
   },
   "correlation_with_glci": 0.069,
   "rolling_sharpe": [
@@ -2307,8 +2307,8 @@
       "value": -1.047
     },
     {
-      "date": "2026-12-22",
-      "value": -1.099
+      "date": "2026-12-23",
+      "value": -1.092
     }
   ]
 }

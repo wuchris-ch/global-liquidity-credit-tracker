@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-23T20:48:36.377431",
+  "computed_at": "2026-12-24T05:41:27.671695",
   "as_of": "2026-12-18",
   "flow_window_weeks": 13,
   "flow_history_weeks": 156,
@@ -1578,7 +1578,7 @@
         },
         {
           "date": "2026-01-09",
-          "value": 257.4324
+          "value": 257.4325
         },
         {
           "date": "2026-01-16",
@@ -1602,7 +1602,7 @@
         },
         {
           "date": "2026-02-20",
-          "value": 261.7654
+          "value": 261.7653
         },
         {
           "date": "2026-02-27",
@@ -1638,11 +1638,11 @@
         },
         {
           "date": "2026-04-24",
-          "value": 274.1628
+          "value": 274.1627
         },
         {
           "date": "2026-05-01",
-          "value": 276.769
+          "value": 276.7691
         },
         {
           "date": "2026-05-08",
@@ -1654,7 +1654,7 @@
         },
         {
           "date": "2026-05-22",
-          "value": 282.5565
+          "value": 282.5566
         },
         {
           "date": "2026-05-29",
@@ -1678,7 +1678,7 @@
         },
         {
           "date": "2026-07-03",
-          "value": 295.6058
+          "value": 295.6059
         },
         {
           "date": "2026-07-10",
@@ -2070,7 +2070,7 @@
         },
         {
           "date": "2026-04-03",
-          "value": 83.7704
+          "value": 83.7705
         },
         {
           "date": "2026-04-10",
@@ -2090,7 +2090,7 @@
         },
         {
           "date": "2026-05-08",
-          "value": 83.3919
+          "value": 83.392
         },
         {
           "date": "2026-05-15",
@@ -2178,7 +2178,7 @@
         },
         {
           "date": "2026-10-09",
-          "value": 77.0307
+          "value": 77.0306
         },
         {
           "date": "2026-10-16",
@@ -2862,12 +2862,12 @@
   "schema_version": "2.0",
   "sector_rotation": {
     "schema_version": "1.0",
-    "computed_at": "2026-12-23T20:48:53.534575Z",
+    "computed_at": "2026-12-24T05:42:06.491589Z",
     "status": "complete",
     "signal_status": "descriptive_not_backtested",
     "universe": "select_sector_spdr_11",
     "benchmark": "SPY",
-    "price_as_of": "2026-12-21",
+    "price_as_of": "2026-12-22",
     "fund_flow_as_of": "2026-12-22",
     "options_as_of": "2026-12-18",
     "price_basis": "yahoo_adjusted_close",
@@ -2948,16 +2948,16 @@
       {
         "id": "health_care",
         "name": "Health Care",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.007394,
-        "return_63d": 0.050988,
-        "return_126d": 0.164895,
-        "excess_21d": -0.017433,
-        "excess_63d": 0.103434,
-        "excess_126d": 0.162026,
-        "relative_strength": 0.13273,
-        "acceleration": -0.05191,
-        "absolute_trend": 1.189771,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.011326,
+        "return_63d": 0.060116,
+        "return_126d": 0.159928,
+        "excess_21d": -0.046775,
+        "excess_63d": 0.109142,
+        "excess_126d": 0.160404,
+        "relative_strength": 0.134773,
+        "acceleration": -0.083155,
+        "absolute_trend": 1.157015,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
@@ -3000,16 +3000,16 @@
       {
         "id": "energy",
         "name": "Energy",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.00105,
-        "return_63d": -0.01346,
-        "return_126d": 0.118579,
-        "excess_21d": -0.023776,
-        "excess_63d": 0.038985,
-        "excess_126d": 0.115711,
-        "relative_strength": 0.077348,
-        "acceleration": -0.036771,
-        "absolute_trend": 0.624474,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.022065,
+        "return_63d": -0.008211,
+        "return_126d": 0.149811,
+        "excess_21d": -0.036036,
+        "excess_63d": 0.040814,
+        "excess_126d": 0.150287,
+        "relative_strength": 0.095551,
+        "acceleration": -0.049641,
+        "absolute_trend": 0.786093,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
@@ -3024,7 +3024,7 @@
           "history_observations": 252,
           "split_adjustments": 1
         },
-        "price_score": 83.5,
+        "price_score": 90.0,
         "rank": 2,
         "ticker": "XLE",
         "options_activity": {
@@ -3051,16 +3051,16 @@
       {
         "id": "consumer_staples",
         "name": "Consumer Staples",
-        "price_as_of": "2026-12-21",
-        "return_21d": -0.019315,
-        "return_63d": 0.063356,
-        "return_126d": 0.058015,
-        "excess_21d": -0.044141,
-        "excess_63d": 0.115801,
-        "excess_126d": 0.055147,
-        "relative_strength": 0.085474,
-        "acceleration": -0.082742,
-        "absolute_trend": 0.447415,
+        "price_as_of": "2026-12-22",
+        "return_21d": -0.01798,
+        "return_63d": 0.074978,
+        "return_126d": 0.057442,
+        "excess_21d": -0.076081,
+        "excess_63d": 0.124004,
+        "excess_126d": 0.057918,
+        "relative_strength": 0.090961,
+        "acceleration": -0.117415,
+        "absolute_trend": 0.442322,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
@@ -3075,7 +3075,7 @@
           "history_observations": 252,
           "split_adjustments": 0
         },
-        "price_score": 83.0,
+        "price_score": 76.5,
         "rank": 3,
         "ticker": "XLP",
         "options_activity": {
@@ -3102,16 +3102,16 @@
       {
         "id": "communication_services",
         "name": "Communication Services",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.117776,
-        "return_63d": 0.018105,
-        "return_126d": 0.078114,
-        "excess_21d": 0.09295,
-        "excess_63d": 0.070551,
-        "excess_126d": 0.075246,
-        "relative_strength": 0.072898,
-        "acceleration": 0.069433,
-        "absolute_trend": 0.478577,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.153343,
+        "return_63d": 0.035327,
+        "return_126d": 0.093583,
+        "excess_21d": 0.095242,
+        "excess_63d": 0.084352,
+        "excess_126d": 0.094059,
+        "relative_strength": 0.089206,
+        "acceleration": 0.067125,
+        "absolute_trend": 0.573649,
         "above_200d": true,
         "phase": "leading",
         "fund_flow": {
@@ -3153,16 +3153,16 @@
       {
         "id": "consumer_discretionary",
         "name": "Consumer Discretionary",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.016538,
-        "return_63d": 0.047652,
-        "return_126d": 0.037202,
-        "excess_21d": -0.008288,
-        "excess_63d": 0.100098,
-        "excess_126d": 0.034334,
-        "relative_strength": 0.067216,
-        "acceleration": -0.041654,
-        "absolute_trend": 0.22494,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.051079,
+        "return_63d": 0.067304,
+        "return_126d": 0.030336,
+        "excess_21d": -0.007022,
+        "excess_63d": 0.11633,
+        "excess_126d": 0.030812,
+        "relative_strength": 0.073571,
+        "acceleration": -0.045799,
+        "absolute_trend": 0.185097,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
@@ -3177,7 +3177,7 @@
           "history_observations": 252,
           "split_adjustments": 1
         },
-        "price_score": 60.0,
+        "price_score": 56.5,
         "rank": 5,
         "ticker": "XLY",
         "options_activity": {
@@ -3203,67 +3203,18 @@
         "flow_confirmation": "diverges"
       },
       {
-        "id": "real_estate",
-        "name": "Real Estate",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.034105,
-        "return_63d": 0.043007,
-        "return_126d": 0.002262,
-        "excess_21d": 0.009279,
-        "excess_63d": 0.095452,
-        "excess_126d": -0.000606,
-        "relative_strength": 0.047423,
-        "acceleration": -0.022539,
-        "absolute_trend": 0.020055,
-        "above_200d": true,
-        "phase": "weakening",
-        "fund_flow": {
-          "as_of": "2026-12-22",
-          "aum_usd": 8598075934.29,
-          "flow_1d_usd": 46452172.2,
-          "flow_5d_usd": -134561439.9,
-          "flow_20d_usd": 312946916.8,
-          "flow_5d_pct_aum": -0.015662,
-          "flow_20d_pct_aum": 0.038959,
-          "flow_20d_z": 1.697,
-          "history_observations": 252,
-          "split_adjustments": 0
-        },
-        "price_score": 46.5,
-        "rank": 6,
-        "ticker": "XLRE",
-        "options_activity": {
-          "evidence_level": "cleared_activity",
-          "direction": null,
-          "trade_side": "unavailable",
-          "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 8689,
-          "put_volume": 453,
-          "total_volume": 9142,
-          "put_call_ratio": 0.0521,
-          "prior_month_daily_average": 796.2,
-          "activity_ratio": 2.296,
-          "excluded_adjusted_roots": []
-        },
-        "flow_confirmation": "diverges"
-      },
-      {
         "id": "financials",
         "name": "Financials",
-        "price_as_of": "2026-12-21",
-        "return_21d": -0.007513,
-        "return_63d": 0.00662,
-        "return_126d": 0.027084,
-        "excess_21d": -0.032339,
-        "excess_63d": 0.059066,
-        "excess_126d": 0.024216,
-        "relative_strength": 0.041641,
-        "acceleration": -0.052028,
-        "absolute_trend": 0.207831,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.016271,
+        "return_63d": 0.016821,
+        "return_126d": 0.035502,
+        "excess_21d": -0.04183,
+        "excess_63d": 0.065846,
+        "excess_126d": 0.035978,
+        "relative_strength": 0.050912,
+        "acceleration": -0.063779,
+        "absolute_trend": 0.27238,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
@@ -3278,8 +3229,8 @@
           "history_observations": 252,
           "split_adjustments": 0
         },
-        "price_score": 43.5,
-        "rank": 7,
+        "price_score": 47.0,
+        "rank": 6,
         "ticker": "XLF",
         "options_activity": {
           "evidence_level": "cleared_activity",
@@ -3304,18 +3255,67 @@
         "flow_confirmation": "supports"
       },
       {
+        "id": "real_estate",
+        "name": "Real Estate",
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.050753,
+        "return_63d": 0.065462,
+        "return_126d": 0.011983,
+        "excess_21d": -0.007348,
+        "excess_63d": 0.114487,
+        "excess_126d": 0.012459,
+        "relative_strength": 0.063473,
+        "acceleration": -0.045511,
+        "absolute_trend": 0.108298,
+        "above_200d": true,
+        "phase": "weakening",
+        "fund_flow": {
+          "as_of": "2026-12-22",
+          "aum_usd": 8598075934.29,
+          "flow_1d_usd": 46452172.2,
+          "flow_5d_usd": -134561439.9,
+          "flow_20d_usd": 312946916.8,
+          "flow_5d_pct_aum": -0.015662,
+          "flow_20d_pct_aum": 0.038959,
+          "flow_20d_z": 1.697,
+          "history_observations": 252,
+          "split_adjustments": 0
+        },
+        "price_score": 46.5,
+        "rank": 7,
+        "ticker": "XLRE",
+        "options_activity": {
+          "evidence_level": "cleared_activity",
+          "direction": null,
+          "trade_side": "unavailable",
+          "open_close": "unavailable",
+          "as_of": "2026-12-18",
+          "week_start": "2026-12-14",
+          "week_end": "2026-12-18",
+          "sessions": 5,
+          "call_volume": 8689,
+          "put_volume": 453,
+          "total_volume": 9142,
+          "put_call_ratio": 0.0521,
+          "prior_month_daily_average": 796.2,
+          "activity_ratio": 2.296,
+          "excluded_adjusted_roots": []
+        },
+        "flow_confirmation": "diverges"
+      },
+      {
         "id": "materials",
         "name": "Materials",
-        "price_as_of": "2026-12-21",
-        "return_21d": -0.003377,
-        "return_63d": -0.025589,
-        "return_126d": -0.027704,
-        "excess_21d": -0.028203,
-        "excess_63d": 0.026857,
-        "excess_126d": -0.030572,
-        "relative_strength": -0.001857,
-        "acceleration": -0.037155,
-        "absolute_trend": -0.185267,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.019538,
+        "return_63d": -0.01981,
+        "return_126d": -0.03257,
+        "excess_21d": -0.038563,
+        "excess_63d": 0.029215,
+        "excess_126d": -0.032094,
+        "relative_strength": -0.00144,
+        "acceleration": -0.048302,
+        "absolute_trend": -0.218005,
         "above_200d": false,
         "phase": "lagging",
         "fund_flow": {
@@ -3357,16 +3357,16 @@
       {
         "id": "utilities",
         "name": "Utilities",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.004218,
-        "return_63d": 0.063608,
-        "return_126d": -0.03524,
-        "excess_21d": -0.020608,
-        "excess_63d": 0.116054,
-        "excess_126d": -0.038108,
-        "relative_strength": 0.038973,
-        "acceleration": -0.059293,
-        "absolute_trend": -0.308277,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.017505,
+        "return_63d": 0.08886,
+        "return_126d": -0.039796,
+        "excess_21d": -0.040596,
+        "excess_63d": 0.137885,
+        "excess_126d": -0.03932,
+        "relative_strength": 0.049283,
+        "acceleration": -0.086558,
+        "absolute_trend": -0.359635,
         "above_200d": false,
         "phase": "weakening",
         "fund_flow": {
@@ -3408,16 +3408,16 @@
       {
         "id": "technology",
         "name": "Technology",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.049515,
-        "return_63d": -0.150499,
-        "return_126d": -0.085809,
-        "excess_21d": 0.024689,
-        "excess_63d": -0.098053,
-        "excess_126d": -0.088678,
-        "relative_strength": -0.093365,
-        "acceleration": 0.057373,
-        "absolute_trend": -0.28377,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.101878,
+        "return_63d": -0.168851,
+        "return_126d": -0.102702,
+        "excess_21d": 0.043777,
+        "excess_63d": -0.119825,
+        "excess_126d": -0.102226,
+        "relative_strength": -0.111026,
+        "acceleration": 0.083719,
+        "absolute_trend": -0.338067,
         "above_200d": false,
         "phase": "improving",
         "fund_flow": {
@@ -3460,16 +3460,16 @@
       {
         "id": "industrials",
         "name": "Industrials",
-        "price_as_of": "2026-12-21",
-        "return_21d": 0.036147,
-        "return_63d": -0.017601,
-        "return_126d": -0.060157,
-        "excess_21d": 0.01132,
-        "excess_63d": 0.034845,
-        "excess_126d": -0.063025,
-        "relative_strength": -0.01409,
-        "acceleration": -0.000294,
-        "absolute_trend": -0.363301,
+        "price_as_of": "2026-12-22",
+        "return_21d": 0.065699,
+        "return_63d": -0.018463,
+        "return_126d": -0.073515,
+        "excess_21d": 0.007598,
+        "excess_63d": 0.030562,
+        "excess_126d": -0.073039,
+        "relative_strength": -0.021238,
+        "acceleration": -0.00259,
+        "absolute_trend": -0.443939,
         "above_200d": false,
         "phase": "lagging",
         "fund_flow": {

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-18",
+  "pillars": {
+    "liquidity": {
+      "value": -1.1154643839385958,
+      "weight": 0.4,
+      "contribution": -0.4461857535754383
+    },
+    "credit": {
+      "value": 0.5831361133107502,
+      "weight": 0.35,
+      "contribution": 0.20409763965876257
+    },
+    "stress": {
+      "value": 0.2872873105611028,
+      "weight": 0.25,
+      "contribution": 0.0718218276402757
+    }
+  }
+}

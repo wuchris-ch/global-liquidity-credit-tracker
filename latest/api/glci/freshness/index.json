@@ -4,7 +4,7 @@
     "label": "Fed net liquidity",
     "pillar": "liquidity",
     "last_date": "2026-12-16",
-    "days_old": 7,
+    "days_old": 8,
     "is_stale": false,
     "next_due": "2026-12-24",
     "route": null
@@ -14,7 +14,7 @@
     "label": "ECB balance sheet",
     "pillar": "liquidity",
     "last_date": "2026-12-18",
-    "days_old": 5,
+    "days_old": 6,
     "is_stale": false,
     "next_due": "2026-12-29",
     "route": "live"
@@ -24,7 +24,7 @@
     "label": "Bank of Japan balance sheet",
     "pillar": "liquidity",
     "last_date": "2026-11-30",
-    "days_old": 52,
+    "days_old": 53,
     "is_stale": false,
     "next_due": "2027-01-05",
     "route": "live"
@@ -34,7 +34,7 @@
     "label": "US M2 money supply",
     "pillar": "liquidity",
     "last_date": "2026-11-30",
-    "days_old": 52,
+    "days_old": 53,
     "is_stale": false,
     "next_due": "2027-01-26",
     "route": "live"
@@ -44,7 +44,7 @@
     "label": "US bank credit",
     "pillar": "credit",
     "last_date": "2026-12-09",
-    "days_old": 14,
+    "days_old": 15,
     "is_stale": false,
     "next_due": "2026-12-25",
     "route": "live"
@@ -54,7 +54,7 @@
     "label": "US bank loans",
     "pillar": "credit",
     "last_date": "2026-12-09",
-    "days_old": 14,
+    "days_old": 15,
     "is_stale": false,
     "next_due": "2026-12-25",
     "route": "live"
@@ -64,7 +64,7 @@
     "label": "US consumer credit",
     "pillar": "credit",
     "last_date": "2026-10-31",
-    "days_old": 83,
+    "days_old": 84,
     "is_stale": false,
     "next_due": "2027-01-07",
     "route": "live"
@@ -74,7 +74,7 @@
     "label": "US commercial paper outstanding",
     "pillar": "credit",
     "last_date": "2026-12-16",
-    "days_old": 7,
+    "days_old": 8,
     "is_stale": false,
     "next_due": "2026-12-24",
     "route": "live"
@@ -84,7 +84,7 @@
     "label": "US private credit (BIS)",
     "pillar": "credit",
     "last_date": "2026-06-30",
-    "days_old": 266,
+    "days_old": 267,
     "is_stale": false,
     "next_due": "2027-03-14",
     "route": "live"
@@ -94,7 +94,7 @@
     "label": "Euro area private credit (BIS)",
     "pillar": "credit",
     "last_date": "2026-06-30",
-    "days_old": 266,
+    "days_old": 267,
     "is_stale": false,
     "next_due": "2027-03-14",
     "route": "live"
@@ -104,7 +104,7 @@
     "label": "China private credit (BIS)",
     "pillar": "credit",
     "last_date": "2026-06-30",
-    "days_old": 266,
+    "days_old": 267,
     "is_stale": false,
     "next_due": "2027-03-14",
     "route": "live"
@@ -114,7 +114,7 @@
     "label": "Japan private credit (BIS)",
     "pillar": "credit",
     "last_date": "2026-06-30",
-    "days_old": 266,
+    "days_old": 267,
     "is_stale": false,
     "next_due": "2027-03-14",
     "route": "live"
@@ -123,20 +123,20 @@
     "series_id": "corporate_baa_spread",
     "label": "Baa corporate spread",
     "pillar": "stress",
-    "last_date": "2026-12-21",
+    "last_date": "2026-12-22",
     "days_old": 2,
     "is_stale": false,
-    "next_due": "2026-12-23",
+    "next_due": "2026-12-24",
     "route": "live"
   },
   {
     "series_id": "corporate_aaa_spread",
     "label": "Aaa corporate spread",
     "pillar": "stress",
-    "last_date": "2026-12-21",
+    "last_date": "2026-12-22",
     "days_old": 2,
     "is_stale": false,
-    "next_due": "2026-12-23",
+    "next_due": "2026-12-24",
     "route": "live"
   },
   {
@@ -144,7 +144,7 @@
     "label": "Bank funding spread",
     "pillar": "stress",
     "last_date": "2026-12-22",
-    "days_old": 1,
+    "days_old": 2,
     "is_stale": false,
     "next_due": "2026-12-24",
     "route": null
@@ -154,7 +154,7 @@
     "label": "Stock volatility (VIX)",
     "pillar": "stress",
     "last_date": "2026-12-22",
-    "days_old": 1,
+    "days_old": 2,
     "is_stale": false,
     "next_due": "2026-12-23",
     "route": "live"

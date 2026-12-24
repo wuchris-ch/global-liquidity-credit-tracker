@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T07:37:03.054390",
+  "computed_at": "2026-12-24T07:54:02.860929",
   "as_of": "2026-12-18",
   "flow_window_weeks": 13,
   "flow_history_weeks": 156,
@@ -2862,7 +2862,7 @@
   "schema_version": "2.0",
   "sector_rotation": {
     "schema_version": "1.0",
-    "computed_at": "2026-12-24T07:37:20.493962Z",
+    "computed_at": "2026-12-24T07:54:19.982470Z",
     "status": "complete",
     "signal_status": "descriptive_not_backtested",
     "universe": "select_sector_spdr_11",
@@ -3508,6 +3508,243 @@
           ]
         },
         "flow_confirmation": "diverges"
+      }
+    ]
+  },
+  "money": {
+    "years": [
+      "2024",
+      "2025"
+    ],
+    "brief": {
+      "headline": "Over the past year, crypto lost money while AI took in more.",
+      "short": "Over the past year crypto lost $29 billion and the iShares chip fund took in $16 billion.",
+      "sentences": [
+        "Five AI companies spent $691 billion on buildings and equipment in their latest 12 months. They borrowed $299 billion more than they repaid.",
+        "Crypto took in $134 billion in 2025 through stablecoins and its two largest funds, and lost $29 billion over the past year. Bitcoin still fell 7% in 2025.",
+        "The shift is slow. Week to week, Bitcoin shows no clear link with AI stocks taking the lead."
+      ],
+      "matches": {
+        "previous": 1,
+        "past": 3
+      }
+    },
+    "checks": [
+      {
+        "id": "spending",
+        "label": "AI companies spend more",
+        "previous": {
+          "text": "$379B, from $224B",
+          "match": true
+        },
+        "past": {
+          "text": "$691B, from $379B",
+          "match": true
+        }
+      },
+      {
+        "id": "chips",
+        "label": "Money enters the chip fund",
+        "previous": {
+          "text": "\u2212$1B",
+          "match": false
+        },
+        "past": {
+          "text": "+$16B",
+          "match": true
+        }
+      },
+      {
+        "id": "crypto",
+        "label": "Money leaves crypto",
+        "previous": {
+          "text": "+$134B",
+          "match": false
+        },
+        "past": {
+          "text": "\u2212$29B",
+          "match": true
+        }
+      },
+      {
+        "id": "price",
+        "label": "Bitcoin falls in weeks AI stocks lead",
+        "previous": {
+          "text": "No clear link",
+          "match": false
+        },
+        "past": {
+          "text": "No clear link",
+          "match": false
+        }
+      }
+    ],
+    "links": {
+      "2025": {
+        "beta": 0.65,
+        "t": 1.7,
+        "weeks": 52
+      },
+      "past": {
+        "beta": 0.06,
+        "t": 0.1,
+        "weeks": 52
+      }
+    },
+    "rows": [
+      {
+        "id": "fed",
+        "label": "Fed bond and bill holdings",
+        "group": "source",
+        "values": {
+          "2024": -667.9,
+          "2025": -287.5,
+          "past": 218.4
+        },
+        "as_of": "2026-12-16"
+      },
+      {
+        "id": "m2",
+        "label": "Cash and bank deposits (M2)",
+        "group": "source",
+        "values": {
+          "2024": 708.4,
+          "2025": 866.8,
+          "past": 1370.2
+        },
+        "as_of": "2026-11-30"
+      },
+      {
+        "id": "government",
+        "label": "US government borrowing",
+        "group": "use",
+        "values": {
+          "2024": 1898.5,
+          "2025": 2009.7,
+          "past": 2292.9
+        },
+        "as_of": "2026-12-22"
+      },
+      {
+        "id": "ai_spending",
+        "label": "Five AI companies' spending",
+        "group": "use",
+        "values": {
+          "2024": 224.1,
+          "2025": 378.7,
+          "past": 691.0
+        },
+        "as_of": "2026-09-30"
+      },
+      {
+        "id": "ai_borrowing",
+        "label": "Five AI companies' net borrowing",
+        "group": "use",
+        "values": {
+          "2024": -5.6,
+          "2025": 67.2,
+          "past": 298.7
+        },
+        "as_of": "2026-09-30"
+      },
+      {
+        "id": "money_funds",
+        "label": "Money market funds",
+        "group": "use",
+        "values": {
+          "2024": 885.6,
+          "2025": 947.1,
+          "past": 611.2
+        },
+        "as_of": "2026-09-30"
+      },
+      {
+        "id": "chip_fund",
+        "label": "Chip stocks fund (SOXX)",
+        "group": "fund",
+        "values": {
+          "2024": 2.4,
+          "2025": -1.1,
+          "past": 15.8
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "gold_fund",
+        "label": "Gold fund (GLD)",
+        "group": "fund",
+        "values": {
+          "2024": 0.5,
+          "2025": 23.4,
+          "past": -3.6
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "bitcoin_fund",
+        "label": "Bitcoin fund (IBIT)",
+        "group": "fund",
+        "values": {
+          "2024": 37.5,
+          "2025": 25.0,
+          "past": -2.7
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "ether_fund",
+        "label": "Ether fund (ETHA)",
+        "group": "fund",
+        "values": {
+          "2024": 3.5,
+          "2025": 9.2,
+          "past": -1.8
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "stablecoins",
+        "label": "Dollar stablecoins",
+        "group": "fund",
+        "values": {
+          "2024": 72.0,
+          "2025": 100.0,
+          "past": -24.8
+        },
+        "as_of": "2026-12-24"
+      },
+      {
+        "id": "chips",
+        "label": "Chip stocks (SMH)",
+        "group": "price",
+        "values": {
+          "2024": 0.391,
+          "2025": 0.4917,
+          "past": 0.2436
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "gold",
+        "label": "Gold (GLD)",
+        "group": "price",
+        "values": {
+          "2024": 0.2666,
+          "2025": 0.6367,
+          "past": -0.1957
+        },
+        "as_of": "2026-12-23"
+      },
+      {
+        "id": "bitcoin",
+        "label": "Bitcoin",
+        "group": "price",
+        "values": {
+          "2024": 1.2313,
+          "2025": -0.0709,
+          "past": -0.4643
+        },
+        "as_of": "2026-12-23"
       }
     ]
   }

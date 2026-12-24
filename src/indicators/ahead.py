@@ -688,6 +688,12 @@ def compute_ahead(
             today,
         )
 
+    def announced_plan():
+        try:
+            return fetch("treasury_cash_plan", sources.fetch_cash_plan)
+        except LookupError:
+            return None  # the usual case, since the Treasury announces a plan once a quarter
+
     def liquidity():
         schedule = fetch("purchase_schedule", fed_policy.fetch_purchase_schedule)
         current = [row for row in schedule if row["start"] <= _iso(today)]
@@ -696,7 +702,7 @@ def compute_ahead(
             fetch("treasury_cash", lambda: sources.fetch_treasury_cash("2022-04-01"))
         )
         cash.index = pd.to_datetime(cash.index)
-        live = optional("new cash plan", lambda: fetch("treasury_cash_plan", sources.fetch_cash_plan))
+        live = optional("new cash plan", announced_plan)
         debt = optional("debt limit", lambda: fetch("debt_limit", lambda: sources.fetch_debt_room(today)))
         return project_liquidity(
             balance_sheet(fetcher), cash.sort_index(), newest_plan(plans, live), buying, debt, today,

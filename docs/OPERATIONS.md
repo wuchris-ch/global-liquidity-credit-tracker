@@ -91,7 +91,7 @@ copy from `SOURCE_CACHE_DIR`, which the workflow keeps between runs with
 `actions/cache`. A copy is used only while the next release is not overdue. The
 Index page shows which inputs came from a backup or a saved copy.
 
-The Fed and Crypto pages are optional. If either cannot be computed, the workflow
+The Fed, Crypto, Macro and forward-looking files are optional. If one cannot be computed, the workflow
 republishes its last version. Losing a small coin-specific source, such as
 ZecHub, drops only that section.
 

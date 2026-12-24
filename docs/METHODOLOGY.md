@@ -503,6 +503,49 @@ ranking, and proof that fund and options context does not change the score).
   30-day protocol fees, and the part Ethena keeps.
 - **Ethena is not tested** until it has 260 weeks of prices.
 
+## 10. The Macro page
+
+**Code:** [`src/indicators/macro_picture.py`](../src/indicators/macro_picture.py),
+[`src/data_sources/world_money.py`](../src/data_sources/world_money.py)
+
+**World money** is US M2, euro area M3, China M2 and Japan M2 in dollars. It is
+shown twice, at each week's exchange rates and with today's rates applied to
+every week. The gap between the two is the effect of the dollar. The share of
+quarterly swings caused by exchange rates is one minus the ratio of the two
+variances of 13-week log changes since 2015.
+
+**Links.** Each of 28 factors is measured by its 13-week change on a Friday grid,
+in logs for amounts and prices and in its own units for yields, spreads, shares
+and Fed balances. It is correlated with the asset's log change over the same 13
+weeks, since 2015 and over the past 104 weeks.
+
+A link is *lasting* when both hold:
+
+- the sign matches in at least three quarters of separate two-year blocks, with
+  at least three blocks of 26 weeks or more
+- the slope's t-statistic is above 2, using Newey-West errors with 26 lags
+
+A factor with a lasting link *helps* or *hurts* by the sign of the link times its
+latest 13-week change. Moves under a quarter of the factor's standard deviation
+count as little change. With 28 factors and 8 assets some links will pass by
+chance, so a single borderline link says little.
+
+**Weekly moves explained** is the adjusted R² of weekly log returns on weekly
+changes in the dollar, the 10-year real yield, breakeven inflation, the Baa
+spread and oil.
+
+**World money and Bitcoin.** The reading is world money in dollars, using only
+figures published by that Friday, above or below its level 13 weeks earlier. The
+yearly record trades at the following Friday's close and pays 0.13% a trade. The
+gap in later returns comes mostly from 2018 and 2022. Without those two years
+Bitcoin's median 13-week return after a shrinking reading was about +2%, against
+about −5% with them. At fixed exchange rates the link disappears.
+
+A source that fails uses its last good copy. If that is too old, only the rows
+that need it are dropped.
+
+Tests: `tests/test_macro_picture.py`.
+
 ## Verification
 
 ```bash

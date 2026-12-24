@@ -129,9 +129,9 @@ jobs:
       - name: Smoke-check artifacts before publishing
         run: python scripts/smoke.py
 
-      - name: Keep the last published Fed and crypto pages if either failed
+      - name: Keep the last published Fed, crypto and macro pages if one failed
         run: |
-          for endpoint in fed crypto; do
+          for endpoint in fed crypto macro; do
             target="data/export/latest/api/$endpoint/index.json"
             source="origin/gh-pages:latest/api/$endpoint/index.json"
             if [ ! -s "$target" ] && git cat-file -e "$source" 2>/dev/null; then

@@ -15,7 +15,7 @@ The frontend combines a daily research note with an economic release laboratory:
 
 - [Today](https://global-liquidity-credit-tracker.vercel.app/), the short version: whether money is easy or tight, what is driving it, what the Fed is doing, what is leading markets
 - [The Fed](https://global-liquidity-credit-tracker.vercel.app/fed), rates, reserve management purchases, where net liquidity came from, news, and what changed in the policy statement, with [money market charts](https://global-liquidity-credit-tracker.vercel.app/plumbing)
-- [Index](https://global-liquidity-credit-tracker.vercel.app/glci), the index in real time and how much each input moved it
+- [Macro](https://global-liquidity-credit-tracker.vercel.app/macro), money and central banks in the US, China, Europe and Japan, and 28 things from reverse repo to the yen with what each is doing to Bitcoin, Ether, Zcash, Ethena, stocks and gold, plus [the liquidity index](https://global-liquidity-credit-tracker.vercel.app/glci)
 - [Markets](https://global-liquidity-credit-tracker.vercel.app/flows), every asset ranked against its own history, sector rotation, and [what history says](https://global-liquidity-credit-tracker.vercel.app/playbook) about returns after loose and tight money
 - [Crypto](https://global-liquidity-credit-tracker.vercel.app/crypto), Zcash and Ethena against Bitcoin, dollar liquidity and their own on-chain data
 - [Explore](https://global-liquidity-credit-tracker.vercel.app/explorer), compare any series as growth, actual values, yearly change or distance from normal, with shareable links and CSV
@@ -122,6 +122,7 @@ again as a gate before anything is published to `gh-pages`
 - `fed_total_assets` - Federal Reserve Total Assets (weekly)
 - `ecb_total_assets` - ECB Total Assets (weekly)
 - `boj_total_assets` - Bank of Japan Total Assets (monthly)
+- `pboc_total_assets` - People's Bank of China Total Assets (monthly)
 
 ### Funding Rates
 - `sofr` - Secured Overnight Financing Rate (daily)

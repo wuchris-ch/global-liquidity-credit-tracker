@@ -20,6 +20,9 @@ const UNITS: Record<string, { scale: number; prefix?: string; suffix?: string }>
   billions_usd: { scale: 1e9, prefix: "$" },
   millions_eur: { scale: 1e6, prefix: "€" },
   hundred_millions_jpy: { scale: 1e8, prefix: "¥" },
+  hundred_millions_cny: { scale: 1e8, prefix: "CN¥" },
+  billions_cny: { scale: 1e9, prefix: "CN¥" },
+  jpy_per_usd: { scale: 1, prefix: "¥" },
   percent: { scale: 1, suffix: "%" },
   zec: { scale: 1, suffix: " ZEC" },
 };

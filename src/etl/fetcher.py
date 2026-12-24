@@ -8,6 +8,7 @@ from ..config import get_series_config, get_all_series, RAW_DATA_PATH
 from ..data_sources import FredClient, BISClient, WorldBankClient, NYFedClient, YFinanceClient
 from ..data_sources.base import BaseClient
 from ..data_sources.defillama import DefiLlamaClient
+from ..data_sources.world_money import WorldMoneyClient
 from ..data_sources.zechub import ZecHubClient
 from ..release_calendar import is_overdue
 from .source_cache import SourceCache
@@ -54,6 +55,8 @@ class DataFetcher:
                 self._clients[source] = DefiLlamaClient(cache_path=cache_path)
             elif source == "zechub":
                 self._clients[source] = ZecHubClient(cache_path=cache_path)
+            elif source == "world_money":
+                self._clients[source] = WorldMoneyClient(cache_path=cache_path)
             else:
                 raise ValueError(f"Unknown data source: {source}")
         

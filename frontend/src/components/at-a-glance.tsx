@@ -5,6 +5,7 @@ import type {
   DriversResponse,
   FedWatchResponse,
   FlowsResponse,
+  MacroResponse,
 } from "@/lib/api";
 import { formatShortDate } from "@/lib/data-status";
 import { rankedByFlow } from "@/lib/flows-brief";
@@ -15,6 +16,7 @@ interface AtAGlanceProps {
   fed?: FedWatchResponse;
   flows?: FlowsResponse | null;
   crypto?: CryptoResponse;
+  macro?: MacroResponse;
   backtest?: BacktestResponse | null;
 }
 
@@ -26,7 +28,7 @@ interface Answer {
   link: string;
 }
 
-function answers({ drivers, fed, flows, crypto, backtest }: AtAGlanceProps): Answer[] {
+function answers({ drivers, fed, flows, crypto, macro, backtest }: AtAGlanceProps): Answer[] {
   const rows: Answer[] = [];
   const driver = driverAnswer(drivers);
   if (driver) {
@@ -58,6 +60,16 @@ function answers({ drivers, fed, flows, crypto, backtest }: AtAGlanceProps): Ans
         link: "Compare every program",
       });
     }
+  }
+
+  if (macro) {
+    rows.push({
+      question: "What about the rest of the world?",
+      answer: macro.brief.headline,
+      detail: macro.brief.sentences[0],
+      href: "/macro",
+      link: "See the full macro picture",
+    });
   }
 
   const byReturn = (flows?.destinations ?? [])

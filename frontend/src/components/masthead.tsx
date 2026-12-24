@@ -21,7 +21,14 @@ const SECTIONS: Section[] = [
       { href: "/plumbing", label: "Money market charts" },
     ],
   },
-  { href: "/glci", label: "Index" },
+  {
+    href: "/macro",
+    label: "Macro",
+    pages: [
+      { href: "/macro", label: "The full picture" },
+      { href: "/glci", label: "The liquidity index" },
+    ],
+  },
   {
     href: "/flows",
     label: "Markets",

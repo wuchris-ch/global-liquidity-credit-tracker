@@ -1,7 +1,7 @@
 # Global Liquidity Tracker - Series Configuration
 #
 # Every entry under `series:` follows the same schema:
-#   source:      fred | yfinance | bis | worldbank | nyfed
+#   source:      fred | yfinance | bis | worldbank | nyfed | world_money
 #   source_id:   identifier at the source (FRED series ID, Yahoo ticker, ...)
 #   country:     US | EU | JP | CN | GB
 #   frequency:   daily | weekly | monthly | quarterly | annual
@@ -236,6 +236,7 @@ series:
     frequency: daily
     type: rate
     unit: jpy_per_usd
+    label: "Yen per dollar"
     description: "USD/JPY Exchange Rate"
 
   fx_gbpusd:
@@ -334,31 +335,73 @@ series:
     description: "US M2 Money Stock"
 
   eu_m3:
-    source: fred
-    source_id: MYAGM3EZM196N
+    source: world_money
+    source_id: euro_m3
     country: EU
     frequency: monthly
+    availability_lag_days: 29
     type: stock
-    unit: index
-    description: "Euro Area M3 Money Supply"
+    unit: millions_eur
+    label: "Euro area M3 money supply"
+    description: "Euro Area M3 Money Stock (ECB)"
 
   china_m2:
-    source: fred
-    source_id: MYAGM2CNM189N
+    source: world_money
+    source_id: china_m2
     country: CN
     frequency: monthly
+    availability_lag_days: 15
     type: stock
-    unit: index
-    description: "China M2 Money Supply"
+    unit: hundred_millions_cny
+    label: "China M2 money supply"
+    description: "China M2 Money Stock (People's Bank of China via Eastmoney)"
 
   japan_m2:
-    source: fred
-    source_id: MYAGM2JPM189N
+    source: world_money
+    source_id: japan_m2
     country: JP
     frequency: monthly
+    availability_lag_days: 12
     type: stock
-    unit: index
-    description: "Japan M2 Money Supply"
+    unit: hundred_millions_jpy
+    label: "Japan M2 money supply"
+    description: "Japan M2 Money Stock, monthly average (Bank of Japan)"
+
+  pboc_total_assets:
+    source: world_money
+    source_id: pboc_assets
+    country: CN
+    frequency: monthly
+    availability_lag_days: 65  # The BIS table trails the People's Bank of China.
+    type: stock
+    unit: billions_cny
+    label: "People's Bank of China balance sheet"
+    description: "People's Bank of China Total Assets (BIS)"
+
+  # ===================
+  # US Treasury supply
+  # ===================
+  treasury_bill_share:
+    source: world_money
+    source_id: bill_share
+    country: US
+    frequency: monthly
+    availability_lag_days: 6
+    type: ratio
+    unit: percent
+    label: "Treasury bills, share of debt"
+    description: "Bills as a Share of Marketable Treasury Debt Held by the Public"
+
+  treasury_buybacks:
+    source: world_money
+    source_id: buybacks
+    country: US
+    frequency: weekly
+    availability_lag_days: 1
+    type: stock
+    unit: millions_usd
+    label: "Treasury buybacks, total so far"
+    description: "Treasury Debt Bought Back since the Program Began, Cumulative"
 
   # ===================
   # Credit Spreads & Stress
@@ -418,6 +461,61 @@ series:
     type: rate
     unit: percent
     description: "2-Year Treasury Constant Maturity Rate"
+
+  dollar_index:
+    source: fred
+    source_id: "DTWEXBGS"
+    country: US
+    frequency: daily
+    availability_lag_days: 4
+    type: index
+    unit: index
+    label: "Dollar against other currencies"
+    description: "Nominal Broad U.S. Dollar Index"
+
+  real_yield_10y:
+    source: fred
+    source_id: "DFII10"
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    label: "10-year yield after inflation"
+    description: "10-Year Treasury Inflation-Indexed Yield"
+
+  breakeven_10y:
+    source: fred
+    source_id: "T10YIE"
+    country: US
+    frequency: daily
+    availability_lag_days: 1
+    type: rate
+    unit: percent
+    label: "Expected inflation, 10 years"
+    description: "10-Year Breakeven Inflation Rate"
+
+  term_premium_10y:
+    source: fred
+    source_id: "THREEFYTP10"
+    country: US
+    frequency: daily
+    availability_lag_days: 7
+    type: rate
+    unit: percent
+    label: "Extra yield for holding long bonds"
+    description: "10-Year Term Premium (Kim and Wright)"
+
+  japan_10y:
+    source: fred
+    source_id: "IRLTLT01JPM156N"
+    country: JP
+    frequency: monthly
+    availability_lag_days: 45
+    type: rate
+    unit: percent
+    label: "Japan 10-year yield"
+    description: "Japan 10-Year Government Bond Yield"
 
   fed_target_upper:
     source: fred
@@ -748,6 +846,54 @@ series:
 
   # Crypto prices come from FRED's Coinbase series rather than Yahoo so the
   # scheduled CI pipeline depends on one keyed, stable API for them.
+  bond_volatility:
+    source: yfinance
+    source_id: "^MOVE"
+    history_start: "2003-01-01"
+    country: US
+    frequency: daily
+    availability_lag_days: 0
+    type: index
+    unit: index
+    label: "Bond volatility (MOVE)"
+    publish: false
+    description: "ICE BofA MOVE Index"
+
+  oil_price:
+    source: fred
+    source_id: "DCOILWTICO"
+    country: US
+    frequency: daily
+    availability_lag_days: 7
+    type: price
+    unit: usd
+    label: "Oil (WTI)"
+    description: "WTI Crude Oil Spot Price"
+
+  copper_price:
+    source: yfinance
+    source_id: "HG=F"
+    history_start: "2003-01-01"
+    country: US
+    frequency: daily
+    availability_lag_days: 0
+    type: price
+    unit: usd
+    label: "Copper"
+    description: "Copper Futures"
+
+  gold_futures:
+    source: yfinance
+    source_id: "GC=F"
+    history_start: "2003-01-01"
+    country: US
+    frequency: daily
+    availability_lag_days: 0
+    type: price
+    unit: usd
+    label: "Gold futures"
+    description: "Gold Futures"
+
   bitcoin_price:
     source: fred
     source_id: CBBTCUSD

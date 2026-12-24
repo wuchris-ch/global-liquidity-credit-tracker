@@ -342,6 +342,84 @@ export interface CryptoResponse {
   };
 }
 
+export interface MacroLink {
+  /** Correlation of 13-week changes since 2015. */
+  since: number;
+  t: number;
+  same: number;
+  blocks: number;
+  lasting: boolean;
+  recent: number | null;
+  recent_clear: boolean;
+}
+
+export interface MacroFactor {
+  id: string;
+  group: string;
+  label: string;
+  now: string;
+  change: string;
+  unusual: boolean;
+  links: Record<string, MacroLink | null>;
+  push: Record<string, "helps" | "hurts" | "flat" | null>;
+}
+
+export interface MacroAsset {
+  id: string;
+  name: string;
+  since: string;
+  explained: number | null;
+  lasting: number;
+  helps: number;
+  hurts: number;
+  flat: number;
+}
+
+interface MoneyTotal {
+  usd_tn: number;
+  quarter: number;
+  year: number;
+  quarter_fixed: number;
+  year_fixed: number;
+}
+
+interface AreaLevel {
+  usd_tn: number;
+  year: number | null;
+  as_of: string;
+}
+
+export interface MacroResponse {
+  computed_at: string;
+  as_of: string;
+  brief: { headline: string; sentences: string[] };
+  world: {
+    areas: { id: string; name: string; money: AreaLevel; bank: AreaLevel }[];
+    totals: { money: MoneyTotal; bank: MoneyTotal };
+    currency_share: number;
+    history: { date: string; actual: number; fixed: number }[];
+  };
+  signal: {
+    growing: boolean;
+    change_13w: number;
+    since: string;
+    as_of: string;
+    after: {
+      id: string;
+      name: string;
+      growing: { median: number; up: number };
+      shrinking: { median: number; up: number };
+    }[];
+    years: { year: number; rule: number; hold: number }[];
+    reading: string;
+    shrinking: { start: string; end: string }[];
+    history: { date: string; bitcoin: number }[];
+  } | null;
+  groups: { id: string; label: string }[];
+  assets: MacroAsset[];
+  factors: MacroFactor[];
+}
+
 export interface GLCITrustResponse {
   as_of: string | null;
   historical_mode: string;
@@ -901,6 +979,10 @@ class ApiClient {
 
   async getCrypto(): Promise<CryptoResponse> {
     return this.fetch<CryptoResponse>("/api/crypto");
+  }
+
+  async getMacro(): Promise<MacroResponse> {
+    return this.fetch<MacroResponse>("/api/macro");
   }
 
   async getGLCITrust(): Promise<GLCITrustResponse> {

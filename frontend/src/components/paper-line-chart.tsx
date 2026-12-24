@@ -33,18 +33,31 @@ interface PaperLineChartProps {
   format: (value: number) => string;
   height?: number;
   zeroLine?: boolean;
+  /** Equal steps for equal percentage moves, with a tick at each power of ten. */
+  log?: boolean;
   /** Shaded date ranges, drawn between the nearest points in the data. */
   bands?: { start: string; end: string }[];
 }
 
+function powersOfTen(data: object[], lines: PaperLine[]): number[] {
+  const values = data.flatMap((point) => lines.map((line) => Number((point as Record<string, unknown>)[line.key])));
+  const known = values.filter((value) => value > 0);
+  const ticks = [];
+  for (let tick = 10 ** Math.ceil(Math.log10(Math.min(...known))); tick <= Math.max(...known); tick *= 10) {
+    ticks.push(tick);
+  }
+  return ticks;
+}
+
 /** Plain line chart in the shared ink-on-paper style, with an inline legend. */
-export function PaperLineChart({ data, lines, format, height = 260, zeroLine, bands = [] }: PaperLineChartProps) {
+export function PaperLineChart({ data, lines, format, height = 260, zeroLine, log, bands = [] }: PaperLineChartProps) {
   const dates = (data as { date: string }[]).map((point) => point.date);
   const shaded = bands.flatMap(({ start, end }) => {
     const first = dates.find((date) => date >= start);
     const last = dates.findLast((date) => date <= end);
     return first && last && first < last ? [{ first, last }] : [];
   });
+  const ticks = log ? powersOfTen(data, lines) : undefined;
   return (
     <div>
       {lines.length > 1 && (
@@ -78,7 +91,9 @@ export function PaperLineChart({ data, lines, format, height = 260, zeroLine, ba
               tickLine={false}
               axisLine={false}
               width={58}
-              domain={["auto", "auto"]}
+              scale={log ? "log" : "auto"}
+              domain={log ? ["dataMin", "dataMax"] : ["auto", "auto"]}
+              ticks={ticks}
               tickFormatter={format}
             />
             <Tooltip

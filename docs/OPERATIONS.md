@@ -45,11 +45,12 @@ with one directory per endpoint containing `index.json`:
 
 | Page | Endpoint |
 |------|----------|
-| Today, Index | `/api/glci/index.json`, `/api/glci/latest/index.json`, `/api/glci/pillars/index.json`, `/api/glci/trust/index.json`, `/api/glci/drivers/index.json`, `/api/glci/freshness/index.json` |
+| Today, Macro (liquidity index) | `/api/glci/index.json`, `/api/glci/latest/index.json`, `/api/glci/pillars/index.json`, `/api/glci/trust/index.json`, `/api/glci/drivers/index.json`, `/api/glci/freshness/index.json` |
 | The Fed | `/api/fed/index.json` |
 | The Fed, money market charts | `/api/series/fed_net_liquidity_level/index.json` etc. |
 | Markets, what is leading | `/api/flows/index.json` |
 | Markets, what history says | `/api/backtest/track_record/index.json`, `/api/risk/index.json` |
+| Macro (full picture) | `/api/macro/index.json` |
 | Crypto | `/api/crypto/index.json` |
 | Explore | `/api/series/index.json`, `/api/series/{id}/index.json` |
 

@@ -123,6 +123,12 @@ function CoinSection({
             Correlation of 13-week changes over two years. That is about eight separate quarters, so
             these describe the recent past only.
           </p>
+          <Link
+            href={`/macro#links-${coin.name.toLowerCase()}`}
+            className="mt-3 inline-block text-sm text-primary underline-offset-4 hover:underline"
+          >
+            See how rates, the dollar and world money link to {coin.name} →
+          </Link>
         </div>
         <div className="lg:col-span-6">
           <h3 className="text-sm font-semibold tracking-tight">Has anything predicted it?</h3>

@@ -17,6 +17,11 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | [Federal Reserve](https://www.federalreserve.gov/feeds/feeds.htm) | `fed_policy.py` | none | none documented | News feeds and FOMC statements |
 | [New York Fed operations](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details) | `fed_policy.py` | none | none documented | Bill purchase plan and results |
 | [DefiLlama](https://defillama.com/docs/api) | `defillama.py` | none | free tier | Stablecoin and USDe supply, staked USDe yield, Ethena fees and revenue |
+| [ECB Data Portal](https://data.ecb.europa.eu/help/api/overview) | `world_money.py` | none | none documented | Euro area M3 |
+| [Bank of Japan time series](https://www.stat-search.boj.or.jp/index_en.html) | `world_money.py` | none | none documented | Japan M2 |
+| [Eastmoney](https://data.eastmoney.com/cjsj/hbgyl.html) | `world_money.py` | none | unofficial | China M2, as released by the People's Bank of China |
+| [BIS central bank assets](https://data.bis.org/topics/CBTA) | `world_money.py` | none | bulk file | People's Bank of China balance sheet |
+| [Treasury Fiscal Data](https://fiscaldata.treasury.gov/api-documentation/) | `world_money.py`, `money_map.py` | none | none documented | Bill share, buybacks, federal debt |
 | [ZecHub](https://github.com/ZecHub/zechub-wiki) | `zechub.py` | none | files on GitHub, MIT license | Shielded and total Zcash supply |
 | [OCC Volume Query](https://marketdata.theocc.com/volume-query) | `occ.py` | none | public batch endpoint | Cleared sector ETF options activity |
 
@@ -30,6 +35,9 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | `fed_treasury_general_account` | WDTGAL | weekly | millions USD, Wednesday level |
 | `fed_reverse_repo` | RRPONTSYD | daily | **billions** USD, converted ×1000 in the net-liquidity formula |
 | `fed_reserve_balances` | WRBWFRBL | weekly | millions USD |
+| `ecb_total_assets` | ECBASSETSW | weekly | millions EUR |
+| `boj_total_assets` | JPNASSETS | monthly | 100 million JPY; title, units, and frequency are contract-checked before use |
+| `pboc_total_assets` | BIS WS_CBTA, China | monthly | billions CNY; about two months behind |
 | `us_gdp` | GDP | quarterly | billions USD, annual rate; scales Fed purchases on the Fed page |
 | `us_money_market_funds` | MMMFFAQ027S | quarterly | millions USD |
 
@@ -37,8 +45,6 @@ The "Where is the money going?" section also reads, without storing a series:
 fund histories for SOXX, IBIT and ETHA (BlackRock product pages) and GLD (State
 Street), federal debt held by the public (Treasury Fiscal Data, Debt to the
 Penny), and company cash flow statements (Yahoo Finance, unofficial).
-| `ecb_total_assets` | ECBASSETSW | weekly | millions EUR |
-| `boj_total_assets` | JPNASSETS | monthly | 100 million JPY; title, units, and frequency are contract-checked before use |
 
 ### Funding rates & stress (FRED)
 
@@ -66,8 +72,11 @@ composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 | Series ID | Source ID | Frequency |
 |-----------|-----------|-----------|
 | `us_m2` | M2SL | monthly |
-| `eu_m3` | MYAGM3EZM196N | monthly |
-| `china_m2` / `japan_m2` | MYAGM2CNM189N / MYAGM2JPM189N | monthly |
+| `eu_m3` | ECB `BSI.M.U2.Y.V.M30.X.1.U2.2300.Z01.E` | monthly |
+| `china_m2` | People's Bank of China release, read from Eastmoney | monthly |
+| `japan_m2` | Bank of Japan `MD02` / `MAM1NAM2M2MO` | monthly |
+| `treasury_bill_share` | Treasury Monthly Statement of the Public Debt, table 1 | monthly |
+| `treasury_buybacks` | Treasury buyback operations, running total | weekly |
 | `us_bank_credit_total` | TOTBKCR | weekly |
 | `us_bank_loans_leases` | TOTLL | weekly |
 | `us_consumer_credit` | TOTALSL | monthly |
@@ -80,6 +89,18 @@ composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 `fx_eurusd` (DEXUSEU), `fx_usdjpy` (DEXJPUS), `fx_gbpusd` (DEXUSUK),
 `fx_usdcny` (DEXCHUS) — daily; `us_cpi` (CPIAUCSL), `eu_hicp`
 (CP0000EZ19M086NEST), `jp_cpi` (JPNCPIALLMINMEI) — monthly.
+
+### Macro page (FRED and Yahoo)
+
+| Series ID | Source ID | Frequency |
+|-----------|-----------|-----------|
+| `dollar_index` | DTWEXBGS | daily |
+| `real_yield_10y` / `breakeven_10y` | DFII10 / T10YIE | daily |
+| `term_premium_10y` | THREEFYTP10 | daily |
+| `japan_10y` | IRLTLT01JPM156N | monthly |
+| `oil_price` | DCOILWTICO | daily |
+| `copper_price` / `gold_futures` | HG=F / GC=F (Yahoo) | daily |
+| `bond_volatility` | ^MOVE (Yahoo) | daily; used in the page, raw series not published |
 
 ### Asset prices (risk & track-record dashboards)
 

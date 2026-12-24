@@ -457,6 +457,16 @@ ranking, and proof that fund and options context does not change the score).
 - **Repo pressure.** SOFR minus the rate the Fed pays on reserves, with its
   four-week average ranked against readings since 2021.
 - **Sentences.** Every sentence is written by rules from the data.
+- **Money printing and markets.** [`src/indicators/printing.py`](../src/indicators/printing.py)
+  lists every Fed buying and runoff phase since 2008. Returns run from the first
+  close after each announcement. The S&P 500's pace inside the large programs is
+  compared with all other days, and with 10,000 random placements of periods of
+  the same lengths. A second version leaves out the first six months of QE1 and
+  Covid QE, which both began in a crash.
+- **Is it a large program?** The last 13 weeks of holdings are checked against
+  three marks that all four large programs shared. They added at least 1% of GDP
+  a quarter, bought mostly bonds and mortgages, and ran with rates at 0.5% or
+  lower.
 
 ## 9. The Crypto page
 

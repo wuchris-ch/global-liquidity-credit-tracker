@@ -25,6 +25,7 @@ from .backtest import (
     regime_gap,
     rolling_zscore_regime,
 )
+from .printing import compute_printing
 from .risk_metrics import ASSET_CONFIG
 
 
@@ -502,6 +503,14 @@ def compute_fed_watch(
         "news": select_news([*news, *purchase_news(status)]),
         "statement": statement,
         "signals": evaluate_signals(fetcher, table),
+        "printing": compute_printing(
+            table,
+            policy,
+            *(
+                _series(fetcher, series_id)
+                for series_id in ("us_gdp", "treasury_10y", "sp500_price", "bitcoin_price")
+            ),
+        ),
         "routes": {
             "purchase_schedule": schedule_route,
             "bill_purchases": purchases_route,

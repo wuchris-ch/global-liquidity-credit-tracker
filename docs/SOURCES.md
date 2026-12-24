@@ -30,6 +30,7 @@ source mapping is [`config/series.yml`](../config/series.yml).
 | `fed_treasury_general_account` | WDTGAL | weekly | millions USD, Wednesday level |
 | `fed_reverse_repo` | RRPONTSYD | daily | **billions** USD, converted ×1000 in the net-liquidity formula |
 | `fed_reserve_balances` | WRBWFRBL | weekly | millions USD |
+| `us_gdp` | GDP | quarterly | billions USD, annual rate; scales Fed purchases on the Fed page |
 | `ecb_total_assets` | ECBASSETSW | weekly | millions EUR |
 | `boj_total_assets` | JPNASSETS | monthly | 100 million JPY; title, units, and frequency are contract-checked before use |
 

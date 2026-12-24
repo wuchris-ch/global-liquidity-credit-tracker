@@ -13,6 +13,7 @@ import { ChartSection } from "@/components/chart-section";
 import { DataLoadError } from "@/components/data-load-error";
 import { Disclosure } from "@/components/disclosure";
 import { PaperLineChart } from "@/components/paper-line-chart";
+import { PrintingSection } from "@/components/printing-section";
 import { useFedWatch } from "@/hooks/use-documents";
 import type { FedWatchResponse } from "@/lib/api";
 import {
@@ -326,6 +327,18 @@ export default function FedPage() {
       </section>
 
       <div className="rule mt-10" />
+      {data.printing ? (
+        <PrintingSection view={data.printing}>
+          <SignalTable signals={data.signals} />
+        </PrintingSection>
+      ) : (
+        <section className="mt-8">
+          <h2 className="text-sm font-semibold tracking-tight">Has Fed liquidity predicted returns?</h2>
+          <SignalTable signals={data.signals} />
+        </section>
+      )}
+
+      <div className="rule mt-10" />
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <section className="lg:col-span-6">
           <h2 className="text-sm font-semibold tracking-tight">Latest from the Fed</h2>
@@ -390,11 +403,6 @@ export default function FedPage() {
         </ChartSection>
       </div>
 
-      <div className="rule mt-10" />
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold tracking-tight">Has Fed liquidity predicted returns?</h2>
-        <SignalTable signals={data.signals} />
-      </section>
     </div>
   );
 }

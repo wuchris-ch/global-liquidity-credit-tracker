@@ -212,6 +212,52 @@ export interface FedWatchResponse {
     unchanged: number;
   } | null;
   signals: SignalTests;
+  /** Missing from data published before this section existed. */
+  printing?: PrintingView;
+}
+
+interface ProgramReturns {
+  since: string;
+  programs: number;
+  sp500_year: number;
+  other_sp500_year: number;
+  chance_share: number;
+}
+
+export interface PrintingView {
+  brief: { headline: string; answer: string; sentences: string[] };
+  programs: {
+    id: string;
+    name: string;
+    kind: "large" | "small" | "shrink";
+    start: string;
+    end: string | null;
+    securities_bn: number;
+    gdp_pct: number;
+    gdp_pct_quarter: number;
+    bought: string | null;
+    sp500: number;
+    sp500_year: number | null;
+    bitcoin: number | null;
+    ten_year_start: number;
+    ten_year_end: number;
+  }[];
+  large: ProgramReturns;
+  large_after_rebounds: ProgramReturns;
+  check: {
+    as_of: string;
+    gdp_pct_quarter: number;
+    items: { id: string; label: string; large: string; now: string; match: boolean }[];
+    matches: number;
+  };
+  link: {
+    split: string;
+    levels_before: number;
+    levels_after: number;
+    same_quarter: number;
+    next_quarter: number;
+  };
+  history: { date: string; fed: number; sp500: number }[];
 }
 
 export interface SignalTests {

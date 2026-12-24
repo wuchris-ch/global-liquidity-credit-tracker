@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T11:32:52.596045+00:00",
+  "computed_at": "2026-12-24T18:36:07.804256+00:00",
   "trend": [
     {
       "id": "bitcoin_price",
@@ -1835,10 +1835,10 @@
   ],
   "stablecoins": {
     "date": "2026-12-24",
-    "billions": 278.2,
-    "change_4w": -0.0112,
-    "change_13w": -0.076,
-    "from_peak": -0.1091,
+    "billions": 278.24,
+    "change_4w": -0.011,
+    "change_13w": -0.0759,
+    "from_peak": -0.1089,
     "peak_billions": 312.26,
     "peak_date": "2026-05-17",
     "data": [
@@ -2884,7 +2884,7 @@
       },
       {
         "date": "2026-12-24",
-        "value": 278.201
+        "value": 278.244
       }
     ]
   },
@@ -3105,13 +3105,13 @@
   },
   "zcash": {
     "shielded": {
-      "date": "2026-12-23",
-      "coins": 4907728,
+      "date": "2026-12-24",
+      "coins": 4907509,
       "share": 0.2868,
-      "share_year_ago": 0.306,
-      "change_4w": 0.0058,
-      "change_13w": -0.0014,
-      "change_52w": -0.0257,
+      "share_year_ago": 0.3061,
+      "change_4w": 0.0051,
+      "change_13w": -0.0003,
+      "change_52w": -0.0262,
       "peak_coins": 5188006,
       "peak_date": "2026-05-12",
       "data": [
@@ -4156,7 +4156,7 @@
           "value": 28.74
         },
         {
-          "date": "2026-12-23",
+          "date": "2026-12-24",
           "value": 28.68
         }
       ]

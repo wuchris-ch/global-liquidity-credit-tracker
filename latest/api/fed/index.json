@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-24T11:32:39.293465+00:00",
+  "computed_at": "2026-12-24T18:35:57.275376+00:00",
   "as_of": "2026-12-16",
   "brief": {
     "headline": "The Fed is raising rates while adding $10 billion a month in new money.",
@@ -2483,16 +2483,12 @@
     ]
   },
   "repo": {
-    "date": "2026-12-22",
-    "spread_bp": 2.0,
+    "date": "2026-12-23",
+    "spread_bp": 4.0,
     "average_4w_bp": 3.6,
     "average_percentile": 96,
     "since": "2021-07-29",
     "data": [
-      {
-        "date": "2024-11-20",
-        "value": -9.0
-      },
       {
         "date": "2024-11-21",
         "value": -8.0
@@ -4568,6 +4564,10 @@
       {
         "date": "2026-12-22",
         "value": 2.0
+      },
+      {
+        "date": "2026-12-23",
+        "value": 4.0
       }
     ]
   },

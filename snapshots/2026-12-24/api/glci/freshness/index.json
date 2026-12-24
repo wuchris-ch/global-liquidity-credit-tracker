@@ -153,10 +153,10 @@
     "series_id": "vix",
     "label": "Stock volatility (VIX)",
     "pillar": "stress",
-    "last_date": "2026-12-22",
-    "days_old": 2,
+    "last_date": "2026-12-23",
+    "days_old": 1,
     "is_stale": false,
-    "next_due": "2026-12-23",
+    "next_due": "2026-12-24",
     "route": "live"
   }
 ]

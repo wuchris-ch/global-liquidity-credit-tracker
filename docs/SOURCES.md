@@ -114,6 +114,8 @@ composite uses HY OAS (weight 1.0) and IG OAS (weight 0.5); its API ID remains
 | `ethereum_price` | FRED | CBETHUSD |
 | `zcash_price` | Yahoo | ZEC-USD |
 | `ena_price` | Yahoo | ENA-USD |
+| `monero_price` / `dash_price` | Yahoo | XMR-USD, DASH-USD |
+| `aave_price` / `lido_price` | Yahoo | AAVE-USD, LDO-USD |
 | `long_bond_price` | Yahoo | TLT |
 
 ### Sector rotation and market-flow evidence

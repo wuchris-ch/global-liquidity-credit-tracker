@@ -26,7 +26,8 @@ GROUPS = {
         "gold_price", "silver_price",
     ),
     "Crypto": (
-        "bitcoin_price", "ethereum_price", "zcash_price", "ena_price", "stablecoin_supply",
+        "bitcoin_price", "ethereum_price", "zcash_price", "ena_price", "monero_price",
+        "dash_price", "aave_price", "lido_price", "stablecoin_supply",
         "usde_supply", "susde_yield", "zcash_shielded_supply",
     ),
 }

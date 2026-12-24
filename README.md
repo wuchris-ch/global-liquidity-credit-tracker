@@ -17,7 +17,7 @@ The frontend combines a daily research note with an economic release laboratory:
 - [The Fed](https://global-liquidity-credit-tracker.vercel.app/fed), rates, reserve management purchases, where net liquidity came from, news, and what changed in the policy statement, with [money market charts](https://global-liquidity-credit-tracker.vercel.app/plumbing)
 - [Macro](https://global-liquidity-credit-tracker.vercel.app/macro), money and central banks in the US, China, Europe and Japan, and 28 things from reverse repo to the yen with what each is doing to Bitcoin, Ether, Zcash, Ethena, stocks and gold, plus [the liquidity index](https://global-liquidity-credit-tracker.vercel.app/glci)
 - [Markets](https://global-liquidity-credit-tracker.vercel.app/flows), every asset ranked against its own history, sector rotation, and [what history says](https://global-liquidity-credit-tracker.vercel.app/playbook) about returns after loose and tight money
-- [Crypto](https://global-liquidity-credit-tracker.vercel.app/crypto), Zcash and Ethena against Bitcoin, dollar liquidity and their own on-chain data
+- [Crypto](https://global-liquidity-credit-tracker.vercel.app/crypto), a trend check for Bitcoin, Ether, Zcash and Ethena, what moves each coin, the distance to ENA buybacks, on-chain data, and the ideas that were tested and dropped
 - [Explore](https://global-liquidity-credit-tracker.vercel.app/explorer), compare any series as growth, actual values, yearly change or distance from normal, with shareable links and CSV
 - [Research](https://global-liquidity-credit-tracker.vercel.app/research/lab), follow releases, study revisions, save typed comparisons and independently replay their source evidence
 

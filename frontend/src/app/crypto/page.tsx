@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChartSection } from "@/components/chart-section";
+import { Buybacks, DroppedIdeas, MoveShares, TrendCheck } from "@/components/coin-drivers";
 import { DataLoadError } from "@/components/data-load-error";
 import { PaperLineChart } from "@/components/paper-line-chart";
 import { useBacktestData } from "@/hooks/use-backtest-data";
@@ -16,6 +17,7 @@ import {
   percent,
   shieldedSentence,
   stablecoinSentence,
+  trendHeadline,
 } from "@/lib/insights";
 import { signed } from "@/lib/brief";
 
@@ -25,22 +27,8 @@ const RETURNS = [
   { key: "13", label: "13 weeks" },
   { key: "52", label: "1 year" },
 ];
-const LINKS = [
-  { key: "net_liquidity", label: "Fed net liquidity" },
-  { key: "stablecoins", label: "Stablecoin supply" },
-  { key: "glci", label: "The liquidity index" },
-  { key: "shielded", label: "Shielded Zcash" },
-] as const;
-
 function price(value: number): string {
   return `$${value.toLocaleString("en-US", { maximumFractionDigits: value < 1 ? 4 : 2 })}`;
-}
-
-function strength(value: number): string {
-  const size = Math.abs(value);
-  if (size < 0.2) return "no clear link";
-  const word = size < 0.5 ? "weak" : size < 0.7 ? "moderate" : "strong";
-  return `${word}, ${value > 0 ? "same direction" : "opposite direction"}`;
 }
 
 interface TestRow extends RegimeGap {
@@ -100,29 +88,7 @@ function CoinSection({
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h3 className="text-sm font-semibold tracking-tight">What it has moved with</h3>
-          <table className="mt-3 w-full border-collapse text-sm">
-            <tbody>
-              {LINKS.filter(({ key }) => key !== "shielded" || coin.id === "zcash_price").map(({ key, label }) => {
-                const link = coin.correlation_13w[key];
-                return (
-                  <tr key={key} className="border-b border-border">
-                    <td className="py-2.5 pr-4">{label}</td>
-                    <td className="py-2.5 text-right font-mono tabular-nums">
-                      {link ? signed(link.value) : "–"}
-                    </td>
-                    <td className="py-2.5 pl-4 text-right text-muted-foreground">
-                      {link ? strength(link.value) : "too little data"}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <p className="mt-3 font-mono text-[0.6875rem] text-muted-foreground/80">
-            Correlation of 13-week changes over two years. That is about eight separate quarters, so
-            these describe the recent past only.
-          </p>
+          <MoveShares coin={coin} />
           <Link
             href={`/macro#links-${coin.name.toLowerCase()}`}
             className="mt-3 inline-block text-sm text-primary underline-offset-4 hover:underline"
@@ -211,12 +177,14 @@ export default function CryptoPage() {
     return index?.gap != null ? [{ ...index, signal: "The liquidity index" }, ...rows] : rows;
   };
   const supplyMove = data.stablecoins.change_13w;
-  const headline =
+  const supplyHeadline =
     Math.abs(supplyMove) < 0.01
       ? "Crypto's dollar supply is standing still."
       : supplyMove > 0
         ? "Dollars are flowing into crypto."
         : "Dollars are leaving crypto.";
+
+  const headline = trendHeadline(data.trend) ?? supplyHeadline;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
@@ -228,9 +196,16 @@ export default function CryptoPage() {
           {headline}
         </h1>
         <p className="mt-5 max-w-[70ch] font-serif text-lg leading-relaxed text-muted-foreground">
-          {stablecoinSentence(data.stablecoins, false)} {fed.data?.brief.headline}
+          {stablecoinSentence(data.stablecoins)}
         </p>
       </section>
+
+      {data.trend && data.trend.length > 0 && (
+        <>
+          <div className="rule mt-10" />
+          <TrendCheck rows={data.trend} />
+        </>
+      )}
 
       {data.assets.map((coin) => (
         <div key={coin.id}>
@@ -286,6 +261,7 @@ export default function CryptoPage() {
               </ChartSection>
             </div>
           )}
+          {coin.id === "ena_price" && data.ethena.buybacks && <Buybacks path={data.ethena.buybacks} />}
           </CoinSection>
         </div>
       ))}
@@ -303,6 +279,10 @@ export default function CryptoPage() {
           format={(value) => `$${Math.round(value)}B`}
         />
       </ChartSection>
+
+      <div className="mt-12">
+        <DroppedIdeas />
+      </div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import type {
 } from "@/lib/api";
 import { formatShortDate } from "@/lib/data-status";
 import { rankedByFlow } from "@/lib/flows-brief";
-import { driverAnswer, driversSentence, percent, stablecoinSentence } from "@/lib/insights";
+import { driverAnswer, driversSentence, percent, stablecoinSentence, trendHeadline } from "@/lib/insights";
 
 interface AtAGlanceProps {
   drivers?: DriversResponse;
@@ -99,7 +99,9 @@ function answers({ drivers, fed, flows, crypto, macro, backtest }: AtAGlanceProp
     rows.push({
       question: "What about crypto?",
       answer: `${moves.join(" and ")} this week.`,
-      detail: [stablecoinSentence(crypto.stablecoins), flows?.money?.brief.short].filter(Boolean).join(" "),
+      detail: [trendHeadline(crypto.trend), stablecoinSentence(crypto.stablecoins), flows?.money?.brief.short]
+        .filter(Boolean)
+        .join(" "),
       href: "/crypto",
       link: "See Zcash and Ethena",
     });

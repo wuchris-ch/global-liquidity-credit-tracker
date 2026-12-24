@@ -503,6 +503,27 @@ ranking, and proof that fund and options context does not change the score).
   30-day protocol fees, and the part Ethena keeps.
 - **Ethena is not tested** until it has 260 weeks of prices.
 
+**What drives a coin** ([`src/indicators/coin_drivers.py`](../src/indicators/coin_drivers.py)).
+
+- **Trend check.** A coin is up when its last full daily close is above the close
+  28 days earlier. The record holds the coin while it is up and cash otherwise,
+  trades at the next day's close and pays 0.13% a trade. A separate live record
+  starts on December 24, 2026, the day the rule was published.
+- **What moves it.** Adjusted R² of weekly log returns over 104 weeks, adding
+  Bitcoin, Ether, similar coins (Monero and Dash, or Aave and Lido), then the
+  dollar, oil, the 10-year real yield, breakeven inflation and the Baa spread.
+  Each layer gets what it adds to the ones before. The rest is the coin's own.
+- **ENA buybacks.** The steps come from the
+  [September 2026 governance vote](https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857).
+  Growth in USDe over the next 28 days is grouped by the 7-day average staked USDe
+  yield less the 3-month bill rate. In separate 28-day blocks the two have a
+  correlation of 0.53 (34 blocks).
+- **Dropped ideas.** Scores are fixed results of tests run on December 24, 2026
+  on Binance perpetual futures, including delisted ones, after fees, slippage and
+  funding. They are stored in `frontend/src/lib/driver-study.json`.
+
+Tests: `tests/test_coin_drivers.py`.
+
 ## 10. The Macro page
 
 **Code:** [`src/indicators/macro_picture.py`](../src/indicators/macro_picture.py),

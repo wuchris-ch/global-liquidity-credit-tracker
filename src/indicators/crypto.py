@@ -11,12 +11,23 @@ import pandas as pd
 from ..config import CURATED_DATA_PATH
 from ..etl.fetcher import DataFetcher
 from ..parquet import read_frame
+from .coin_drivers import buyback_path, move_shares, trend_check
 from .fed_watch import _series, balance_sheet, describe_tests, signal_tests
 
 
 FOCUS = {
     "zcash_price": {"name": "Zcash", "symbol": "ZEC"},
     "ena_price": {"name": "Ethena", "symbol": "ENA"},
+}
+TREND_COINS = {"bitcoin_price": "Bitcoin", "ethereum_price": "Ether", "zcash_price": "Zcash", "ena_price": "Ethena"}
+# Coins that do a similar job, and so tend to share news.
+PEERS = {
+    "zcash_price": ("Monero and Dash", ("monero_price", "dash_price")),
+    "ena_price": ("Aave and Lido", ("aave_price", "lido_price")),
+}
+MACRO_INPUTS = {
+    "dollar_index": True, "oil_price": True, "real_yield_10y": False, "breakeven_10y": False,
+    "corporate_baa_spread": False,
 }
 RETURN_WEEKS = (1, 4, 13, 52)
 BETA_WEEKS = 52
@@ -216,6 +227,43 @@ def evaluate_crypto_signals(
     return describe_tests(signals, SIGNAL_LABELS, rows)
 
 
+def _weekly_moves(fetcher: DataFetcher, inputs: dict[str, bool]) -> pd.DataFrame:
+    """Weekly changes, in logs for prices and in points for yields."""
+    columns = {}
+    for series_id, relative in inputs.items():
+        weekly = _completed(_series(fetcher, series_id))
+        columns[series_id] = (np.log(weekly) if relative else weekly).diff()
+    return pd.DataFrame(columns).ffill(limit=1)
+
+
+def share_of_moves(fetcher: DataFetcher, series_id: str) -> dict | None:
+    """Whose moves a coin shares: Bitcoin, Ether, similar coins, then the economy."""
+    try:
+        peer_label, peers = PEERS[series_id]
+        similar = _weekly_moves(fetcher, dict.fromkeys(peers, True)).mean(axis=1).to_frame("similar")
+        layers = [
+            ("Bitcoin", _weekly_moves(fetcher, {"bitcoin_price": True})),
+            ("Ether", _weekly_moves(fetcher, {"ethereum_price": True})),
+            (peer_label, similar),
+            ("Rates, dollar, credit and oil", _weekly_moves(fetcher, MACRO_INPUTS)),
+        ]
+        return move_shares(_weekly_moves(fetcher, {series_id: True})[series_id], layers)
+    except Exception as exc:
+        print(f"  Crypto page: share of moves for {series_id} unavailable ({exc})")
+        return None
+
+
+def trend_table(fetcher: DataFetcher) -> list[dict]:
+    today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    rows = []
+    for series_id, name in TREND_COINS.items():
+        prices = _optional(fetcher, series_id)
+        check = trend_check(prices, today) if prices is not None else None
+        if check is not None:
+            rows.append({"id": series_id, "name": name, **check})
+    return rows
+
+
 def compute_crypto(
     save: bool = False,
     fetcher: DataFetcher | None = None,
@@ -253,6 +301,7 @@ def compute_crypto(
                     stablecoins,
                     shielded if series_id == "zcash_price" else None,
                 ),
+                "moves": share_of_moves(fetcher, series_id),
             }
         )
 
@@ -260,6 +309,7 @@ def compute_crypto(
     recent_yield = float(staking_yield.iloc[-30:].mean())
     payload = {
         "computed_at": datetime.now(timezone.utc).isoformat(),
+        "trend": trend_table(fetcher),
         "assets": assets,
         "stablecoins": describe_supply(stablecoins),
         "signals": evaluate_crypto_signals(fetcher, stablecoins, shielded),
@@ -270,6 +320,7 @@ def compute_crypto(
         },
         "ethena": {
             "usde": describe_supply(usde),
+            "buybacks": buyback_path(usde, staking_yield, bill_rate),
             "yield_30d": round(recent_yield, 2),
             "bill_rate": round(float(bill_rate.iloc[-1]), 2),
             "yield_over_bills": round(recent_yield - float(bill_rate.iloc[-1]), 2),

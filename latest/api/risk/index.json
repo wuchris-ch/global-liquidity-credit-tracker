@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-25T05:31:42.220354",
+  "computed_at": "2026-12-25T18:40:01.614533",
   "current_regime": "loose",
   "assets": [
     {
@@ -14824,7 +14824,7 @@
         },
         {
           "date": "2006-02-24",
-          "value": 0.374
+          "value": 0.375
         },
         {
           "date": "2006-03-03",
@@ -15276,7 +15276,7 @@
         },
         {
           "date": "2008-04-25",
-          "value": -0.74
+          "value": -0.741
         },
         {
           "date": "2008-05-02",
@@ -19718,7 +19718,7 @@
         },
         {
           "date": "2003-11-28",
-          "value": 1.618
+          "value": 1.617
         },
         {
           "date": "2003-12-05",
@@ -21614,7 +21614,7 @@
         },
         {
           "date": "2012-12-28",
-          "value": 0.802
+          "value": 0.803
         },
         {
           "date": "2013-01-04",
@@ -24482,7 +24482,7 @@
         },
         {
           "date": "2026-09-25",
-          "value": 0.771
+          "value": 0.772
         },
         {
           "date": "2026-10-02",
@@ -33099,18 +33099,18 @@
       "name": "Bitcoin",
       "category": "Crypto",
       "current_sharpe": 0.91,
-      "annualized_return": 61.87,
-      "annualized_volatility": 65.94,
+      "annualized_return": 62.24,
+      "annualized_volatility": 65.95,
       "max_drawdown": -83.4,
       "sharpe_by_regime": {
         "tight": 0.14,
         "neutral": 0.68,
-        "loose": 1.89
+        "loose": 1.91
       },
       "return_by_regime": {
         "tight": 12.62,
         "neutral": 50.78,
-        "loose": 112.03
+        "loose": 113.04
       },
       "correlation_with_glci": 0.07,
       "rolling_sharpe": [
@@ -35423,8 +35423,8 @@
           "value": -1.11
         },
         {
-          "date": "2026-12-23",
-          "value": -1.081
+          "date": "2026-12-24",
+          "value": -0.987
         }
       ]
     },
@@ -37458,19 +37458,19 @@
       "id": "zcash_price",
       "name": "Zcash",
       "category": "Crypto",
-      "current_sharpe": 0.63,
-      "annualized_return": 74.81,
-      "annualized_volatility": 113.78,
+      "current_sharpe": 0.65,
+      "annualized_return": 76.25,
+      "annualized_volatility": 113.85,
       "max_drawdown": -97.92,
       "sharpe_by_regime": {
         "tight": -0.75,
         "neutral": 1.2,
-        "loose": 1.35
+        "loose": 1.39
       },
       "return_by_regime": {
         "tight": -69.33,
         "neutral": 152.21,
-        "loose": 163.62
+        "loose": 168.79
       },
       "correlation_with_glci": 0.088,
       "rolling_sharpe": [
@@ -39171,8 +39171,8 @@
           "value": 1.03
         },
         {
-          "date": "2026-12-23",
-          "value": 1.019
+          "date": "2026-12-24",
+          "value": 1.059
         }
       ]
     },
@@ -39180,19 +39180,19 @@
       "id": "ena_price",
       "name": "Ethena",
       "category": "Crypto",
-      "current_sharpe": 0.11,
-      "annualized_return": 19.05,
-      "annualized_volatility": 133.37,
+      "current_sharpe": 0.12,
+      "annualized_return": 20.55,
+      "annualized_volatility": 133.33,
       "max_drawdown": -95.14,
       "sharpe_by_regime": {
         "tight": null,
         "neutral": -0.94,
-        "loose": 1.17
+        "loose": 1.19
       },
       "return_by_regime": {
         "tight": null,
         "neutral": -115.2,
-        "loose": 165.39
+        "loose": 168.18
       },
       "correlation_with_glci": 0.197,
       "rolling_sharpe": [
@@ -39557,8 +39557,8 @@
           "value": 0.069
         },
         {
-          "date": "2026-12-23",
-          "value": 0.103
+          "date": "2026-12-24",
+          "value": 0.135
         }
       ]
     },
@@ -40516,7 +40516,7 @@
         },
         {
           "date": "2008-01-18",
-          "value": 0.894
+          "value": 0.895
         },
         {
           "date": "2008-01-25",
@@ -42564,7 +42564,7 @@
         },
         {
           "date": "2017-11-10",
-          "value": 0.334
+          "value": 0.335
         },
         {
           "date": "2017-11-17",
@@ -44526,7 +44526,7 @@
       [
         0.14,
         0.68,
-        1.89
+        1.91
       ],
       [
         -0.28,
@@ -44536,12 +44536,12 @@
       [
         -0.75,
         1.2,
-        1.35
+        1.39
       ],
       [
         null,
         -0.94,
-        1.17
+        1.19
       ],
       [
         -0.37,
@@ -44583,7 +44583,7 @@
       [
         12.62,
         50.78,
-        112.03
+        113.04
       ],
       [
         -21.91,
@@ -44593,12 +44593,12 @@
       [
         -69.33,
         152.21,
-        163.62
+        168.79
       ],
       [
         null,
         -115.2,
-        165.39
+        168.18
       ],
       [
         -3.5,

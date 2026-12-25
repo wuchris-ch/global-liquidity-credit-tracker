@@ -3,7 +3,7 @@
   "name": "Small caps (IWM)",
   "category": "Small Cap Equities",
   "current_sharpe": 0.37,
-  "annualized_return": 10.8,
+  "annualized_return": 10.81,
   "annualized_volatility": 23.81,
   "max_drawdown": -58.64,
   "sharpe_by_regime": {
@@ -14,7 +14,7 @@
   "return_by_regime": {
     "tight": 11.97,
     "neutral": 10.35,
-    "loose": 8.85
+    "loose": 8.91
   },
   "correlation_with_glci": 0.199,
   "rolling_sharpe": [
@@ -2436,7 +2436,7 @@
     },
     {
       "date": "2012-12-28",
-      "value": 0.803
+      "value": 0.802
     },
     {
       "date": "2013-01-04",
@@ -5304,7 +5304,7 @@
     },
     {
       "date": "2026-09-25",
-      "value": 0.772
+      "value": 0.771
     },
     {
       "date": "2026-10-02",
@@ -5355,8 +5355,8 @@
       "value": 0.346
     },
     {
-      "date": "2026-12-23",
-      "value": 0.213
+      "date": "2026-12-24",
+      "value": 0.269
     }
   ]
 }

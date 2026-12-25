@@ -3,18 +3,18 @@
   "name": "Nasdaq 100",
   "category": "Large Cap Equities",
   "current_sharpe": 0.51,
-  "annualized_return": 16.5,
+  "annualized_return": 16.51,
   "annualized_volatility": 26.16,
   "max_drawdown": -82.9,
   "sharpe_by_regime": {
     "tight": 0.72,
     "neutral": 0.8,
-    "loose": 0.41
+    "loose": 0.42
   },
   "return_by_regime": {
     "tight": 19.89,
     "neutral": 17.06,
-    "loose": 11.23
+    "loose": 11.3
   },
   "correlation_with_glci": 0.217,
   "rolling_sharpe": [
@@ -8363,7 +8363,7 @@
       "value": 0.461
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "value": 0.332
     }
   ]

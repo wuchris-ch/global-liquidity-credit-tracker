@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-30T05:49:20.448288+00:00",
+  "computed_at": "2026-12-30T19:19:25.833918+00:00",
   "as_of": "2026-12-25",
   "brief": {
     "headline": "Over 13 weeks, world money shrank in dollar terms and most lasting macro links turned against Bitcoin.",
@@ -45,7 +45,7 @@
         "money": {
           "usd_tn": 19.03,
           "year": 0.0347,
-          "as_of": "2026-10-01"
+          "as_of": "2026-11-01"
         },
         "bank": {
           "usd_tn": 6.37,
@@ -3013,12 +3013,12 @@
       },
       {
         "date": "2026-03-20",
-        "actual": 9.64,
+        "actual": 9.65,
         "fixed": 6.26
       },
       {
         "date": "2026-03-27",
-        "actual": 9.49,
+        "actual": 9.5,
         "fixed": 6.26
       },
       {
@@ -5974,7 +5974,7 @@
       "id": "ether",
       "name": "Ether",
       "since": "2016-05-20",
-      "explained": 0.07,
+      "explained": 0.071,
       "lasting": 6,
       "helps": 0,
       "hurts": 3,
@@ -5994,7 +5994,7 @@
       "id": "ethena",
       "name": "Ethena",
       "since": "2024-04-05",
-      "explained": 0.108,
+      "explained": 0.11,
       "lasting": 0,
       "helps": 0,
       "hurts": 0,
@@ -6184,7 +6184,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.35,
+          "recent": -0.36,
           "recent_clear": false
         },
         "nasdaq": {
@@ -8162,8 +8162,8 @@
       "id": "conditions",
       "group": "stress",
       "label": "Chicago Fed conditions index",
-      "now": "\u22120.44",
-      "change": "+0.07",
+      "now": "\u22120.46",
+      "change": "+0.05",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8172,7 +8172,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.42,
+          "recent": -0.41,
           "recent_clear": false
         },
         "ether": {
@@ -8181,7 +8181,7 @@
           "same": 5,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.6,
+          "recent": -0.59,
           "recent_clear": false
         },
         "zcash": {
@@ -8190,7 +8190,7 @@
           "same": 4,
           "blocks": 5,
           "lasting": true,
-          "recent": -0.09,
+          "recent": -0.08,
           "recent_clear": false
         },
         "ethena": {
@@ -8199,7 +8199,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.38,
+          "recent": -0.37,
           "recent_clear": false
         },
         "sp500": {
@@ -8213,7 +8213,7 @@
         },
         "nasdaq": {
           "since": -0.59,
-          "t": -4.2,
+          "t": -4.3,
           "same": 5,
           "blocks": 6,
           "lasting": true,
@@ -8235,7 +8235,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.07,
+          "recent": -0.06,
           "recent_clear": false
         }
       },
@@ -8254,8 +8254,8 @@
       "id": "oil",
       "group": "economy",
       "label": "Oil",
-      "now": "$87",
-      "change": "+1.7%",
+      "now": "$83",
+      "change": "\u22122.4%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8273,7 +8273,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.11,
+          "recent": 0.12,
           "recent_clear": false
         },
         "zcash": {
@@ -8318,7 +8318,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.08,
+          "recent": 0.09,
           "recent_clear": false
         },
         "gold": {
@@ -8327,7 +8327,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.06,
+          "recent": -0.05,
           "recent_clear": false
         }
       },

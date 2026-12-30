@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-30T05:50:21.030741",
+  "computed_at": "2026-12-30T19:20:36.019086",
   "as_of": "2026-12-25",
   "flow_window_weeks": 13,
   "flow_history_weeks": 156,
@@ -44,7 +44,7 @@
         },
         {
           "date": "2026-02-20",
-          "value": 413.7789
+          "value": 413.779
         },
         {
           "date": "2026-02-27",
@@ -52,7 +52,7 @@
         },
         {
           "date": "2026-03-06",
-          "value": 379.4128
+          "value": 379.4129
         },
         {
           "date": "2026-03-13",
@@ -60,7 +60,7 @@
         },
         {
           "date": "2026-03-20",
-          "value": 383.5803
+          "value": 383.5802
         },
         {
           "date": "2026-03-27",
@@ -104,7 +104,7 @@
         },
         {
           "date": "2026-06-05",
-          "value": 567.9727
+          "value": 567.9728
         },
         {
           "date": "2026-06-12",
@@ -144,7 +144,7 @@
         },
         {
           "date": "2026-08-14",
-          "value": 586.0482
+          "value": 586.0481
         },
         {
           "date": "2026-08-21",
@@ -172,7 +172,7 @@
         },
         {
           "date": "2026-10-02",
-          "value": 628.6992
+          "value": 628.6991
         },
         {
           "date": "2026-10-09",
@@ -180,7 +180,7 @@
         },
         {
           "date": "2026-10-16",
-          "value": 538.1629
+          "value": 538.1628
         },
         {
           "date": "2026-10-23",
@@ -192,11 +192,11 @@
         },
         {
           "date": "2026-11-06",
-          "value": 462.5615
+          "value": 462.5614
         },
         {
           "date": "2026-11-13",
-          "value": 485.2827
+          "value": 485.2828
         },
         {
           "date": "2026-11-20",
@@ -1574,7 +1574,7 @@
         },
         {
           "date": "2026-01-09",
-          "value": 257.4325
+          "value": 257.4324
         },
         {
           "date": "2026-01-16",
@@ -1634,7 +1634,7 @@
         },
         {
           "date": "2026-04-24",
-          "value": 274.1628
+          "value": 274.1627
         },
         {
           "date": "2026-05-01",
@@ -1650,7 +1650,7 @@
         },
         {
           "date": "2026-05-22",
-          "value": 282.5566
+          "value": 282.5565
         },
         {
           "date": "2026-05-29",
@@ -1674,7 +1674,7 @@
         },
         {
           "date": "2026-07-03",
-          "value": 295.6058
+          "value": 295.6059
         },
         {
           "date": "2026-07-10",
@@ -2014,7 +2014,7 @@
       "spark": [
         {
           "date": "2026-01-02",
-          "value": 83.0727
+          "value": 83.0728
         },
         {
           "date": "2026-01-09",
@@ -2086,7 +2086,7 @@
         },
         {
           "date": "2026-05-08",
-          "value": 83.3919
+          "value": 83.392
         },
         {
           "date": "2026-05-15",
@@ -2098,7 +2098,7 @@
         },
         {
           "date": "2026-05-29",
-          "value": 83.082
+          "value": 83.0819
         },
         {
           "date": "2026-06-05",
@@ -2178,7 +2178,7 @@
         },
         {
           "date": "2026-10-16",
-          "value": 79.0754
+          "value": 79.0755
         },
         {
           "date": "2026-10-23",
@@ -2551,7 +2551,7 @@
       },
       {
         "date": "2025-07-11",
-        "value": 153.04
+        "value": 153.05
       },
       {
         "date": "2025-07-18",
@@ -2862,13 +2862,13 @@
   "schema_version": "2.0",
   "sector_rotation": {
     "schema_version": "1.0",
-    "computed_at": "2026-12-30T05:51:51.896548Z",
+    "computed_at": "2026-12-30T19:20:51.484498Z",
     "status": "complete",
     "signal_status": "descriptive_not_backtested",
     "universe": "select_sector_spdr_11",
     "benchmark": "SPY",
     "price_as_of": "2026-12-29",
-    "fund_flow_as_of": "2026-12-28",
+    "fund_flow_as_of": "2026-12-29",
     "options_as_of": "2026-12-24",
     "price_basis": "yahoo_adjusted_close",
     "coverage": {
@@ -2935,8 +2935,8 @@
       ],
       "strongest_inflows": [
         "real_estate",
-        "consumer_discretionary",
-        "technology"
+        "communication_services",
+        "consumer_discretionary"
       ],
       "most_active_options": [
         "industrials",
@@ -2954,21 +2954,21 @@
         "return_126d": 0.18509,
         "excess_21d": 0.01562,
         "excess_63d": 0.065819,
-        "excess_126d": 0.193516,
+        "excess_126d": 0.193515,
         "relative_strength": 0.129667,
         "acceleration": -0.00632,
         "absolute_trend": 0.969435,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 38930202885.93,
-          "flow_1d_usd": -18695519.1,
-          "flow_5d_usd": 275062747.15,
-          "flow_20d_usd": -214519812.05,
-          "flow_5d_pct_aum": 0.007381,
-          "flow_20d_pct_aum": -0.005531,
-          "flow_20d_z": 0.022,
+          "as_of": "2026-12-29",
+          "aum_usd": 39456269231.76,
+          "flow_1d_usd": 25248037.2,
+          "flow_5d_usd": 403240012.85,
+          "flow_20d_usd": -232816888.35,
+          "flow_5d_pct_aum": 0.010767,
+          "flow_20d_pct_aum": -0.00594,
+          "flow_20d_z": -0.001,
           "history_observations": 252,
           "split_adjustments": 1
         },
@@ -3012,14 +3012,14 @@
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 47353905885.79,
-          "flow_1d_usd": 0.0,
-          "flow_5d_usd": 780248579.45,
-          "flow_20d_usd": 443161933.3,
-          "flow_5d_pct_aum": 0.017071,
-          "flow_20d_pct_aum": 0.009315,
-          "flow_20d_z": 0.723,
+          "as_of": "2026-12-29",
+          "aum_usd": 47214379477.08,
+          "flow_1d_usd": -227109848.75,
+          "flow_5d_usd": 588755606.1,
+          "flow_20d_usd": 271061123.75,
+          "flow_5d_pct_aum": 0.012886,
+          "flow_20d_pct_aum": 0.005724,
+          "flow_20d_z": 0.483,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3064,14 +3064,14 @@
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 15614306190.55,
-          "flow_1d_usd": -17852898.2,
-          "flow_5d_usd": 439469878.25,
-          "flow_20d_usd": -161874701.4,
-          "flow_5d_pct_aum": 0.029024,
-          "flow_20d_pct_aum": -0.009893,
-          "flow_20d_z": -0.27,
+          "as_of": "2026-12-29",
+          "aum_usd": 15519980844.55,
+          "flow_1d_usd": -84749258.7,
+          "flow_5d_usd": 507490915.55,
+          "flow_20d_usd": -201012080.1,
+          "flow_5d_pct_aum": 0.034568,
+          "flow_20d_pct_aum": -0.012511,
+          "flow_20d_z": -0.347,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3108,21 +3108,21 @@
         "return_126d": 0.086252,
         "excess_21d": 0.065589,
         "excess_63d": 0.077227,
-        "excess_126d": 0.094678,
+        "excess_126d": 0.094677,
         "relative_strength": 0.085952,
         "acceleration": 0.039846,
         "absolute_trend": 0.53295,
         "above_200d": true,
         "phase": "leading",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 24246813930.56,
-          "flow_1d_usd": 23392970.6,
-          "flow_5d_usd": 383860894.0,
-          "flow_20d_usd": 171385443.8,
-          "flow_5d_pct_aum": 0.016509,
-          "flow_20d_pct_aum": 0.007745,
-          "flow_20d_z": 0.737,
+          "as_of": "2026-12-29",
+          "aum_usd": 24216430581.76,
+          "flow_1d_usd": 173968611.0,
+          "flow_5d_usd": 615457276.0,
+          "flow_20d_usd": 361753684.1,
+          "flow_5d_pct_aum": 0.02624,
+          "flow_20d_pct_aum": 0.016074,
+          "flow_20d_z": 1.085,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3166,14 +3166,14 @@
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 8843232568.8,
-          "flow_1d_usd": 0.0,
-          "flow_5d_usd": 259056184.05,
-          "flow_20d_usd": 286404200.75,
-          "flow_5d_pct_aum": 0.030804,
-          "flow_20d_pct_aum": 0.034296,
-          "flow_20d_z": 1.366,
+          "as_of": "2026-12-29",
+          "aum_usd": 8791789758.87,
+          "flow_1d_usd": 8973503.2,
+          "flow_5d_usd": 118597905.65,
+          "flow_20d_usd": 315042814.2,
+          "flow_5d_pct_aum": 0.01396,
+          "flow_20d_pct_aum": 0.038184,
+          "flow_20d_z": 1.564,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3211,18 +3211,18 @@
         "excess_126d": 0.058925,
         "relative_strength": 0.066218,
         "acceleration": -0.055767,
-        "absolute_trend": 0.389058,
+        "absolute_trend": 0.389057,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 49403451900.37,
-          "flow_1d_usd": -2800028.8,
-          "flow_5d_usd": -1379975986.4,
-          "flow_20d_usd": -3204959071.3,
-          "flow_5d_pct_aum": -0.027719,
-          "flow_20d_pct_aum": -0.059697,
-          "flow_20d_z": -1.535,
+          "as_of": "2026-12-29",
+          "aum_usd": 49429937713.33,
+          "flow_1d_usd": 72732598.9,
+          "flow_5d_usd": -952931632.75,
+          "flow_20d_usd": -3325514378.0,
+          "flow_5d_pct_aum": -0.019264,
+          "flow_20d_pct_aum": -0.062023,
+          "flow_20d_z": -1.597,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3266,14 +3266,14 @@
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 23266732135.7,
-          "flow_1d_usd": -23710533.6,
-          "flow_5d_usd": 702244157.45,
-          "flow_20d_usd": 546192936.25,
-          "flow_5d_pct_aum": 0.03137,
-          "flow_20d_pct_aum": 0.023739,
-          "flow_20d_z": 1.118,
+          "as_of": "2026-12-29",
+          "aum_usd": 23212458322.55,
+          "flow_1d_usd": -35537159.4,
+          "flow_5d_usd": 390483648.2,
+          "flow_20d_usd": 522687193.65,
+          "flow_5d_pct_aum": 0.017244,
+          "flow_20d_pct_aum": 0.02265,
+          "flow_20d_z": 1.07,
           "history_observations": 252,
           "split_adjustments": 1
         },
@@ -3318,14 +3318,14 @@
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 23135781095.23,
-          "flow_1d_usd": 15272631.15,
-          "flow_5d_usd": 182037062.15,
-          "flow_20d_usd": -191525130.35,
-          "flow_5d_pct_aum": 0.008054,
-          "flow_20d_pct_aum": -0.008192,
-          "flow_20d_z": -0.368,
+          "as_of": "2026-12-29",
+          "aum_usd": 23221669377.03,
+          "flow_1d_usd": 100300483.8,
+          "flow_5d_usd": 267345907.75,
+          "flow_20d_usd": -54193791.35,
+          "flow_5d_pct_aum": 0.011858,
+          "flow_20d_pct_aum": -0.002329,
+          "flow_20d_z": -0.137,
           "history_observations": 252,
           "split_adjustments": 1
         },
@@ -3369,14 +3369,14 @@
         "above_200d": false,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 7781084440.12,
+          "as_of": "2026-12-29",
+          "aum_usd": 7798116971.11,
           "flow_1d_usd": 0.0,
-          "flow_5d_usd": -26326369.75,
-          "flow_20d_usd": 72465439.6,
-          "flow_5d_pct_aum": -0.003435,
-          "flow_20d_pct_aum": 0.008984,
-          "flow_20d_z": -0.16,
+          "flow_5d_usd": -114245112.55,
+          "flow_20d_usd": 90608662.25,
+          "flow_5d_pct_aum": -0.014776,
+          "flow_20d_pct_aum": 0.011328,
+          "flow_20d_z": -0.108,
           "history_observations": 252,
           "split_adjustments": 1
         },
@@ -3413,21 +3413,21 @@
         "return_126d": -0.084958,
         "excess_21d": 0.010511,
         "excess_63d": 0.037267,
-        "excess_126d": -0.076532,
+        "excess_126d": -0.076533,
         "relative_strength": -0.019633,
         "acceleration": -0.001911,
         "absolute_trend": -0.51353,
         "above_200d": false,
         "phase": "lagging",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 30383328195.87,
-          "flow_1d_usd": -33933445.2,
-          "flow_5d_usd": -93212322.9,
-          "flow_20d_usd": -364875528.75,
-          "flow_5d_pct_aum": -0.003127,
-          "flow_20d_pct_aum": -0.012155,
-          "flow_20d_z": -0.833,
+          "as_of": "2026-12-29",
+          "aum_usd": 30282768885.23,
+          "flow_1d_usd": 0.0,
+          "flow_5d_usd": 23547269.0,
+          "flow_20d_usd": -440009214.45,
+          "flow_5d_pct_aum": 0.000789,
+          "flow_20d_pct_aum": -0.014494,
+          "flow_20d_z": -0.913,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3471,14 +3471,14 @@
         "above_200d": false,
         "phase": "improving",
         "fund_flow": {
-          "as_of": "2026-12-28",
-          "aum_usd": 115156419993.75,
-          "flow_1d_usd": 50209045.5,
-          "flow_5d_usd": 656904842.65,
-          "flow_20d_usd": 1498072691.55,
-          "flow_5d_pct_aum": 0.005709,
-          "flow_20d_pct_aum": 0.013785,
-          "flow_20d_z": 0.766,
+          "as_of": "2026-12-29",
+          "aum_usd": 114359924971.36,
+          "flow_1d_usd": -66521028.8,
+          "flow_5d_usd": 750513690.6,
+          "flow_20d_usd": 1415348946.25,
+          "flow_5d_pct_aum": 0.006518,
+          "flow_20d_pct_aum": 0.012861,
+          "flow_20d_z": 0.698,
           "history_observations": 252,
           "split_adjustments": 1
         },
@@ -3739,9 +3739,9 @@
         "values": {
           "2024": 1.2105,
           "2025": -0.0634,
-          "past": -0.4381
+          "past": -0.4568
         },
-        "as_of": "2026-12-28"
+        "as_of": "2026-12-29"
       }
     ]
   }

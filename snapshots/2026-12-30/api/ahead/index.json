@@ -1,8 +1,8 @@
 {
-  "computed_at": "2026-12-30T05:49:22.031236+00:00",
+  "computed_at": "2026-12-30T19:19:29.019551+00:00",
   "rates": {
     "as_of": "2026-12-30",
-    "headline": "Markets expect rates to peak near 4.76% by early June.",
+    "headline": "Markets expect rates to peak near 4.75% by late July.",
     "sentences": [
       "Markets put the chance of a quarter-point rise on Jan 27 at 84%.",
       "From 4.14% today, that path means two or three quarter-point rises.",
@@ -17,9 +17,9 @@
     },
     "extreme": {
       "kind": "peak",
-      "rate": 4.76,
-      "month": "2027-09",
-      "meeting": "2027-06-09",
+      "rate": 4.75,
+      "month": "2027-08",
+      "meeting": "2027-07-28",
       "before": {
         "4": 4.77,
         "13": 4.82
@@ -32,29 +32,29 @@
       },
       {
         "date": "2027-03-17",
-        "rate": 4.545
+        "rate": 4.54
       },
       {
         "date": "2027-04-28",
-        "rate": 4.63
+        "rate": 4.62
       },
       {
         "date": "2027-06-09",
-        "rate": 4.735
+        "rate": 4.715
       },
       {
         "date": "2027-07-28",
-        "rate": 4.76
+        "rate": 4.745
       },
       {
         "date": "2027-09-15",
-        "rate": 4.765
+        "rate": 4.745
       }
     ],
     "chart": [
       {
         "date": "2026-12-15",
-        "now": 4.065,
+        "now": 4.067,
         "before": 4.125,
         "fed": 4.1
       },
@@ -78,67 +78,67 @@
       },
       {
         "date": "2027-04-15",
-        "now": 4.545,
+        "now": 4.54,
         "before": 4.51,
         "fed": null
       },
       {
         "date": "2027-05-15",
-        "now": 4.63,
+        "now": 4.62,
         "before": 4.615,
         "fed": null
       },
       {
         "date": "2027-06-15",
-        "now": 4.7,
+        "now": 4.69,
         "before": 4.695,
         "fed": null
       },
       {
         "date": "2027-07-15",
-        "now": 4.735,
+        "now": 4.715,
         "before": 4.735,
         "fed": null
       },
       {
         "date": "2027-08-15",
-        "now": 4.76,
+        "now": 4.745,
         "before": 4.775,
         "fed": null
       },
       {
         "date": "2027-09-15",
-        "now": 4.765,
+        "now": 4.74,
         "before": 4.795,
         "fed": null
       },
       {
         "date": "2027-10-15",
-        "now": 4.765,
+        "now": 4.745,
         "before": 4.815,
         "fed": null
       },
       {
         "date": "2027-11-15",
-        "now": 4.74,
+        "now": 4.715,
         "before": 4.82,
         "fed": null
       },
       {
         "date": "2027-12-15",
-        "now": 4.705,
+        "now": 4.685,
         "before": 4.8,
         "fed": 4.6
       },
       {
         "date": "2028-01-15",
-        "now": 4.7,
+        "now": 4.675,
         "before": 4.805,
         "fed": null
       },
       {
         "date": "2028-02-15",
-        "now": 4.65,
+        "now": 4.625,
         "before": 4.785,
         "fed": null
       }
@@ -167,7 +167,7 @@
       "In the last 5 standoff quarters the balance ended $148 billion to $444 billion below target, which put that cash into markets."
     ],
     "treasury_cash": 948,
-    "net_liquidity": 5811,
+    "net_liquidity": 5812,
     "monthly_buying": 10.0,
     "steps": [
       {
@@ -464,7 +464,7 @@
       {
         "date": "2026-12-28",
         "actual": null,
-        "path": 5811
+        "path": 5812
       },
       {
         "date": "2026-12-31",
@@ -738,7 +738,7 @@
     ],
     "quiet": {
       "sp500": 0.0072,
-      "bitcoin": 0.023
+      "bitcoin": 0.0229
     }
   },
   "crowding": {
@@ -898,11 +898,11 @@
         "id": "nasdaq100",
         "name": "Nasdaq 100",
         "crypto": false,
-        "price": 27924.63,
-        "low": -0.084,
-        "high": 0.115,
-        "bad": -0.118,
-        "volatility": 0.0844,
+        "price": 27755.77,
+        "low": -0.083,
+        "high": 0.114,
+        "bad": -0.117,
+        "volatility": 0.0838,
         "inside": 0.82
       },
       {
@@ -942,12 +942,12 @@
         "id": "bitcoin_price",
         "name": "Bitcoin",
         "crypto": true,
-        "price": 48965.03125,
-        "low": -0.178,
-        "high": 0.344,
-        "bad": -0.259,
-        "volatility": 0.1749,
-        "inside": 0.77
+        "price": 48033.078125,
+        "low": -0.177,
+        "high": 0.342,
+        "bad": -0.258,
+        "volatility": 0.1739,
+        "inside": 0.76
       },
       {
         "id": "ethereum_price",
@@ -964,22 +964,22 @@
         "id": "zcash_price",
         "name": "Zcash",
         "crypto": true,
-        "price": 815.458618,
-        "low": -0.386,
-        "high": 0.684,
-        "bad": -0.447,
-        "volatility": 0.3816,
+        "price": 864.744141,
+        "low": -0.385,
+        "high": 0.681,
+        "bad": -0.446,
+        "volatility": 0.3804,
         "inside": 0.78
       },
       {
         "id": "ena_price",
         "name": "Ethena",
         "crypto": true,
-        "price": 0.123887,
-        "low": -0.391,
-        "high": 0.599,
-        "bad": -0.441,
-        "volatility": 0.3344,
+        "price": 0.116723,
+        "low": -0.39,
+        "high": 0.598,
+        "bad": -0.44,
+        "volatility": 0.3341,
         "inside": 0.74
       }
     ],

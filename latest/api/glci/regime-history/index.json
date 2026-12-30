@@ -328,12 +328,12 @@
     {
       "regime": "loose",
       "start": "2026-12-04",
-      "end": "2026-12-18"
+      "end": "2026-12-25"
     }
   ],
   "counts": {
     "neutral": 406,
-    "loose": 349,
+    "loose": 350,
     "tight": 324
   },
   "current": "loose"

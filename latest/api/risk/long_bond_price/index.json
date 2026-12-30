@@ -3,18 +3,18 @@
   "name": "Long Treasuries (TLT)",
   "category": "Fixed Income",
   "current_sharpe": 0.18,
-  "annualized_return": 4.39,
+  "annualized_return": 4.38,
   "annualized_volatility": 14.23,
   "max_drawdown": -48.35,
   "sharpe_by_regime": {
     "tight": -0.37,
     "neutral": 0.45,
-    "loose": 0.38
+    "loose": 0.37
   },
   "return_by_regime": {
     "tight": -3.5,
     "neutral": 7.76,
-    "loose": 6.76
+    "loose": 6.71
   },
   "correlation_with_glci": -0.047,
   "rolling_sharpe": [
@@ -440,7 +440,7 @@
     },
     {
       "date": "2005-08-05",
-      "value": 0.893
+      "value": 0.894
     },
     {
       "date": "2005-08-12",
@@ -1404,7 +1404,7 @@
     },
     {
       "date": "2010-03-19",
-      "value": -0.548
+      "value": -0.549
     },
     {
       "date": "2010-03-26",
@@ -4905,6 +4905,10 @@
     {
       "date": "2026-12-24",
       "value": -0.809
+    },
+    {
+      "date": "2026-12-29",
+      "value": -0.866
     }
   ]
 }

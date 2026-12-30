@@ -1,12 +1,12 @@
 {
-  "computed_at": "2026-12-25T18:37:41.388416+00:00",
+  "computed_at": "2026-12-30T02:54:31.340630+00:00",
   "trend": [
     {
       "id": "bitcoin_price",
       "name": "Bitcoin",
-      "date": "2026-12-24",
-      "price": 49187.496094,
-      "earlier_price": 60494.710938,
+      "date": "2026-12-28",
+      "price": 48965.03125,
+      "earlier_price": 59535.660156,
       "up": false,
       "since": "2026-10-19",
       "start": "2020-01-01",
@@ -15,7 +15,7 @@
         "worst_fall": -0.559
       },
       "hold": {
-        "multiple": 6.84,
+        "multiple": 6.81,
         "worst_fall": -0.766
       },
       "held": 0.55,
@@ -24,9 +24,9 @@
     {
       "id": "ethereum_price",
       "name": "Ether",
-      "date": "2026-12-24",
-      "price": 1559.99,
-      "earlier_price": 1687.61,
+      "date": "2026-12-29",
+      "price": 1535.93,
+      "earlier_price": 1661.6,
       "up": false,
       "since": "2026-10-15",
       "start": "2020-01-01",
@@ -35,7 +35,7 @@
         "worst_fall": -0.509
       },
       "hold": {
-        "multiple": 12.14,
+        "multiple": 11.95,
         "worst_fall": -0.794
       },
       "held": 0.54,
@@ -44,18 +44,18 @@
     {
       "id": "zcash_price",
       "name": "Zcash",
-      "date": "2026-12-24",
-      "price": 808.469421,
-      "earlier_price": 682.25824,
-      "up": true,
-      "since": "2026-12-24",
+      "date": "2026-12-28",
+      "price": 815.458618,
+      "earlier_price": 842.833008,
+      "up": false,
+      "since": "2026-12-28",
       "start": "2020-01-01",
       "rule": {
-        "multiple": 66.34,
+        "multiple": 66.51,
         "worst_fall": -0.707
       },
       "hold": {
-        "multiple": 29.26,
+        "multiple": 29.52,
         "worst_fall": -0.943
       },
       "held": 0.51,
@@ -64,18 +64,18 @@
     {
       "id": "ena_price",
       "name": "Ethena",
-      "date": "2026-12-24",
-      "price": 0.131144,
-      "earlier_price": 0.100172,
+      "date": "2026-12-28",
+      "price": 0.123887,
+      "earlier_price": 0.103724,
       "up": true,
       "since": "2026-12-17",
       "start": "2024-04-30",
       "rule": {
-        "multiple": 4.1,
+        "multiple": 3.87,
         "worst_fall": -0.516
       },
       "hold": {
-        "multiple": 0.14,
+        "multiple": 0.13,
         "worst_fall": -0.943
       },
       "held": 0.37,
@@ -87,34 +87,34 @@
       "id": "zcash_price",
       "name": "Zcash",
       "symbol": "ZEC",
-      "price": 808.469421,
-      "date": "2026-12-24",
+      "price": 815.458618,
+      "date": "2026-12-28",
       "history_start": "2017-11-09",
-      "weeks": 476,
+      "weeks": 477,
       "enough_history_to_test": true,
       "returns": {
-        "1": 0.2332,
-        "4": 0.185,
-        "13": -0.4769,
-        "52": 0.8461
+        "1": 0.3353,
+        "4": -0.0325,
+        "13": -0.4503,
+        "52": 0.5085
       },
-      "drawdown": -0.5102,
+      "drawdown": -0.5059,
       "peak_date": "2026-09-26",
-      "volatility_90d": 1.288,
+      "volatility_90d": 1.272,
       "bitcoin": {
-        "beta": 1.67,
+        "beta": 1.68,
         "variance_explained": 0.22,
-        "move_13w": -0.5666,
-        "bitcoin_implied_13w": -0.6152,
-        "own_move_13w": 0.1263
+        "move_13w": -0.4777,
+        "bitcoin_implied_13w": -0.5833,
+        "own_move_13w": 0.2536
       },
       "correlation_13w": {
         "net_liquidity": {
-          "value": -0.65,
+          "value": -0.66,
           "weeks": 104
         },
         "stablecoins": {
-          "value": 0.09,
+          "value": 0.1,
           "weeks": 104
         },
         "glci": {
@@ -122,15 +122,11 @@
           "weeks": 104
         },
         "shielded": {
-          "value": 0.26,
+          "value": 0.27,
           "weeks": 104
         }
       },
       "data": [
-        {
-          "date": "2021-12-31",
-          "value": 146.560776
-        },
         {
           "date": "2022-01-07",
           "value": 139.588547
@@ -1168,8 +1164,12 @@
           "value": 675.133789
         },
         {
-          "date": "2026-12-24",
-          "value": 808.469421
+          "date": "2026-12-25",
+          "value": 811.171631
+        },
+        {
+          "date": "2026-12-28",
+          "value": 815.458618
         }
       ],
       "moves": {
@@ -1177,60 +1177,60 @@
         "layers": [
           {
             "label": "Bitcoin",
-            "share": 0.112
+            "share": 0.12
           },
           {
             "label": "Ether",
-            "share": 0.007
+            "share": 0.006
           },
           {
             "label": "Monero and Dash",
-            "share": 0.211
+            "share": 0.207
           },
           {
             "label": "Rates, dollar, credit and oil",
             "share": 0.0
           }
         ],
-        "own": 0.67
+        "own": 0.667
       }
     },
     {
       "id": "ena_price",
       "name": "Ethena",
       "symbol": "ENA",
-      "price": 0.131144,
-      "date": "2026-12-24",
+      "price": 0.123887,
+      "date": "2026-12-28",
       "history_start": "2024-04-02",
-      "weeks": 142,
+      "weeks": 143,
       "enough_history_to_test": false,
       "returns": {
-        "1": 0.1345,
-        "4": 0.3092,
-        "13": -0.4168,
-        "52": -0.342
+        "1": 0.017,
+        "4": 0.1944,
+        "13": -0.517,
+        "52": -0.4105
       },
-      "drawdown": -0.9105,
+      "drawdown": -0.9155,
       "peak_date": "2024-04-10",
-      "volatility_90d": 1.193,
+      "volatility_90d": 1.187,
       "bitcoin": {
-        "beta": 1.54,
-        "variance_explained": 0.43,
-        "move_13w": -0.2864,
-        "bitcoin_implied_13w": -0.5857,
-        "own_move_13w": 0.7224
+        "beta": 1.62,
+        "variance_explained": 0.4,
+        "move_13w": -0.515,
+        "bitcoin_implied_13w": -0.5715,
+        "own_move_13w": 0.1319
       },
       "correlation_13w": {
         "net_liquidity": {
-          "value": -0.18,
+          "value": -0.2,
           "weeks": 104
         },
         "stablecoins": {
-          "value": 0.22,
+          "value": 0.21,
           "weeks": 104
         },
         "glci": {
-          "value": 0.36,
+          "value": 0.35,
           "weeks": 104
         },
         "shielded": null
@@ -1805,8 +1805,12 @@
           "value": 0.120317
         },
         {
-          "date": "2026-12-24",
-          "value": 0.131144
+          "date": "2026-12-25",
+          "value": 0.129822
+        },
+        {
+          "date": "2026-12-28",
+          "value": 0.123887
         }
       ],
       "moves": {
@@ -1814,38 +1818,34 @@
         "layers": [
           {
             "label": "Bitcoin",
-            "share": 0.358
+            "share": 0.359
           },
           {
             "label": "Ether",
-            "share": 0.094
+            "share": 0.098
           },
           {
             "label": "Aave and Lido",
-            "share": 0.04
+            "share": 0.05
           },
           {
             "label": "Rates, dollar, credit and oil",
-            "share": 0.009
+            "share": 0.014
           }
         ],
-        "own": 0.498
+        "own": 0.478
       }
     }
   ],
   "stablecoins": {
-    "date": "2026-12-25",
-    "billions": 278.81,
-    "change_4w": -0.008,
-    "change_13w": -0.0753,
-    "from_peak": -0.1071,
+    "date": "2026-12-30",
+    "billions": 278.67,
+    "change_4w": -0.0069,
+    "change_13w": -0.0798,
+    "from_peak": -0.1076,
     "peak_billions": 312.26,
     "peak_date": "2026-05-17",
     "data": [
-      {
-        "date": "2021-12-31",
-        "value": 162.531
-      },
       {
         "date": "2022-01-07",
         "value": 167.106
@@ -2880,11 +2880,15 @@
       },
       {
         "date": "2026-12-18",
-        "value": 280.131
+        "value": 280.129
       },
       {
         "date": "2026-12-25",
-        "value": 278.805
+        "value": 278.811
+      },
+      {
+        "date": "2026-12-30",
+        "value": 278.671
       }
     ]
   },
@@ -2904,15 +2908,15 @@
         "horizon": 4,
         "mean_loose": -0.014613870992819609,
         "mean_neutral": 0.08322466167049643,
-        "mean_tight": -0.015216337120043898,
-        "gap": 0.0006024661272242895,
-        "ci_low": -0.0740905270301921,
-        "ci_high": 0.0740419400032833,
-        "p_value": 0.9948186528497409,
+        "mean_tight": -0.014515000644838688,
+        "gap": -9.887034798092102e-05,
+        "ci_low": -0.07199700882110409,
+        "ci_high": 0.07381478076537251,
+        "p_value": 1.0,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 150
+        "n_tight": 151
       },
       {
         "signal": "stablecoins",
@@ -2921,15 +2925,15 @@
         "horizon": 13,
         "mean_loose": -0.03776430599208128,
         "mean_neutral": 0.3234857111299035,
-        "mean_tight": -0.031910575736608514,
-        "gap": -0.005853730255472769,
-        "ci_low": -0.18615824714792895,
-        "ci_high": 0.15353386970542643,
-        "p_value": 0.9920424403183024,
+        "mean_tight": -0.03459118042189545,
+        "gap": -0.003173125570185835,
+        "ci_low": -0.18810938376762865,
+        "ci_high": 0.15279287605478975,
+        "p_value": 0.9947089947089947,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 141
+        "n_tight": 142
       },
       {
         "signal": "stablecoins",
@@ -2938,15 +2942,15 @@
         "horizon": 26,
         "mean_loose": 0.13778177582739412,
         "mean_neutral": 0.6504098243478291,
-        "mean_tight": -0.0351416012864474,
-        "gap": 0.17292337711384154,
-        "ci_low": -0.1723012765443574,
-        "ci_high": 0.49225069890457845,
-        "p_value": 0.8406593406593407,
+        "mean_tight": -0.03646587041027279,
+        "gap": 0.17424764623766692,
+        "ci_low": -0.17211919233895903,
+        "ci_high": 0.4913929825799514,
+        "p_value": 0.8383561643835616,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 128
+        "n_tight": 129
       },
       {
         "signal": "stablecoins",
@@ -2955,15 +2959,15 @@
         "horizon": 4,
         "mean_loose": -0.003391118365829829,
         "mean_neutral": 0.09163059769192149,
-        "mean_tight": -0.010556113021593956,
-        "gap": 0.007164994655764128,
-        "ci_low": -0.10137924589901962,
-        "ci_high": 0.12049442802439436,
-        "p_value": 0.9766839378238342,
+        "mean_tight": -0.009801585673723186,
+        "gap": 0.006410467307893358,
+        "ci_low": -0.09995645473435298,
+        "ci_high": 0.12262092866447846,
+        "p_value": 0.9715762273901809,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 150
+        "n_tight": 151
       },
       {
         "signal": "stablecoins",
@@ -2972,15 +2976,15 @@
         "horizon": 13,
         "mean_loose": -0.024693576222583263,
         "mean_neutral": 0.352441336812767,
-        "mean_tight": -0.030936758922301837,
-        "gap": 0.006243182699718575,
-        "ci_low": -0.2243062858207771,
-        "ci_high": 0.25167076688722306,
-        "p_value": 0.9973474801061007,
+        "mean_tight": -0.03363377207082463,
+        "gap": 0.008940195848241368,
+        "ci_low": -0.2267214640122159,
+        "ci_high": 0.24474634135333606,
+        "p_value": 0.9947089947089947,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 141
+        "n_tight": 142
       },
       {
         "signal": "stablecoins",
@@ -2989,15 +2993,15 @@
         "horizon": 26,
         "mean_loose": 0.2509892794866126,
         "mean_neutral": 0.7749410707268735,
-        "mean_tight": -0.07662909445844618,
-        "gap": 0.32761837394505877,
-        "ci_low": -0.13175339939365152,
-        "ci_high": 0.8271537317614601,
-        "p_value": 0.739010989010989,
+        "mean_tight": -0.07686907409738836,
+        "gap": 0.32785835358400095,
+        "ci_low": -0.13234808820745741,
+        "ci_high": 0.8243056884834163,
+        "p_value": 0.7342465753424657,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 128
+        "n_tight": 129
       },
       {
         "signal": "stablecoins",
@@ -3006,15 +3010,15 @@
         "horizon": 4,
         "mean_loose": 0.19298281888872773,
         "mean_neutral": 0.08003856383447581,
-        "mean_tight": 0.02176449140371163,
-        "gap": 0.1712183274850161,
-        "ci_low": -0.08465496410570787,
-        "ci_high": 0.48320171771480186,
-        "p_value": 0.3005181347150259,
+        "mean_tight": 0.020945677793610035,
+        "gap": 0.1720371410951177,
+        "ci_low": -0.0777097129728345,
+        "ci_high": 0.4889019518351891,
+        "p_value": 0.2971576227390181,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 150
+        "n_tight": 151
       },
       {
         "signal": "stablecoins",
@@ -3023,15 +3027,15 @@
         "horizon": 13,
         "mean_loose": 0.17580182326857327,
         "mean_neutral": 0.6067581788915013,
-        "mean_tight": 0.09611366664270096,
-        "gap": 0.07968815662587231,
-        "ci_low": -0.39307550356841464,
-        "ci_high": 0.6209591431466218,
-        "p_value": 0.9363395225464191,
+        "mean_tight": 0.09281612779438793,
+        "gap": 0.08298569547418534,
+        "ci_low": -0.3798629129345343,
+        "ci_high": 0.6199052573062087,
+        "p_value": 0.9312169312169312,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 141
+        "n_tight": 142
       },
       {
         "signal": "stablecoins",
@@ -3040,15 +3044,15 @@
         "horizon": 26,
         "mean_loose": 0.6452697998596826,
         "mean_neutral": 0.9727835181493341,
-        "mean_tight": 0.1327060705730494,
-        "gap": 0.5125637292866332,
-        "ci_low": -0.2356581392334236,
-        "ci_high": 1.506705100449818,
-        "p_value": 0.7115384615384616,
+        "mean_tight": 0.13770402683866123,
+        "gap": 0.5075657730210213,
+        "ci_low": -0.25053237289208635,
+        "ci_high": 1.5186880840592343,
+        "p_value": 0.7205479452054795,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 68,
-        "n_tight": 128
+        "n_tight": 129
       },
       {
         "signal": "shielded",
@@ -3056,12 +3060,12 @@
         "asset": "Zcash",
         "horizon": 4,
         "mean_loose": 0.09955240943989117,
-        "mean_neutral": 0.056251679159764305,
+        "mean_neutral": 0.05569094141905014,
         "mean_tight": 0.09207102972562195,
         "gap": 0.0074813797142692234,
-        "ci_low": -0.16642023710216464,
-        "ci_high": 0.17835478450474307,
-        "p_value": 0.9572446555819477,
+        "ci_low": -0.15956319626073037,
+        "ci_high": 0.17907061307691569,
+        "p_value": 0.9478672985781991,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 92,
@@ -3073,12 +3077,12 @@
         "asset": "Zcash",
         "horizon": 13,
         "mean_loose": 0.12060382629754146,
-        "mean_neutral": 0.3999822570935359,
+        "mean_neutral": 0.39715398197664475,
         "mean_tight": 0.2838632506285104,
         "gap": -0.16325942433096896,
-        "ci_low": -0.6263658984071286,
-        "ci_high": 0.31824693373586166,
-        "p_value": 0.7038834951456311,
+        "ci_low": -0.6265663429384629,
+        "ci_high": 0.31368081441534407,
+        "p_value": 0.7070217917675545,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 92,
@@ -3091,34 +3095,30 @@
         "horizon": 26,
         "mean_loose": 1.6171026641234585,
         "mean_neutral": 0.2364667294095028,
-        "mean_tight": 0.4773908190680269,
-        "gap": 1.1397118450554315,
-        "ci_low": -0.446206911335818,
-        "ci_high": 3.614487088639261,
-        "p_value": 0.2681704260651629,
+        "mean_tight": 0.4807621854699253,
+        "gap": 1.1363404786535332,
+        "ci_low": -0.4914000990969188,
+        "ci_high": 3.5825477499192435,
+        "p_value": 0.275,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 92,
-        "n_tight": 88
+        "n_tight": 89
       }
     ]
   },
   "zcash": {
     "shielded": {
-      "date": "2026-12-24",
-      "coins": 4907509,
-      "share": 0.2868,
-      "share_year_ago": 0.3061,
-      "change_4w": 0.0051,
-      "change_13w": -0.0003,
-      "change_52w": -0.0262,
+      "date": "2026-12-28",
+      "coins": 4917846,
+      "share": 0.2872,
+      "share_year_ago": 0.3071,
+      "change_4w": 0.0088,
+      "change_13w": 0.0047,
+      "change_52w": -0.0275,
       "peak_coins": 5188006,
       "peak_date": "2026-05-12",
       "data": [
-        {
-          "date": "2021-12-31",
-          "value": 7.25
-        },
         {
           "date": "2022-01-07",
           "value": 6.88
@@ -4156,19 +4156,23 @@
           "value": 28.74
         },
         {
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "value": 28.68
+        },
+        {
+          "date": "2026-12-28",
+          "value": 28.72
         }
       ]
     }
   },
   "ethena": {
     "usde": {
-      "date": "2026-12-25",
-      "billions": 5.05,
-      "change_4w": 0.0262,
-      "change_13w": 0.0304,
-      "from_peak": -0.6594,
+      "date": "2026-12-30",
+      "billions": 5.07,
+      "change_4w": 0.0482,
+      "change_13w": 0.034,
+      "from_peak": -0.6578,
       "peak_billions": 14.82,
       "peak_date": "2025-10-04",
       "data": [
@@ -4807,17 +4811,21 @@
         {
           "date": "2026-12-25",
           "value": 5.048
+        },
+        {
+          "date": "2026-12-30",
+          "value": 5.071
         }
       ]
     },
     "buybacks": {
-      "date": "2026-12-25",
-      "average_billions": 4.81,
+      "date": "2026-12-30",
+      "average_billions": 4.93,
       "share_now": 0,
       "next_billions": 7.5,
       "next_share": 5,
-      "growth_needed": 0.561,
-      "gap": 0.6,
+      "growth_needed": 0.522,
+      "gap": 0.3,
       "since": "2024-02-22",
       "bands": [
         {
@@ -4831,9 +4839,9 @@
         {
           "low": 0.0,
           "high": 5.0,
-          "median": -0.016,
-          "grew": 0.45,
-          "days": 539,
+          "median": -0.015,
+          "grew": 0.46,
+          "days": 544,
           "now": true
         },
         {
@@ -4854,20 +4862,20 @@
         }
       ]
     },
-    "yield_30d": 5.22,
-    "bill_rate": 4.45,
-    "yield_over_bills": 0.77,
+    "yield_30d": 5.2,
+    "bill_rate": 4.5,
+    "yield_over_bills": 0.7,
     "price_supply_correlation": {
       "value": 0.41,
       "weeks": 104
     },
     "revenue": {
-      "date": "2026-12-24",
-      "fees_30d": 23842670,
-      "fees_previous_30d": 18867385,
-      "kept_30d": 319138,
-      "kept_previous_30d": 797812,
-      "kept_1y": 4140347
+      "date": "2026-12-29",
+      "fees_30d": 18106272,
+      "fees_previous_30d": 20306330,
+      "kept_30d": 275414,
+      "kept_previous_30d": 731583,
+      "kept_1y": 4112478
     }
   }
 }

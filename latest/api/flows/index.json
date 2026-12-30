@@ -1,6 +1,6 @@
 {
-  "computed_at": "2026-12-25T18:39:27.900120",
-  "as_of": "2026-12-18",
+  "computed_at": "2026-12-30T02:55:59.193135",
+  "as_of": "2026-12-25",
   "flow_window_weeks": 13,
   "flow_history_weeks": 156,
   "glci_corr_window_weeks": 52,
@@ -10,236 +10,232 @@
       "series_id": "semis_price",
       "name": "Semiconductors (SMH)",
       "group": "AI trade",
-      "last_date": "2026-12-18",
-      "flow_z": -1.58,
-      "glci_corr_52w": 0.5,
+      "last_date": "2026-12-25",
+      "flow_z": -1.96,
+      "glci_corr_52w": 0.47,
       "spark": [
         {
-          "date": "2025-12-26",
-          "value": 364.8944
-        },
-        {
           "date": "2026-01-02",
-          "value": 372.3148
+          "value": 372.1747
         },
         {
           "date": "2026-01-09",
-          "value": 388.1928
+          "value": 388.0468
         },
         {
           "date": "2026-01-16",
-          "value": 399.3333
+          "value": 399.1831
         },
         {
           "date": "2026-01-23",
-          "value": 399.0341
+          "value": 398.884
         },
         {
           "date": "2026-01-30",
-          "value": 402.3952
+          "value": 402.2438
         },
         {
           "date": "2026-02-06",
-          "value": 400.59
+          "value": 400.4393
         },
         {
           "date": "2026-02-13",
-          "value": 406.644
+          "value": 406.491
         },
         {
           "date": "2026-02-20",
-          "value": 413.9347
+          "value": 413.7789
         },
         {
           "date": "2026-02-27",
-          "value": 405.2975
+          "value": 405.1451
         },
         {
           "date": "2026-03-06",
-          "value": 379.5557
+          "value": 379.4128
         },
         {
           "date": "2026-03-13",
-          "value": 386.3078
+          "value": 386.1624
         },
         {
           "date": "2026-03-20",
-          "value": 383.7246
+          "value": 383.5803
         },
         {
           "date": "2026-03-27",
-          "value": 373.2623
+          "value": 373.1219
         },
         {
           "date": "2026-04-03",
-          "value": 391.2846
+          "value": 391.1374
         },
         {
           "date": "2026-04-10",
-          "value": 435.727
+          "value": 435.5631
         },
         {
           "date": "2026-04-17",
-          "value": 462.935
+          "value": 462.7609
         },
         {
           "date": "2026-04-24",
-          "value": 505.1035
+          "value": 504.9134
         },
         {
           "date": "2026-05-01",
-          "value": 508.4745
+          "value": 508.2832
         },
         {
           "date": "2026-05-08",
-          "value": 565.0448
+          "value": 564.8322
         },
         {
           "date": "2026-05-15",
-          "value": 554.8718
+          "value": 554.663
         },
         {
           "date": "2026-05-22",
-          "value": 574.799
+          "value": 574.5828
         },
         {
           "date": "2026-05-29",
-          "value": 597.3494
+          "value": 597.1246
         },
         {
           "date": "2026-06-05",
-          "value": 568.1865
+          "value": 567.9727
         },
         {
           "date": "2026-06-12",
-          "value": 618.3239
+          "value": 618.0912
         },
         {
           "date": "2026-06-19",
-          "value": 658.1385
+          "value": 657.8909
         },
         {
           "date": "2026-06-26",
-          "value": 609.9958
+          "value": 609.7664
         },
         {
           "date": "2026-07-03",
-          "value": 590.7269
+          "value": 590.5046
         },
         {
           "date": "2026-07-10",
-          "value": 609.4175
+          "value": 609.1882
         },
         {
           "date": "2026-07-17",
-          "value": 555.0613
+          "value": 554.8525
         },
         {
           "date": "2026-07-24",
-          "value": 559.709
+          "value": 559.4984
         },
         {
           "date": "2026-07-31",
-          "value": 539.1035
+          "value": 538.9007
         },
         {
           "date": "2026-08-07",
-          "value": 581.1622
+          "value": 580.9435
         },
         {
           "date": "2026-08-14",
-          "value": 586.2687
+          "value": 586.0482
         },
         {
           "date": "2026-08-21",
-          "value": 558.941
+          "value": 558.7307
         },
         {
           "date": "2026-08-28",
-          "value": 551.6503
+          "value": 551.4427
         },
         {
           "date": "2026-09-04",
-          "value": 565.5136
+          "value": 565.3008
         },
         {
           "date": "2026-09-11",
-          "value": 567.0296
+          "value": 566.8163
         },
         {
           "date": "2026-09-18",
-          "value": 571.4878
+          "value": 571.2728
         },
         {
           "date": "2026-09-25",
-          "value": 604.9592
+          "value": 604.7316
         },
         {
           "date": "2026-10-02",
-          "value": 628.9357
+          "value": 628.6992
         },
         {
           "date": "2026-10-09",
-          "value": 601.7377
+          "value": 601.5114
         },
         {
           "date": "2026-10-16",
-          "value": 538.3654
+          "value": 538.1629
         },
         {
           "date": "2026-10-23",
-          "value": 525.8087
+          "value": 525.6108
         },
         {
           "date": "2026-10-30",
-          "value": 521.1111
+          "value": 520.915
         },
         {
           "date": "2026-11-06",
-          "value": 462.7355
+          "value": 462.5615
         },
         {
           "date": "2026-11-13",
-          "value": 485.4654
+          "value": 485.2827
         },
         {
           "date": "2026-11-20",
-          "value": 399.0042
+          "value": 398.8541
         },
         {
           "date": "2026-11-27",
-          "value": 438.8986
+          "value": 438.7335
         },
         {
           "date": "2026-12-04",
-          "value": 439.6267
+          "value": 439.4613
         },
         {
           "date": "2026-12-11",
-          "value": 425.903
+          "value": 425.7428
         },
         {
           "date": "2026-12-18",
-          "value": 469.368
+          "value": 469.1914
+        },
+        {
+          "date": "2026-12-25",
+          "value": 448.4812
         }
       ],
-      "ret_4w": 0.1763,
-      "ret_13w": -0.1787,
-      "ret_26w": -0.2868
+      "ret_4w": 0.0222,
+      "ret_13w": -0.2584,
+      "ret_26w": -0.2645
     },
     {
       "id": "megacap_tech",
       "series_id": "nasdaq100",
       "name": "Nasdaq 100",
       "group": "AI trade",
-      "last_date": "2026-12-18",
-      "flow_z": -1.3,
+      "last_date": "2026-12-25",
+      "flow_z": -1.55,
       "glci_corr_52w": 0.48,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 25644.39
-        },
         {
           "date": "2026-01-02",
           "value": 25206.17
@@ -443,25 +439,25 @@
         {
           "date": "2026-12-18",
           "value": 27826.76
+        },
+        {
+          "date": "2026-12-25",
+          "value": 28003.51
         }
       ],
-      "ret_4w": 0.1118,
-      "ret_13w": -0.0613,
-      "ret_26w": -0.0848
+      "ret_4w": 0.0478,
+      "ret_13w": -0.0851,
+      "ret_26w": -0.0383
     },
     {
       "id": "bitcoin",
       "series_id": "bitcoin_price",
       "name": "Bitcoin",
       "group": "Crypto",
-      "last_date": "2026-12-18",
-      "flow_z": -1.87,
-      "glci_corr_52w": -0.02,
+      "last_date": "2026-12-25",
+      "flow_z": -1.74,
+      "glci_corr_52w": 0.01,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 87301.4297
-        },
         {
           "date": "2026-01-02",
           "value": 89944.6953
@@ -665,25 +661,25 @@
         {
           "date": "2026-12-18",
           "value": 45702.8281
+        },
+        {
+          "date": "2026-12-25",
+          "value": 49856.1289
         }
       ],
-      "ret_4w": -0.2227,
-      "ret_13w": -0.4351,
-      "ret_26w": -0.2807
+      "ret_4w": -0.1672,
+      "ret_13w": -0.4067,
+      "ret_26w": -0.1693
     },
     {
       "id": "ethereum",
       "series_id": "ethereum_price",
       "name": "Ethereum",
       "group": "Crypto",
-      "last_date": "2026-12-18",
-      "flow_z": -1.24,
-      "glci_corr_52w": 0.02,
+      "last_date": "2026-12-25",
+      "flow_z": -1.2,
+      "glci_corr_52w": 0.03,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 2925.43
-        },
         {
           "date": "2026-01-02",
           "value": 3125.24
@@ -887,25 +883,25 @@
         {
           "date": "2026-12-18",
           "value": 1514.88
+        },
+        {
+          "date": "2026-12-25",
+          "value": 1588.06
         }
       ],
-      "ret_4w": -0.0645,
-      "ret_13w": -0.4199,
-      "ret_26w": -0.1138
+      "ret_4w": -0.0438,
+      "ret_13w": -0.41,
+      "ret_26w": 0.0075
     },
     {
       "id": "zcash",
       "series_id": "zcash_price",
       "name": "Zcash",
       "group": "Crypto",
-      "last_date": "2026-12-18",
-      "flow_z": -0.58,
-      "glci_corr_52w": 0.34,
+      "last_date": "2026-12-25",
+      "flow_z": -0.55,
+      "glci_corr_52w": 0.36,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 447.8382
-        },
         {
           "date": "2026-01-02",
           "value": 488.0904
@@ -1109,25 +1105,25 @@
         {
           "date": "2026-12-18",
           "value": 675.1338
+        },
+        {
+          "date": "2026-12-25",
+          "value": 811.1716
         }
       ],
-      "ret_4w": -0.1079,
-      "ret_13w": -0.5666,
-      "ret_26w": 0.4159
+      "ret_4w": 0.1047,
+      "ret_13w": -0.4777,
+      "ret_26w": 0.9395
     },
     {
       "id": "ethena",
       "series_id": "ena_price",
       "name": "Ethena",
       "group": "Crypto",
-      "last_date": "2026-12-18",
-      "flow_z": -0.43,
-      "glci_corr_52w": 0.18,
+      "last_date": "2026-12-25",
+      "flow_z": -0.67,
+      "glci_corr_52w": 0.19,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 0.21
-        },
         {
           "date": "2026-01-02",
           "value": 0.237
@@ -1331,25 +1327,25 @@
         {
           "date": "2026-12-18",
           "value": 0.1203
+        },
+        {
+          "date": "2026-12-25",
+          "value": 0.1298
         }
       ],
-      "ret_4w": 0.2163,
-      "ret_13w": -0.2864,
-      "ret_26w": 0.3693
+      "ret_4w": 0.2497,
+      "ret_13w": -0.515,
+      "ret_26w": 0.637
     },
     {
       "id": "sp500",
       "series_id": "sp500_price",
       "name": "S&P 500",
       "group": "Broad equities",
-      "last_date": "2026-12-18",
-      "flow_z": -1.46,
+      "last_date": "2026-12-25",
+      "flow_z": -1.35,
       "glci_corr_52w": 0.51,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 6929.9399
-        },
         {
           "date": "2026-01-02",
           "value": 6858.4702
@@ -1553,32 +1549,32 @@
         {
           "date": "2026-12-18",
           "value": 7301.3301
+        },
+        {
+          "date": "2026-12-25",
+          "value": 7430.9302
         }
       ],
-      "ret_4w": 0.0566,
-      "ret_13w": -0.0456,
-      "ret_26w": -0.0266
+      "ret_4w": 0.0183,
+      "ret_13w": -0.0404,
+      "ret_26w": 0.0105
     },
     {
       "id": "small_caps",
       "series_id": "russell2000_price",
       "name": "Small caps (IWM)",
       "group": "Broad equities",
-      "last_date": "2026-12-18",
-      "flow_z": -1.14,
+      "last_date": "2026-12-25",
+      "flow_z": -1.0,
       "glci_corr_52w": 0.4,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 248.7171
-        },
         {
           "date": "2026-01-02",
           "value": 246.1055
         },
         {
           "date": "2026-01-09",
-          "value": 257.4324
+          "value": 257.4325
         },
         {
           "date": "2026-01-16",
@@ -1602,7 +1598,7 @@
         },
         {
           "date": "2026-02-20",
-          "value": 261.7654
+          "value": 261.7653
         },
         {
           "date": "2026-02-27",
@@ -1775,25 +1771,25 @@
         {
           "date": "2026-12-18",
           "value": 266.81
+        },
+        {
+          "date": "2026-12-25",
+          "value": 268.07
         }
       ],
-      "ret_4w": 0.044,
-      "ret_13w": -0.057,
-      "ret_26w": -0.0913
+      "ret_4w": -0.0169,
+      "ret_13w": -0.0454,
+      "ret_26w": -0.1
     },
     {
       "id": "gold",
       "series_id": "gold_price",
       "name": "Gold (GLD)",
       "group": "Hedges",
-      "last_date": "2026-12-18",
-      "flow_z": -2.2,
-      "glci_corr_52w": 0.4,
+      "last_date": "2026-12-25",
+      "flow_z": -2.03,
+      "glci_corr_52w": 0.38,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 416.74
-        },
         {
           "date": "2026-01-02",
           "value": 398.28
@@ -1997,25 +1993,25 @@
         {
           "date": "2026-12-18",
           "value": 333.99
+        },
+        {
+          "date": "2026-12-25",
+          "value": 332.44
         }
       ],
-      "ret_4w": 0.0344,
-      "ret_13w": -0.1675,
-      "ret_26w": -0.1372
+      "ret_4w": -0.0059,
+      "ret_13w": -0.155,
+      "ret_26w": -0.1102
     },
     {
       "id": "long_bonds",
       "series_id": "long_bond_price",
       "name": "Long Treasuries (TLT)",
       "group": "Duration",
-      "last_date": "2026-12-18",
-      "flow_z": 0.05,
-      "glci_corr_52w": -0.04,
+      "last_date": "2026-12-25",
+      "flow_z": 0.39,
+      "glci_corr_52w": -0.05,
       "spark": [
-        {
-          "date": "2025-12-26",
-          "value": 83.7505
-        },
         {
           "date": "2026-01-02",
           "value": 83.0727
@@ -2090,7 +2086,7 @@
         },
         {
           "date": "2026-05-08",
-          "value": 83.392
+          "value": 83.3919
         },
         {
           "date": "2026-05-15",
@@ -2219,11 +2215,15 @@
         {
           "date": "2026-12-18",
           "value": 80.34
+        },
+        {
+          "date": "2026-12-25",
+          "value": 79.67
         }
       ],
-      "ret_4w": -0.0057,
-      "ret_13w": 0.005,
-      "ret_26w": -0.0478
+      "ret_4w": -0.0118,
+      "ret_13w": 0.0209,
+      "ret_26w": -0.0623
     }
   ],
   "pair": {
@@ -2231,645 +2231,645 @@
     "name": "Bitcoin priced in semiconductors",
     "numerator": "bitcoin_price",
     "denominator": "semis_price",
-    "spread_13w": -0.2564,
+    "spread_13w": -0.1483,
     "ratio": [
       {
-        "date": "2023-12-29",
+        "date": "2024-01-05",
         "value": 100.0
       },
       {
-        "date": "2024-01-05",
-        "value": 110.45
-      },
-      {
         "date": "2024-01-12",
-        "value": 102.92
+        "value": 93.18
       },
       {
         "date": "2024-01-19",
-        "value": 92.36
+        "value": 83.62
       },
       {
         "date": "2024-01-26",
-        "value": 92.26
+        "value": 83.53
       },
       {
         "date": "2024-02-02",
-        "value": 93.81
+        "value": 84.93
       },
       {
         "date": "2024-02-09",
-        "value": 96.07
+        "value": 86.98
       },
       {
         "date": "2024-02-16",
-        "value": 107.39
+        "value": 97.23
       },
       {
         "date": "2024-02-23",
-        "value": 101.01
+        "value": 91.45
       },
       {
         "date": "2024-03-01",
-        "value": 117.6
+        "value": 106.47
       },
       {
         "date": "2024-03-08",
-        "value": 126.09
+        "value": 114.16
       },
       {
         "date": "2024-03-15",
-        "value": 132.34
+        "value": 119.81
       },
       {
         "date": "2024-03-22",
-        "value": 116.38
+        "value": 105.36
       },
       {
         "date": "2024-03-29",
-        "value": 129.04
+        "value": 116.82
       },
       {
         "date": "2024-04-05",
-        "value": 126.56
+        "value": 114.59
       },
       {
         "date": "2024-04-12",
-        "value": 126.48
+        "value": 114.51
       },
       {
         "date": "2024-04-19",
-        "value": 133.12
+        "value": 120.52
       },
       {
         "date": "2024-04-26",
-        "value": 121.68
+        "value": 110.16
       },
       {
         "date": "2024-05-03",
-        "value": 119.98
+        "value": 108.62
       },
       {
         "date": "2024-05-10",
-        "value": 113.08
+        "value": 102.38
       },
       {
         "date": "2024-05-17",
-        "value": 120.96
+        "value": 109.51
       },
       {
         "date": "2024-05-24",
-        "value": 116.53
+        "value": 105.5
       },
       {
         "date": "2024-05-31",
-        "value": 116.58
+        "value": 105.54
       },
       {
         "date": "2024-06-07",
-        "value": 114.2
+        "value": 103.4
       },
       {
         "date": "2024-06-14",
-        "value": 102.35
+        "value": 92.67
       },
       {
         "date": "2024-06-21",
-        "value": 100.51
+        "value": 91.0
       },
       {
         "date": "2024-06-28",
-        "value": 96.11
+        "value": 87.01
       },
       {
         "date": "2024-07-05",
-        "value": 87.26
+        "value": 79.0
       },
       {
         "date": "2024-07-12",
-        "value": 87.63
+        "value": 79.34
       },
       {
         "date": "2024-07-19",
-        "value": 111.67
+        "value": 101.1
       },
       {
         "date": "2024-07-26",
-        "value": 117.39
+        "value": 106.28
       },
       {
         "date": "2024-08-02",
-        "value": 116.79
+        "value": 105.74
       },
       {
         "date": "2024-08-09",
-        "value": 112.47
+        "value": 101.82
       },
       {
         "date": "2024-08-16",
-        "value": 99.16
+        "value": 89.77
       },
       {
         "date": "2024-08-23",
-        "value": 107.18
+        "value": 97.04
       },
       {
         "date": "2024-08-30",
-        "value": 100.87
+        "value": 91.32
       },
       {
         "date": "2024-09-06",
-        "value": 104.23
+        "value": 94.36
       },
       {
         "date": "2024-09-13",
-        "value": 106.2
+        "value": 96.15
       },
       {
         "date": "2024-09-20",
-        "value": 110.34
+        "value": 99.89
       },
       {
         "date": "2024-09-27",
-        "value": 110.31
+        "value": 99.87
       },
       {
         "date": "2024-10-04",
-        "value": 104.03
+        "value": 94.19
       },
       {
         "date": "2024-10-11",
-        "value": 101.05
+        "value": 91.49
       },
       {
         "date": "2024-10-18",
-        "value": 113.0
+        "value": 102.3
       },
       {
         "date": "2024-10-25",
-        "value": 109.43
+        "value": 99.07
       },
       {
         "date": "2024-11-01",
-        "value": 117.92
+        "value": 106.76
       },
       {
         "date": "2024-11-08",
-        "value": 122.6
+        "value": 111.0
       },
       {
         "date": "2024-11-15",
-        "value": 157.64
+        "value": 142.72
       },
       {
         "date": "2024-11-22",
-        "value": 168.1
+        "value": 152.19
       },
       {
         "date": "2024-11-29",
-        "value": 167.2
+        "value": 151.37
       },
       {
         "date": "2024-12-06",
-        "value": 166.95
+        "value": 151.15
       },
       {
         "date": "2024-12-13",
-        "value": 168.92
+        "value": 152.93
       },
       {
         "date": "2024-12-20",
-        "value": 167.3
+        "value": 151.47
       },
       {
         "date": "2024-12-27",
-        "value": 156.77
+        "value": 141.93
       },
       {
         "date": "2025-01-03",
-        "value": 161.07
+        "value": 145.83
       },
       {
         "date": "2025-01-10",
-        "value": 158.44
+        "value": 143.44
       },
       {
         "date": "2025-01-17",
-        "value": 167.28
+        "value": 151.45
       },
       {
         "date": "2025-01-24",
-        "value": 165.74
+        "value": 150.06
       },
       {
         "date": "2025-01-31",
-        "value": 173.83
+        "value": 157.38
       },
       {
         "date": "2025-02-07",
-        "value": 162.93
+        "value": 147.51
       },
       {
         "date": "2025-02-14",
-        "value": 159.65
+        "value": 144.54
       },
       {
         "date": "2025-02-21",
-        "value": 159.01
+        "value": 143.97
       },
       {
         "date": "2025-02-28",
-        "value": 149.9
+        "value": 135.71
       },
       {
         "date": "2025-03-07",
-        "value": 159.37
+        "value": 144.28
       },
       {
         "date": "2025-03-14",
-        "value": 153.26
+        "value": 138.76
       },
       {
         "date": "2025-03-21",
-        "value": 154.63
+        "value": 139.99
       },
       {
         "date": "2025-03-28",
-        "value": 164.41
+        "value": 148.85
       },
       {
         "date": "2025-04-04",
-        "value": 191.77
+        "value": 173.63
       },
       {
         "date": "2025-04-11",
-        "value": 171.33
+        "value": 155.12
       },
       {
         "date": "2025-04-18",
-        "value": 181.39
+        "value": 164.23
       },
       {
         "date": "2025-04-25",
-        "value": 184.79
+        "value": 167.31
       },
       {
         "date": "2025-05-02",
-        "value": 182.97
+        "value": 165.66
       },
       {
         "date": "2025-05-09",
-        "value": 190.61
+        "value": 172.57
       },
       {
         "date": "2025-05-16",
-        "value": 173.68
+        "value": 157.24
       },
       {
         "date": "2025-05-23",
-        "value": 186.86
+        "value": 169.18
       },
       {
         "date": "2025-05-30",
-        "value": 179.39
+        "value": 162.41
       },
       {
         "date": "2025-06-06",
-        "value": 170.81
+        "value": 154.65
       },
       {
         "date": "2025-06-13",
-        "value": 170.72
+        "value": 154.56
       },
       {
         "date": "2025-06-20",
-        "value": 164.15
+        "value": 148.61
       },
       {
         "date": "2025-06-27",
-        "value": 159.06
+        "value": 144.01
       },
       {
         "date": "2025-07-04",
-        "value": 157.52
+        "value": 142.62
       },
       {
         "date": "2025-07-11",
-        "value": 169.04
+        "value": 153.04
       },
       {
         "date": "2025-07-18",
-        "value": 168.09
+        "value": 152.19
       },
       {
         "date": "2025-07-25",
-        "value": 169.21
+        "value": 153.2
       },
       {
         "date": "2025-08-01",
-        "value": 165.04
+        "value": 149.42
       },
       {
         "date": "2025-08-08",
-        "value": 164.4
+        "value": 148.84
       },
       {
         "date": "2025-08-15",
-        "value": 164.21
+        "value": 148.67
       },
       {
         "date": "2025-08-22",
-        "value": 164.6
+        "value": 149.02
       },
       {
         "date": "2025-08-29",
-        "value": 154.44
+        "value": 139.82
       },
       {
         "date": "2025-09-05",
-        "value": 156.02
+        "value": 141.26
       },
       {
         "date": "2025-09-12",
-        "value": 157.77
+        "value": 142.84
       },
       {
         "date": "2025-09-19",
-        "value": 151.54
+        "value": 137.2
       },
       {
         "date": "2025-09-26",
-        "value": 140.98
+        "value": 127.64
       },
       {
         "date": "2025-10-03",
-        "value": 150.18
+        "value": 135.97
       },
       {
         "date": "2025-10-10",
-        "value": 143.91
+        "value": 130.29
       },
       {
         "date": "2025-10-17",
-        "value": 128.43
+        "value": 116.27
       },
       {
         "date": "2025-10-24",
-        "value": 130.77
+        "value": 118.39
       },
       {
         "date": "2025-10-31",
-        "value": 124.8
+        "value": 112.99
       },
       {
         "date": "2025-11-07",
-        "value": 122.8
+        "value": 111.18
       },
       {
         "date": "2025-11-14",
-        "value": 113.16
+        "value": 102.45
       },
       {
         "date": "2025-11-21",
-        "value": 107.9
+        "value": 97.69
       },
       {
         "date": "2025-11-28",
-        "value": 106.73
+        "value": 96.63
       },
       {
         "date": "2025-12-05",
-        "value": 101.44
+        "value": 91.84
       },
       {
         "date": "2025-12-12",
-        "value": 105.42
+        "value": 95.44
       },
       {
         "date": "2025-12-19",
-        "value": 102.28
+        "value": 92.6
       },
       {
         "date": "2025-12-26",
-        "value": 98.37
+        "value": 89.06
       },
       {
         "date": "2026-01-02",
-        "value": 99.33
+        "value": 89.93
       },
       {
         "date": "2026-01-09",
-        "value": 95.87
+        "value": 86.8
       },
       {
         "date": "2026-01-16",
-        "value": 98.36
+        "value": 89.05
       },
       {
         "date": "2026-01-23",
-        "value": 92.23
+        "value": 83.5
       },
       {
         "date": "2026-01-30",
-        "value": 85.96
+        "value": 77.83
       },
       {
         "date": "2026-02-06",
-        "value": 72.42
+        "value": 65.57
       },
       {
         "date": "2026-02-13",
-        "value": 69.62
+        "value": 63.04
       },
       {
         "date": "2026-02-20",
-        "value": 67.55
+        "value": 61.16
       },
       {
         "date": "2026-02-27",
-        "value": 66.84
+        "value": 60.51
       },
       {
         "date": "2026-03-06",
-        "value": 73.81
+        "value": 66.83
       },
       {
         "date": "2026-03-13",
-        "value": 75.54
+        "value": 68.39
       },
       {
         "date": "2026-03-20",
-        "value": 75.57
+        "value": 68.42
       },
       {
         "date": "2026-03-27",
-        "value": 73.08
+        "value": 66.16
       },
       {
         "date": "2026-04-03",
-        "value": 70.33
+        "value": 63.68
       },
       {
         "date": "2026-04-10",
-        "value": 68.87
+        "value": 62.35
       },
       {
         "date": "2026-04-17",
-        "value": 68.5
+        "value": 62.02
       },
       {
         "date": "2026-04-24",
-        "value": 63.05
+        "value": 57.08
       },
       {
         "date": "2026-05-01",
-        "value": 63.22
+        "value": 57.24
       },
       {
         "date": "2026-05-08",
-        "value": 58.35
+        "value": 52.83
       },
       {
         "date": "2026-05-15",
-        "value": 58.59
+        "value": 53.04
       },
       {
         "date": "2026-05-22",
-        "value": 54.0
+        "value": 48.89
       },
       {
         "date": "2026-05-29",
-        "value": 50.5
+        "value": 45.72
       },
       {
         "date": "2026-06-05",
-        "value": 44.09
+        "value": 39.91
       },
       {
         "date": "2026-06-12",
-        "value": 42.25
+        "value": 38.26
       },
       {
         "date": "2026-06-19",
-        "value": 39.7
+        "value": 35.94
       },
       {
         "date": "2026-06-26",
-        "value": 40.45
+        "value": 36.63
       },
       {
         "date": "2026-07-03",
-        "value": 43.53
+        "value": 39.41
       },
       {
         "date": "2026-07-10",
-        "value": 43.27
+        "value": 39.17
       },
       {
         "date": "2026-07-17",
-        "value": 47.33
+        "value": 42.85
       },
       {
         "date": "2026-07-24",
-        "value": 47.09
+        "value": 42.63
       },
       {
         "date": "2026-07-31",
-        "value": 47.91
+        "value": 43.37
       },
       {
         "date": "2026-08-07",
-        "value": 45.9
+        "value": 41.56
       },
       {
         "date": "2026-08-14",
-        "value": 44.17
+        "value": 39.99
       },
       {
         "date": "2026-08-21",
-        "value": 57.63
+        "value": 52.17
       },
       {
         "date": "2026-08-28",
-        "value": 58.01
+        "value": 52.52
       },
       {
         "date": "2026-09-04",
-        "value": 57.93
+        "value": 52.45
       },
       {
         "date": "2026-09-11",
-        "value": 55.96
+        "value": 50.67
       },
       {
         "date": "2026-09-18",
-        "value": 58.21
+        "value": 52.7
       },
       {
         "date": "2026-09-25",
-        "value": 57.12
+        "value": 51.71
       },
       {
         "date": "2026-10-02",
-        "value": 55.24
+        "value": 50.01
       },
       {
         "date": "2026-10-09",
-        "value": 56.4
+        "value": 51.07
       },
       {
         "date": "2026-10-16",
-        "value": 62.25
+        "value": 56.35
       },
       {
         "date": "2026-10-23",
-        "value": 63.4
+        "value": 57.4
       },
       {
         "date": "2026-10-30",
-        "value": 60.91
+        "value": 55.15
       },
       {
         "date": "2026-11-06",
-        "value": 67.31
+        "value": 60.94
       },
       {
         "date": "2026-11-13",
-        "value": 57.8
+        "value": 52.33
       },
       {
         "date": "2026-11-20",
-        "value": 60.59
+        "value": 54.86
       },
       {
         "date": "2026-11-27",
-        "value": 56.08
+        "value": 50.78
       },
       {
         "date": "2026-12-04",
-        "value": 42.42
+        "value": 38.41
       },
       {
         "date": "2026-12-11",
-        "value": 45.31
+        "value": 41.02
       },
       {
         "date": "2026-12-18",
-        "value": 40.04
+        "value": 36.25
+      },
+      {
+        "date": "2026-12-25",
+        "value": 41.37
       }
     ]
   },
   "schema_version": "2.0",
   "sector_rotation": {
     "schema_version": "1.0",
-    "computed_at": "2026-12-25T18:39:44.232726Z",
+    "computed_at": "2026-12-30T02:56:15.207734Z",
     "status": "complete",
     "signal_status": "descriptive_not_backtested",
     "universe": "select_sector_spdr_11",
     "benchmark": "SPY",
-    "price_as_of": "2026-12-24",
-    "fund_flow_as_of": "2026-12-23",
-    "options_as_of": "2026-12-18",
+    "price_as_of": "2026-12-29",
+    "fund_flow_as_of": "2026-12-28",
+    "options_as_of": "2026-12-24",
     "price_basis": "yahoo_adjusted_close",
     "coverage": {
       "expected_sectors": 11,
@@ -2921,18 +2921,17 @@
     },
     "opportunities": {
       "leaders": [
-        "health_care",
         "energy",
-        "communication_services"
+        "health_care",
+        "consumer_staples"
       ],
       "laggards": [
-        "utilities",
+        "materials",
         "industrials",
         "technology"
       ],
       "improving": [
-        "technology",
-        "industrials"
+        "technology"
       ],
       "strongest_inflows": [
         "real_estate",
@@ -2940,109 +2939,57 @@
         "technology"
       ],
       "most_active_options": [
-        "real_estate",
         "industrials",
-        "utilities"
+        "communication_services",
+        "financials"
       ]
     },
     "sectors": [
       {
-        "id": "health_care",
-        "name": "Health Care",
-        "price_as_of": "2026-12-24",
-        "return_21d": -0.013677,
-        "return_63d": 0.065256,
-        "return_126d": 0.131687,
-        "excess_21d": -0.046338,
-        "excess_63d": 0.103182,
-        "excess_126d": 0.110651,
-        "relative_strength": 0.106917,
-        "acceleration": -0.080732,
-        "absolute_trend": 0.94952,
-        "above_200d": true,
-        "phase": "weakening",
-        "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 46716526935.91,
-          "flow_1d_usd": -17977206.9,
-          "flow_5d_usd": 562490765.3,
-          "flow_20d_usd": -564300694.85,
-          "flow_5d_pct_aum": 0.012413,
-          "flow_20d_pct_aum": -0.01163,
-          "flow_20d_z": -0.585,
-          "history_observations": 252,
-          "split_adjustments": 0
-        },
-        "price_score": 100.0,
-        "rank": 1,
-        "ticker": "XLV",
-        "options_activity": {
-          "evidence_level": "cleared_activity",
-          "direction": null,
-          "trade_side": "unavailable",
-          "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 95779,
-          "put_volume": 111758,
-          "total_volume": 207537,
-          "put_call_ratio": 1.1668,
-          "prior_month_daily_average": 41642.35,
-          "activity_ratio": 0.997,
-          "excluded_adjusted_roots": [
-            "1XLV",
-            "2XLV"
-          ]
-        },
-        "flow_confirmation": "supports"
-      },
-      {
         "id": "energy",
         "name": "Energy",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.033257,
-        "return_63d": 0.007294,
-        "return_126d": 0.154983,
-        "excess_21d": 0.000597,
-        "excess_63d": 0.045221,
-        "excess_126d": 0.133947,
-        "relative_strength": 0.089584,
-        "acceleration": -0.014477,
-        "absolute_trend": 0.813589,
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.029732,
+        "return_63d": 0.031842,
+        "return_126d": 0.18509,
+        "excess_21d": 0.01562,
+        "excess_63d": 0.065819,
+        "excess_126d": 0.193516,
+        "relative_strength": 0.129667,
+        "acceleration": -0.00632,
+        "absolute_trend": 0.969436,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 38441777810.16,
-          "flow_1d_usd": 209190749.4,
-          "flow_5d_usd": 254451293.8,
-          "flow_20d_usd": -109702790.95,
-          "flow_5d_pct_aum": 0.007164,
-          "flow_20d_pct_aum": -0.002894,
-          "flow_20d_z": 0.136,
+          "as_of": "2026-12-28",
+          "aum_usd": 38930202885.93,
+          "flow_1d_usd": -18695519.1,
+          "flow_5d_usd": 275062747.15,
+          "flow_20d_usd": -214519812.05,
+          "flow_5d_pct_aum": 0.007381,
+          "flow_20d_pct_aum": -0.005531,
+          "flow_20d_z": 0.022,
           "history_observations": 252,
           "split_adjustments": 1
         },
-        "price_score": 90.0,
-        "rank": 2,
+        "price_score": 96.5,
+        "rank": 1,
         "ticker": "XLE",
         "options_activity": {
           "evidence_level": "cleared_activity",
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 680331,
-          "put_volume": 321578,
-          "total_volume": 1001909,
-          "put_call_ratio": 0.4727,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 155674,
+          "put_volume": 119205,
+          "total_volume": 274879,
+          "put_call_ratio": 0.7657,
           "prior_month_daily_average": 181552.4,
-          "activity_ratio": 1.104,
+          "activity_ratio": 0.379,
           "excluded_adjusted_roots": [
             "2XLE"
           ]
@@ -3050,50 +2997,153 @@
         "flow_confirmation": "supports"
       },
       {
-        "id": "communication_services",
-        "name": "Communication Services",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.125473,
-        "return_63d": 0.047147,
-        "return_126d": 0.112336,
-        "excess_21d": 0.092812,
-        "excess_63d": 0.085074,
-        "excess_126d": 0.0913,
-        "relative_strength": 0.088187,
-        "acceleration": 0.064454,
-        "absolute_trend": 0.691285,
+        "id": "health_care",
+        "name": "Health Care",
+        "price_as_of": "2026-12-29",
+        "return_21d": -0.009592,
+        "return_63d": 0.066347,
+        "return_126d": 0.143487,
+        "excess_21d": -0.023703,
+        "excess_63d": 0.100325,
+        "excess_126d": 0.151912,
+        "relative_strength": 0.126118,
+        "acceleration": -0.057145,
+        "absolute_trend": 1.035595,
         "above_200d": true,
-        "phase": "leading",
+        "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 24147226093.37,
-          "flow_1d_usd": -116596939.0,
-          "flow_5d_usd": 497675131.4,
-          "flow_20d_usd": 52443873.2,
-          "flow_5d_pct_aum": 0.022553,
-          "flow_20d_pct_aum": 0.002428,
-          "flow_20d_z": 0.499,
+          "as_of": "2026-12-28",
+          "aum_usd": 47353905885.79,
+          "flow_1d_usd": 0.0,
+          "flow_5d_usd": 780248579.45,
+          "flow_20d_usd": 443161933.3,
+          "flow_5d_pct_aum": 0.017071,
+          "flow_20d_pct_aum": 0.009315,
+          "flow_20d_z": 0.723,
+          "history_observations": 252,
+          "split_adjustments": 0
+        },
+        "price_score": 93.5,
+        "rank": 2,
+        "ticker": "XLV",
+        "options_activity": {
+          "evidence_level": "cleared_activity",
+          "direction": null,
+          "trade_side": "unavailable",
+          "open_close": "unavailable",
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 38165,
+          "put_volume": 30841,
+          "total_volume": 69006,
+          "put_call_ratio": 0.8081,
+          "prior_month_daily_average": 41642.35,
+          "activity_ratio": 0.414,
+          "excluded_adjusted_roots": [
+            "1XLV",
+            "2XLV"
+          ]
+        },
+        "flow_confirmation": "diverges"
+      },
+      {
+        "id": "consumer_staples",
+        "name": "Consumer Staples",
+        "price_as_of": "2026-12-29",
+        "return_21d": -0.027778,
+        "return_63d": 0.096487,
+        "return_126d": 0.088247,
+        "excess_21d": -0.041889,
+        "excess_63d": 0.130464,
+        "excess_126d": 0.096672,
+        "relative_strength": 0.113568,
+        "acceleration": -0.085377,
+        "absolute_trend": 0.683984,
+        "above_200d": true,
+        "phase": "weakening",
+        "fund_flow": {
+          "as_of": "2026-12-28",
+          "aum_usd": 15614306190.55,
+          "flow_1d_usd": -17852898.2,
+          "flow_5d_usd": 439469878.25,
+          "flow_20d_usd": -161874701.4,
+          "flow_5d_pct_aum": 0.029024,
+          "flow_20d_pct_aum": -0.009893,
+          "flow_20d_z": -0.27,
           "history_observations": 252,
           "split_adjustments": 0
         },
         "price_score": 80.0,
         "rank": 3,
+        "ticker": "XLP",
+        "options_activity": {
+          "evidence_level": "cleared_activity",
+          "direction": null,
+          "trade_side": "unavailable",
+          "open_close": "unavailable",
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 25101,
+          "put_volume": 76861,
+          "total_volume": 101962,
+          "put_call_ratio": 3.0621,
+          "prior_month_daily_average": 134784.65,
+          "activity_ratio": 0.189,
+          "excluded_adjusted_roots": [
+            "2XLP"
+          ]
+        },
+        "flow_confirmation": "supports"
+      },
+      {
+        "id": "communication_services",
+        "name": "Communication Services",
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.0797,
+        "return_63d": 0.043249,
+        "return_126d": 0.086252,
+        "excess_21d": 0.065589,
+        "excess_63d": 0.077227,
+        "excess_126d": 0.094677,
+        "relative_strength": 0.085952,
+        "acceleration": 0.039846,
+        "absolute_trend": 0.53295,
+        "above_200d": true,
+        "phase": "leading",
+        "fund_flow": {
+          "as_of": "2026-12-28",
+          "aum_usd": 24246813930.56,
+          "flow_1d_usd": 23392970.6,
+          "flow_5d_usd": 383860894.0,
+          "flow_20d_usd": 171385443.8,
+          "flow_5d_pct_aum": 0.016509,
+          "flow_20d_pct_aum": 0.007745,
+          "flow_20d_z": 0.737,
+          "history_observations": 252,
+          "split_adjustments": 0
+        },
+        "price_score": 70.0,
+        "rank": 4,
         "ticker": "XLC",
         "options_activity": {
           "evidence_level": "cleared_activity",
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 5240,
-          "put_volume": 6789,
-          "total_volume": 12029,
-          "put_call_ratio": 1.2956,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 9213,
+          "put_volume": 7333,
+          "total_volume": 16546,
+          "put_call_ratio": 0.7959,
           "prior_month_daily_average": 4997.85,
-          "activity_ratio": 0.481,
+          "activity_ratio": 0.828,
           "excluded_adjusted_roots": [
             "2XLC"
           ]
@@ -3101,132 +3151,78 @@
         "flow_confirmation": "supports"
       },
       {
-        "id": "consumer_staples",
-        "name": "Consumer Staples",
-        "price_as_of": "2026-12-24",
-        "return_21d": -0.021689,
-        "return_63d": 0.091344,
-        "return_126d": 0.066116,
-        "excess_21d": -0.054349,
-        "excess_63d": 0.12927,
-        "excess_126d": 0.04508,
-        "relative_strength": 0.087175,
-        "acceleration": -0.097439,
-        "absolute_trend": 0.511214,
+        "id": "real_estate",
+        "name": "Real Estate",
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.026089,
+        "return_63d": 0.091624,
+        "return_126d": 0.036966,
+        "excess_21d": 0.011977,
+        "excess_63d": 0.125602,
+        "excess_126d": 0.045391,
+        "relative_strength": 0.085497,
+        "acceleration": -0.02989,
+        "absolute_trend": 0.329956,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 15382791118.6,
-          "flow_1d_usd": -419759281.25,
-          "flow_5d_usd": 271427096.3,
-          "flow_20d_usd": 363725547.95,
-          "flow_5d_pct_aum": 0.018099,
-          "flow_20d_pct_aum": 0.023274,
-          "flow_20d_z": 0.744,
+          "as_of": "2026-12-28",
+          "aum_usd": 8843232568.8,
+          "flow_1d_usd": 0.0,
+          "flow_5d_usd": 259056184.05,
+          "flow_20d_usd": 286404200.75,
+          "flow_5d_pct_aum": 0.030804,
+          "flow_20d_pct_aum": 0.034296,
+          "flow_20d_z": 1.366,
           "history_observations": 252,
           "split_adjustments": 0
         },
-        "price_score": 70.0,
-        "rank": 4,
-        "ticker": "XLP",
-        "options_activity": {
-          "evidence_level": "cleared_activity",
-          "direction": null,
-          "trade_side": "unavailable",
-          "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 108257,
-          "put_volume": 409717,
-          "total_volume": 517974,
-          "put_call_ratio": 3.7847,
-          "prior_month_daily_average": 134784.65,
-          "activity_ratio": 0.769,
-          "excluded_adjusted_roots": [
-            "2XLP"
-          ]
-        },
-        "flow_confirmation": "diverges"
-      },
-      {
-        "id": "consumer_discretionary",
-        "name": "Consumer Discretionary",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.013213,
-        "return_63d": 0.075963,
-        "return_126d": 0.044283,
-        "excess_21d": -0.019448,
-        "excess_63d": 0.11389,
-        "excess_126d": 0.023247,
-        "relative_strength": 0.068568,
-        "acceleration": -0.057411,
-        "absolute_trend": 0.270186,
-        "above_200d": true,
-        "phase": "weakening",
-        "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 23142442857.93,
-          "flow_1d_usd": 35529691.8,
-          "flow_5d_usd": 678773826.7,
-          "flow_20d_usd": 574720569.5,
-          "flow_5d_pct_aum": 0.031568,
-          "flow_20d_pct_aum": 0.025595,
-          "flow_20d_z": 1.209,
-          "history_observations": 252,
-          "split_adjustments": 1
-        },
         "price_score": 56.5,
         "rank": 5,
-        "ticker": "XLY",
+        "ticker": "XLRE",
         "options_activity": {
           "evidence_level": "cleared_activity",
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 23798,
-          "put_volume": 32554,
-          "total_volume": 56352,
-          "put_call_ratio": 1.3679,
-          "prior_month_daily_average": 10164.8,
-          "activity_ratio": 1.109,
-          "excluded_adjusted_roots": [
-            "1XLY",
-            "2XLY"
-          ]
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 662,
+          "put_volume": 199,
+          "total_volume": 861,
+          "put_call_ratio": 0.3006,
+          "prior_month_daily_average": 796.2,
+          "activity_ratio": 0.27,
+          "excluded_adjusted_roots": []
         },
         "flow_confirmation": "diverges"
       },
       {
         "id": "financials",
         "name": "Financials",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.003708,
-        "return_63d": 0.026603,
-        "return_126d": 0.053566,
-        "excess_21d": -0.028952,
-        "excess_63d": 0.064529,
-        "excess_126d": 0.03253,
-        "relative_strength": 0.048529,
-        "acceleration": -0.050462,
-        "absolute_trend": 0.408703,
+        "price_as_of": "2026-12-29",
+        "return_21d": -0.017152,
+        "return_63d": 0.039533,
+        "return_126d": 0.0505,
+        "excess_21d": -0.031263,
+        "excess_63d": 0.073511,
+        "excess_126d": 0.058925,
+        "relative_strength": 0.066218,
+        "acceleration": -0.055767,
+        "absolute_trend": 0.389058,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 49778602506.51,
-          "flow_1d_usd": -613491370.05,
-          "flow_5d_usd": -919373115.5,
-          "flow_20d_usd": -2366585842.4,
-          "flow_5d_pct_aum": -0.018932,
-          "flow_20d_pct_aum": -0.044912,
-          "flow_20d_z": -1.139,
+          "as_of": "2026-12-28",
+          "aum_usd": 49403451900.37,
+          "flow_1d_usd": -2800028.8,
+          "flow_5d_usd": -1379975986.4,
+          "flow_20d_usd": -3204959071.3,
+          "flow_5d_pct_aum": -0.027719,
+          "flow_20d_pct_aum": -0.059697,
+          "flow_20d_z": -1.535,
           "history_observations": 252,
           "split_adjustments": 0
         },
@@ -3238,168 +3234,119 @@
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 445178,
-          "put_volume": 1165824,
-          "total_volume": 1611002,
-          "put_call_ratio": 2.6188,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 225534,
+          "put_volume": 528944,
+          "total_volume": 754478,
+          "put_call_ratio": 2.3453,
           "prior_month_daily_average": 303531.1,
-          "activity_ratio": 1.062,
+          "activity_ratio": 0.621,
           "excluded_adjusted_roots": [
-            "1XLF",
             "2XLF"
           ]
         },
         "flow_confirmation": "supports"
       },
       {
-        "id": "real_estate",
-        "name": "Real Estate",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.048278,
-        "return_63d": 0.09298,
-        "return_126d": 0.016519,
-        "excess_21d": 0.015617,
-        "excess_63d": 0.130907,
-        "excess_126d": -0.004517,
-        "relative_strength": 0.063195,
-        "acceleration": -0.028018,
-        "absolute_trend": 0.147757,
+        "id": "consumer_discretionary",
+        "name": "Consumer Discretionary",
+        "price_as_of": "2026-12-29",
+        "return_21d": -0.01069,
+        "return_63d": 0.083829,
+        "return_126d": 0.014188,
+        "excess_21d": -0.024801,
+        "excess_63d": 0.117806,
+        "excess_126d": 0.022613,
+        "relative_strength": 0.07021,
+        "acceleration": -0.06407,
+        "absolute_trend": 0.087245,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 8683172511.65,
-          "flow_1d_usd": 6696534.0,
-          "flow_5d_usd": 195930522.7,
-          "flow_20d_usd": 295748941.15,
-          "flow_5d_pct_aum": 0.023561,
-          "flow_20d_pct_aum": 0.036258,
-          "flow_20d_z": 1.528,
+          "as_of": "2026-12-28",
+          "aum_usd": 23266732135.7,
+          "flow_1d_usd": -23710533.6,
+          "flow_5d_usd": 702244157.45,
+          "flow_20d_usd": 546192936.25,
+          "flow_5d_pct_aum": 0.03137,
+          "flow_20d_pct_aum": 0.023739,
+          "flow_20d_z": 1.118,
           "history_observations": 252,
-          "split_adjustments": 0
+          "split_adjustments": 1
         },
         "price_score": 46.5,
         "rank": 7,
-        "ticker": "XLRE",
+        "ticker": "XLY",
         "options_activity": {
           "evidence_level": "cleared_activity",
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 8689,
-          "put_volume": 453,
-          "total_volume": 9142,
-          "put_call_ratio": 0.0521,
-          "prior_month_daily_average": 796.2,
-          "activity_ratio": 2.296,
-          "excluded_adjusted_roots": []
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 6702,
+          "put_volume": 11628,
+          "total_volume": 18330,
+          "put_call_ratio": 1.735,
+          "prior_month_daily_average": 10164.8,
+          "activity_ratio": 0.451,
+          "excluded_adjusted_roots": [
+            "1XLY",
+            "2XLY"
+          ]
         },
         "flow_confirmation": "diverges"
       },
       {
-        "id": "materials",
-        "name": "Materials",
-        "price_as_of": "2026-12-24",
-        "return_21d": -0.000585,
-        "return_63d": 0.006817,
-        "return_126d": -0.024098,
-        "excess_21d": -0.033245,
-        "excess_63d": 0.044744,
-        "excess_126d": -0.045134,
-        "relative_strength": -0.000195,
-        "acceleration": -0.04816,
-        "absolute_trend": -0.161294,
-        "above_200d": false,
-        "phase": "lagging",
-        "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 7802167390.92,
-          "flow_1d_usd": 2465179.5,
-          "flow_5d_usd": 128880314.15,
-          "flow_20d_usd": -33333996.45,
-          "flow_5d_pct_aum": 0.017277,
-          "flow_20d_pct_aum": -0.004181,
-          "flow_20d_z": -0.404,
-          "history_observations": 252,
-          "split_adjustments": 1
-        },
-        "price_score": 23.5,
-        "rank": 8,
-        "ticker": "XLB",
-        "options_activity": {
-          "evidence_level": "cleared_activity",
-          "direction": null,
-          "trade_side": "unavailable",
-          "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 18146,
-          "put_volume": 32038,
-          "total_volume": 50184,
-          "put_call_ratio": 1.7656,
-          "prior_month_daily_average": 15324.4,
-          "activity_ratio": 0.655,
-          "excluded_adjusted_roots": [
-            "2XLB"
-          ]
-        },
-        "flow_confirmation": "supports"
-      },
-      {
         "id": "utilities",
         "name": "Utilities",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.014838,
-        "return_63d": 0.108744,
-        "return_126d": -0.040356,
-        "excess_21d": -0.017822,
-        "excess_63d": 0.14667,
-        "excess_126d": -0.061392,
-        "relative_strength": 0.042639,
-        "acceleration": -0.066712,
-        "absolute_trend": -0.367047,
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.004972,
+        "return_63d": 0.101403,
+        "return_126d": -0.023857,
+        "excess_21d": -0.009139,
+        "excess_63d": 0.135381,
+        "excess_126d": -0.015432,
+        "relative_strength": 0.059974,
+        "acceleration": -0.054266,
+        "absolute_trend": -0.219817,
         "above_200d": true,
         "phase": "weakening",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 22939790184.62,
-          "flow_1d_usd": 106183004.9,
-          "flow_5d_usd": -82519134.0,
-          "flow_20d_usd": -167539645.55,
-          "flow_5d_pct_aum": -0.003701,
-          "flow_20d_pct_aum": -0.007236,
-          "flow_20d_z": -0.33,
+          "as_of": "2026-12-28",
+          "aum_usd": 23135781095.23,
+          "flow_1d_usd": 15272631.15,
+          "flow_5d_usd": 182037062.15,
+          "flow_20d_usd": -191525130.35,
+          "flow_5d_pct_aum": 0.008054,
+          "flow_20d_pct_aum": -0.008192,
+          "flow_20d_z": -0.368,
           "history_observations": 252,
           "split_adjustments": 1
         },
-        "price_score": 19.5,
-        "rank": 9,
+        "price_score": 26.5,
+        "rank": 8,
         "ticker": "XLU",
         "options_activity": {
           "evidence_level": "cleared_activity",
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 248181,
-          "put_volume": 181858,
-          "total_volume": 430039,
-          "put_call_ratio": 0.7328,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 53258,
+          "put_volume": 62966,
+          "total_volume": 116224,
+          "put_call_ratio": 1.1823,
           "prior_month_daily_average": 55072.25,
-          "activity_ratio": 1.562,
+          "activity_ratio": 0.528,
           "excluded_adjusted_roots": [
             "2XLU"
           ]
@@ -3407,33 +3354,84 @@
         "flow_confirmation": "supports"
       },
       {
+        "id": "materials",
+        "name": "Materials",
+        "price_as_of": "2026-12-29",
+        "return_21d": -0.034277,
+        "return_63d": 0.025988,
+        "return_126d": -0.004048,
+        "excess_21d": -0.048389,
+        "excess_63d": 0.059966,
+        "excess_126d": 0.004377,
+        "relative_strength": 0.032171,
+        "acceleration": -0.068377,
+        "absolute_trend": -0.027218,
+        "above_200d": false,
+        "phase": "weakening",
+        "fund_flow": {
+          "as_of": "2026-12-28",
+          "aum_usd": 7781084440.12,
+          "flow_1d_usd": 0.0,
+          "flow_5d_usd": -26326369.75,
+          "flow_20d_usd": 72465439.6,
+          "flow_5d_pct_aum": -0.003435,
+          "flow_20d_pct_aum": 0.008984,
+          "flow_20d_z": -0.16,
+          "history_observations": 252,
+          "split_adjustments": 1
+        },
+        "price_score": 23.5,
+        "rank": 9,
+        "ticker": "XLB",
+        "options_activity": {
+          "evidence_level": "cleared_activity",
+          "direction": null,
+          "trade_side": "unavailable",
+          "open_close": "unavailable",
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 6996,
+          "put_volume": 3573,
+          "total_volume": 10569,
+          "put_call_ratio": 0.5107,
+          "prior_month_daily_average": 15324.4,
+          "activity_ratio": 0.172,
+          "excluded_adjusted_roots": [
+            "2XLB"
+          ]
+        },
+        "flow_confirmation": "diverges"
+      },
+      {
         "id": "industrials",
         "name": "Industrials",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.051899,
-        "return_63d": -0.001239,
-        "return_126d": -0.059832,
-        "excess_21d": 0.019239,
-        "excess_63d": 0.036687,
-        "excess_126d": -0.080868,
-        "relative_strength": -0.022091,
-        "acceleration": 0.00701,
-        "absolute_trend": -0.360464,
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.024623,
+        "return_63d": 0.003289,
+        "return_126d": -0.084958,
+        "excess_21d": 0.010511,
+        "excess_63d": 0.037267,
+        "excess_126d": -0.076533,
+        "relative_strength": -0.019633,
+        "acceleration": -0.001911,
+        "absolute_trend": -0.51353,
         "above_200d": false,
-        "phase": "improving",
+        "phase": "lagging",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 30207815845.67,
-          "flow_1d_usd": -84296490.0,
-          "flow_5d_usd": -107449645.95,
-          "flow_20d_usd": -335229559.15,
-          "flow_5d_pct_aum": -0.003731,
-          "flow_20d_pct_aum": -0.011444,
-          "flow_20d_z": -0.821,
+          "as_of": "2026-12-28",
+          "aum_usd": 30383328195.87,
+          "flow_1d_usd": -33933445.2,
+          "flow_5d_usd": -93212322.9,
+          "flow_20d_usd": -364875528.75,
+          "flow_5d_pct_aum": -0.003127,
+          "flow_20d_pct_aum": -0.012155,
+          "flow_20d_z": -0.833,
           "history_observations": 252,
           "split_adjustments": 0
         },
-        "price_score": 10.0,
+        "price_score": 6.5,
         "rank": 10,
         "ticker": "XLI",
         "options_activity": {
@@ -3441,50 +3439,50 @@
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 40855,
-          "put_volume": 238809,
-          "total_volume": 279664,
-          "put_call_ratio": 5.8453,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 18833,
+          "put_volume": 106206,
+          "total_volume": 125039,
+          "put_call_ratio": 5.6394,
           "prior_month_daily_average": 29242.1,
-          "activity_ratio": 1.913,
+          "activity_ratio": 1.069,
           "excluded_adjusted_roots": [
             "2XLI"
           ]
         },
-        "flow_confirmation": "diverges"
+        "flow_confirmation": "supports"
       },
       {
         "id": "technology",
         "name": "Technology",
-        "price_as_of": "2026-12-24",
-        "return_21d": 0.066045,
-        "return_63d": -0.156627,
-        "return_126d": -0.075074,
-        "excess_21d": 0.033385,
-        "excess_63d": -0.118701,
-        "excess_126d": -0.09611,
-        "relative_strength": -0.107406,
-        "acceleration": 0.072952,
-        "absolute_trend": -0.246676,
+        "price_as_of": "2026-12-29",
+        "return_21d": 0.039205,
+        "return_63d": -0.155116,
+        "return_126d": -0.133275,
+        "excess_21d": 0.025094,
+        "excess_63d": -0.121139,
+        "excess_126d": -0.12485,
+        "relative_strength": -0.122994,
+        "acceleration": 0.065473,
+        "absolute_trend": -0.43806,
         "above_200d": false,
         "phase": "improving",
         "fund_flow": {
-          "as_of": "2026-12-23",
-          "aum_usd": 114718965025.2,
-          "flow_1d_usd": 684030962.0,
-          "flow_5d_usd": 624866196.45,
-          "flow_20d_usd": 1902568809.55,
-          "flow_5d_pct_aum": 0.005834,
-          "flow_20d_pct_aum": 0.017921,
-          "flow_20d_z": 1.083,
+          "as_of": "2026-12-28",
+          "aum_usd": 115156419993.75,
+          "flow_1d_usd": 50209045.5,
+          "flow_5d_usd": 656904842.65,
+          "flow_20d_usd": 1498072691.55,
+          "flow_5d_pct_aum": 0.005709,
+          "flow_20d_pct_aum": 0.013785,
+          "flow_20d_z": 0.766,
           "history_observations": 252,
           "split_adjustments": 1
         },
-        "price_score": 7.0,
+        "price_score": 3.5,
         "rank": 11,
         "ticker": "XLK",
         "options_activity": {
@@ -3492,18 +3490,17 @@
           "direction": null,
           "trade_side": "unavailable",
           "open_close": "unavailable",
-          "as_of": "2026-12-18",
-          "week_start": "2026-12-14",
-          "week_end": "2026-12-18",
-          "sessions": 5,
-          "call_volume": 64788,
-          "put_volume": 85592,
-          "total_volume": 150380,
-          "put_call_ratio": 1.3211,
+          "as_of": "2026-12-24",
+          "week_start": "2026-12-21",
+          "week_end": "2026-12-24",
+          "sessions": 4,
+          "call_volume": 44023,
+          "put_volume": 39098,
+          "total_volume": 83121,
+          "put_call_ratio": 0.8881,
           "prior_month_daily_average": 45957.05,
-          "activity_ratio": 0.654,
+          "activity_ratio": 0.452,
           "excluded_adjusted_roots": [
-            "1XLK",
             "2XLK"
           ]
         },
@@ -3518,10 +3515,10 @@
     ],
     "brief": {
       "headline": "Over the past year, crypto lost money while AI took in more.",
-      "short": "Over the past year crypto lost $29 billion and the iShares chip fund took in $15 billion.",
+      "short": "Over the past year crypto lost $28 billion and the iShares chip fund took in $14 billion.",
       "sentences": [
         "Five AI companies spent $691 billion on buildings and equipment in their latest 12 months. They borrowed $299 billion more than they repaid.",
-        "Crypto took in $134 billion in 2025 through stablecoins and its two largest funds, and lost $29 billion over the past year. Bitcoin still fell 6% in 2025.",
+        "Crypto took in $134 billion in 2025 through stablecoins and its two largest funds, and lost $28 billion over the past year. Bitcoin still fell 6% in 2025.",
         "The shift is slow. Week to week, Bitcoin shows no clear link with AI stocks taking the lead."
       ],
       "matches": {
@@ -3550,7 +3547,7 @@
           "match": false
         },
         "past": {
-          "text": "+$15B",
+          "text": "+$14B",
           "match": true
         }
       },
@@ -3562,7 +3559,7 @@
           "match": false
         },
         "past": {
-          "text": "\u2212$29B",
+          "text": "\u2212$28B",
           "match": true
         }
       },
@@ -3586,8 +3583,8 @@
         "weeks": 52
       },
       "past": {
-        "beta": -0.11,
-        "t": -0.3,
+        "beta": -0.21,
+        "t": -0.6,
         "weeks": 52
       }
     },
@@ -3599,9 +3596,9 @@
         "values": {
           "2024": -667.9,
           "2025": -287.5,
-          "past": 218.4
+          "past": 202.6
         },
-        "as_of": "2026-12-16"
+        "as_of": "2026-12-23"
       },
       {
         "id": "m2",
@@ -3621,9 +3618,9 @@
         "values": {
           "2024": 1898.5,
           "2025": 2009.7,
-          "past": 2286.6
+          "past": 2315.1
         },
-        "as_of": "2026-12-23"
+        "as_of": "2026-12-28"
       },
       {
         "id": "ai_spending",
@@ -3665,9 +3662,9 @@
         "values": {
           "2024": 2.4,
           "2025": -1.1,
-          "past": 15.0
+          "past": 14.0
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "gold_fund",
@@ -3676,9 +3673,9 @@
         "values": {
           "2024": 0.5,
           "2025": 23.4,
-          "past": -3.6
+          "past": -4.3
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "bitcoin_fund",
@@ -3687,9 +3684,9 @@
         "values": {
           "2024": 37.5,
           "2025": 25.0,
-          "past": -2.6
+          "past": -2.1
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "ether_fund",
@@ -3698,9 +3695,9 @@
         "values": {
           "2024": 3.5,
           "2025": 9.2,
-          "past": -1.8
+          "past": -1.7
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "stablecoins",
@@ -3709,9 +3706,9 @@
         "values": {
           "2024": 72.0,
           "2025": 100.0,
-          "past": -24.4
+          "past": -23.7
         },
-        "as_of": "2026-12-25"
+        "as_of": "2026-12-30"
       },
       {
         "id": "chips",
@@ -3720,9 +3717,9 @@
         "values": {
           "2024": 0.391,
           "2025": 0.4917,
-          "past": 0.2353
+          "past": 0.2259
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "gold",
@@ -3731,9 +3728,9 @@
         "values": {
           "2024": 0.2666,
           "2025": 0.6367,
-          "past": -0.193
+          "past": -0.1871
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-29"
       },
       {
         "id": "bitcoin",
@@ -3742,9 +3739,9 @@
         "values": {
           "2024": 1.2105,
           "2025": -0.0634,
-          "past": -0.4362
+          "past": -0.4381
         },
-        "as_of": "2026-12-24"
+        "as_of": "2026-12-28"
       }
     ]
   }

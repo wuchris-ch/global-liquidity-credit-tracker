@@ -3,18 +3,18 @@
   "name": "Ethereum",
   "category": "Crypto",
   "current_sharpe": 0.92,
-  "annualized_return": 87.75,
-  "annualized_volatility": 92.5,
+  "annualized_return": 87.5,
+  "annualized_volatility": 92.44,
   "max_drawdown": -94.01,
   "sharpe_by_regime": {
     "tight": -0.28,
     "neutral": 0.92,
-    "loose": 1.92
+    "loose": 1.91
   },
   "return_by_regime": {
     "tight": -21.91,
     "neutral": 85.32,
-    "loose": 190.11
+    "loose": 188.99
   },
   "correlation_with_glci": 0.056,
   "rolling_sharpe": [
@@ -2019,8 +2019,12 @@
       "value": -0.761
     },
     {
-      "date": "2026-12-24",
-      "value": -0.777
+      "date": "2026-12-25",
+      "value": -0.724
+    },
+    {
+      "date": "2026-12-29",
+      "value": -0.795
     }
   ]
 }

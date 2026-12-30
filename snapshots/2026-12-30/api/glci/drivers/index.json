@@ -1,0 +1,314 @@
+{
+  "as_of": "2026-12-25",
+  "windows": {
+    "1": {
+      "from": "2026-12-18",
+      "index_change": 2.252,
+      "refit": 0.001,
+      "inputs": [
+        {
+          "series_id": "cp_funding_spread",
+          "label": "Bank funding spread",
+          "pillar": "stress",
+          "points": 0.862
+        },
+        {
+          "series_id": "vix",
+          "label": "Stock volatility (VIX)",
+          "pillar": "stress",
+          "points": 0.631
+        },
+        {
+          "series_id": "fed_net_liquidity_level",
+          "label": "Fed net liquidity",
+          "pillar": "liquidity",
+          "points": 0.379
+        },
+        {
+          "series_id": "us_m2",
+          "label": "US M2 money supply",
+          "pillar": "liquidity",
+          "points": 0.281
+        },
+        {
+          "series_id": "corporate_baa_spread",
+          "label": "Baa corporate spread",
+          "pillar": "stress",
+          "points": 0.234
+        },
+        {
+          "series_id": "ecb_total_assets",
+          "label": "ECB balance sheet",
+          "pillar": "liquidity",
+          "points": 0.107
+        },
+        {
+          "series_id": "us_bank_credit_total",
+          "label": "US bank credit",
+          "pillar": "credit",
+          "points": -0.083
+        },
+        {
+          "series_id": "us_bank_loans_leases",
+          "label": "US bank loans",
+          "pillar": "credit",
+          "points": -0.076
+        },
+        {
+          "series_id": "bis_credit_us",
+          "label": "US private credit (BIS)",
+          "pillar": "credit",
+          "points": -0.068
+        },
+        {
+          "series_id": "us_consumer_credit",
+          "label": "US consumer credit",
+          "pillar": "credit",
+          "points": -0.051
+        },
+        {
+          "series_id": "corporate_aaa_spread",
+          "label": "Aaa corporate spread",
+          "pillar": "stress",
+          "points": 0.039
+        },
+        {
+          "series_id": "boj_total_assets",
+          "label": "Bank of Japan balance sheet",
+          "pillar": "liquidity",
+          "points": 0.021
+        },
+        {
+          "series_id": "bis_credit_eu",
+          "label": "Euro area private credit (BIS)",
+          "pillar": "credit",
+          "points": -0.018
+        },
+        {
+          "series_id": "bis_credit_jp",
+          "label": "Japan private credit (BIS)",
+          "pillar": "credit",
+          "points": -0.007
+        },
+        {
+          "series_id": "bis_credit_cn",
+          "label": "China private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.0
+        },
+        {
+          "series_id": "us_commercial_paper",
+          "label": "US commercial paper outstanding",
+          "pillar": "credit",
+          "points": 0.0
+        }
+      ]
+    },
+    "4": {
+      "from": "2026-11-27",
+      "index_change": 7.453,
+      "refit": 0.003,
+      "inputs": [
+        {
+          "series_id": "cp_funding_spread",
+          "label": "Bank funding spread",
+          "pillar": "stress",
+          "points": 2.661
+        },
+        {
+          "series_id": "vix",
+          "label": "Stock volatility (VIX)",
+          "pillar": "stress",
+          "points": 2.238
+        },
+        {
+          "series_id": "corporate_aaa_spread",
+          "label": "Aaa corporate spread",
+          "pillar": "stress",
+          "points": 0.793
+        },
+        {
+          "series_id": "corporate_baa_spread",
+          "label": "Baa corporate spread",
+          "pillar": "stress",
+          "points": 0.69
+        },
+        {
+          "series_id": "bis_credit_us",
+          "label": "US private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.434
+        },
+        {
+          "series_id": "fed_net_liquidity_level",
+          "label": "Fed net liquidity",
+          "pillar": "liquidity",
+          "points": 0.412
+        },
+        {
+          "series_id": "bis_credit_eu",
+          "label": "Euro area private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.248
+        },
+        {
+          "series_id": "us_consumer_credit",
+          "label": "US consumer credit",
+          "pillar": "credit",
+          "points": -0.238
+        },
+        {
+          "series_id": "us_bank_credit_total",
+          "label": "US bank credit",
+          "pillar": "credit",
+          "points": 0.132
+        },
+        {
+          "series_id": "boj_total_assets",
+          "label": "Bank of Japan balance sheet",
+          "pillar": "liquidity",
+          "points": 0.115
+        },
+        {
+          "series_id": "us_commercial_paper",
+          "label": "US commercial paper outstanding",
+          "pillar": "credit",
+          "points": -0.073
+        },
+        {
+          "series_id": "ecb_total_assets",
+          "label": "ECB balance sheet",
+          "pillar": "liquidity",
+          "points": 0.047
+        },
+        {
+          "series_id": "us_bank_loans_leases",
+          "label": "US bank loans",
+          "pillar": "credit",
+          "points": -0.025
+        },
+        {
+          "series_id": "bis_credit_jp",
+          "label": "Japan private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.009
+        },
+        {
+          "series_id": "us_m2",
+          "label": "US M2 money supply",
+          "pillar": "liquidity",
+          "points": 0.007
+        },
+        {
+          "series_id": "bis_credit_cn",
+          "label": "China private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.0
+        }
+      ]
+    },
+    "13": {
+      "from": "2026-09-25",
+      "index_change": -0.381,
+      "refit": 0.056,
+      "inputs": [
+        {
+          "series_id": "corporate_baa_spread",
+          "label": "Baa corporate spread",
+          "pillar": "stress",
+          "points": -1.582
+        },
+        {
+          "series_id": "corporate_aaa_spread",
+          "label": "Aaa corporate spread",
+          "pillar": "stress",
+          "points": -0.945
+        },
+        {
+          "series_id": "fed_net_liquidity_level",
+          "label": "Fed net liquidity",
+          "pillar": "liquidity",
+          "points": 0.695
+        },
+        {
+          "series_id": "ecb_total_assets",
+          "label": "ECB balance sheet",
+          "pillar": "liquidity",
+          "points": 0.637
+        },
+        {
+          "series_id": "cp_funding_spread",
+          "label": "Bank funding spread",
+          "pillar": "stress",
+          "points": 0.365
+        },
+        {
+          "series_id": "us_bank_credit_total",
+          "label": "US bank credit",
+          "pillar": "credit",
+          "points": 0.32
+        },
+        {
+          "series_id": "bis_credit_eu",
+          "label": "Euro area private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.167
+        },
+        {
+          "series_id": "bis_credit_us",
+          "label": "US private credit (BIS)",
+          "pillar": "credit",
+          "points": -0.14
+        },
+        {
+          "series_id": "boj_total_assets",
+          "label": "Bank of Japan balance sheet",
+          "pillar": "liquidity",
+          "points": 0.103
+        },
+        {
+          "series_id": "vix",
+          "label": "Stock volatility (VIX)",
+          "pillar": "stress",
+          "points": 0.078
+        },
+        {
+          "series_id": "us_commercial_paper",
+          "label": "US commercial paper outstanding",
+          "pillar": "credit",
+          "points": 0.077
+        },
+        {
+          "series_id": "bis_credit_jp",
+          "label": "Japan private credit (BIS)",
+          "pillar": "credit",
+          "points": -0.069
+        },
+        {
+          "series_id": "us_m2",
+          "label": "US M2 money supply",
+          "pillar": "liquidity",
+          "points": -0.052
+        },
+        {
+          "series_id": "us_consumer_credit",
+          "label": "US consumer credit",
+          "pillar": "credit",
+          "points": -0.05
+        },
+        {
+          "series_id": "us_bank_loans_leases",
+          "label": "US bank loans",
+          "pillar": "credit",
+          "points": -0.041
+        },
+        {
+          "series_id": "bis_credit_cn",
+          "label": "China private credit (BIS)",
+          "pillar": "credit",
+          "points": 0.0
+        }
+      ]
+    }
+  }
+}

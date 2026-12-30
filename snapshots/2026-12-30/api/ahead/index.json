@@ -1,12 +1,12 @@
 {
-  "computed_at": "2026-12-30T02:54:52.459679+00:00",
+  "computed_at": "2026-12-30T05:49:22.031236+00:00",
   "rates": {
     "as_of": "2026-12-30",
     "headline": "Markets expect rates to peak near 4.76% by early June.",
     "sentences": [
       "Markets put the chance of a quarter-point rise on Jan 27 at 84%.",
       "From 4.14% today, that path means two or three quarter-point rises.",
-      "The expected peak was 4.74% four weeks ago and 4.82% three months ago.",
+      "The expected peak was 4.77% four weeks ago and 4.82% three months ago.",
       "Core inflation ran at 3.6% a year over the last three months, against 2.9% over twelve, so it is picking up."
     ],
     "current": 4.14,
@@ -18,11 +18,11 @@
     "extreme": {
       "kind": "peak",
       "rate": 4.76,
-      "month": "2027-08",
+      "month": "2027-09",
       "meeting": "2027-06-09",
       "before": {
-        "4": 4.735,
-        "13": 4.815
+        "4": 4.77,
+        "13": 4.82
       }
     },
     "meetings": [
@@ -32,7 +32,7 @@
       },
       {
         "date": "2027-03-17",
-        "rate": 4.54
+        "rate": 4.545
       },
       {
         "date": "2027-04-28",
@@ -40,7 +40,7 @@
       },
       {
         "date": "2027-06-09",
-        "rate": 4.73
+        "rate": 4.735
       },
       {
         "date": "2027-07-28",
@@ -48,98 +48,98 @@
       },
       {
         "date": "2027-09-15",
-        "rate": 4.76
+        "rate": 4.765
       }
     ],
     "chart": [
       {
         "date": "2026-12-15",
         "now": 4.065,
-        "before": 4.155,
+        "before": 4.125,
         "fed": 4.1
       },
       {
         "date": "2027-01-15",
         "now": 4.165,
-        "before": 4.23,
+        "before": 4.2,
         "fed": null
       },
       {
         "date": "2027-02-15",
         "now": 4.35,
-        "before": 4.35,
+        "before": 4.315,
         "fed": null
       },
       {
         "date": "2027-03-15",
         "now": 4.435,
-        "before": 4.435,
+        "before": 4.405,
         "fed": null
       },
       {
         "date": "2027-04-15",
-        "now": 4.54,
-        "before": 4.54,
+        "now": 4.545,
+        "before": 4.51,
         "fed": null
       },
       {
         "date": "2027-05-15",
         "now": 4.63,
-        "before": 4.635,
+        "before": 4.615,
         "fed": null
       },
       {
         "date": "2027-06-15",
         "now": 4.7,
-        "before": 4.71,
+        "before": 4.695,
         "fed": null
       },
       {
         "date": "2027-07-15",
-        "now": 4.73,
-        "before": 4.75,
+        "now": 4.735,
+        "before": 4.735,
         "fed": null
       },
       {
         "date": "2027-08-15",
         "now": 4.76,
-        "before": 4.785,
+        "before": 4.775,
         "fed": null
       },
       {
         "date": "2027-09-15",
-        "now": 4.76,
-        "before": 4.8,
+        "now": 4.765,
+        "before": 4.795,
         "fed": null
       },
       {
         "date": "2027-10-15",
-        "now": 4.76,
+        "now": 4.765,
         "before": 4.815,
         "fed": null
       },
       {
         "date": "2027-11-15",
         "now": 4.74,
-        "before": 4.815,
+        "before": 4.82,
         "fed": null
       },
       {
         "date": "2027-12-15",
-        "now": 4.71,
-        "before": 4.795,
+        "now": 4.705,
+        "before": 4.8,
         "fed": 4.6
       },
       {
         "date": "2028-01-15",
         "now": 4.7,
-        "before": 4.79,
+        "before": 4.805,
         "fed": null
       },
       {
         "date": "2028-02-15",
-        "now": 4.655,
-        "before": 4.77,
+        "now": 4.65,
+        "before": 4.785,
         "fed": null
       }
     ],
@@ -604,7 +604,7 @@
       "date": "2026-12-28",
       "billions": 393,
       "limit": 41104.0,
-      "reached": "2027-02-24"
+      "reached": "2027-02-25"
     }
   },
   "calendar": {
@@ -859,39 +859,39 @@
     "funding": [
       {
         "name": "Bitcoin",
-        "date": "2026-12-28",
-        "rate": 0.0979,
-        "rank": 76,
-        "days": 119
+        "date": "2026-12-29",
+        "rate": 0.1017,
+        "rank": 85,
+        "days": 120
       },
       {
         "name": "Zcash",
-        "date": "2026-12-28",
-        "rate": 0.1411,
-        "rank": 92,
-        "days": 119
+        "date": "2026-12-29",
+        "rate": 0.1154,
+        "rank": 64,
+        "days": 120
       },
       {
         "name": "Ethena",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "rate": 0.109,
-        "rank": 62,
-        "days": 119
+        "rank": 59,
+        "days": 120
       }
     ]
   },
   "stress": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "assets": [
       {
         "id": "sp500_price",
         "name": "S&P 500",
         "crypto": false,
-        "price": 7418.970215,
-        "low": -0.061,
-        "high": 0.064,
-        "bad": -0.086,
-        "volatility": 0.0562,
+        "price": 7393.399902,
+        "low": -0.06,
+        "high": 0.063,
+        "bad": -0.085,
+        "volatility": 0.0558,
         "inside": 0.79
       },
       {
@@ -909,33 +909,33 @@
         "id": "semis_price",
         "name": "Chip stocks",
         "crypto": false,
-        "price": 451.709991,
-        "low": -0.169,
-        "high": 0.237,
-        "bad": -0.236,
-        "volatility": 0.1716,
+        "price": 444.029999,
+        "low": -0.168,
+        "high": 0.235,
+        "bad": -0.235,
+        "volatility": 0.1704,
         "inside": 0.78
       },
       {
         "id": "long_bond_price",
         "name": "Long Treasuries",
         "crypto": false,
-        "price": 79.669998,
+        "price": 79.449997,
         "low": -0.032,
         "high": 0.038,
         "bad": -0.043,
-        "volatility": 0.0297,
+        "volatility": 0.0295,
         "inside": 0.8
       },
       {
         "id": "gold_price",
         "name": "Gold",
         "crypto": false,
-        "price": 329.019989,
+        "price": 324.23999,
         "low": -0.078,
         "high": 0.118,
         "bad": -0.103,
-        "volatility": 0.0748,
+        "volatility": 0.0746,
         "inside": 0.8
       },
       {
@@ -953,11 +953,11 @@
         "id": "ethereum_price",
         "name": "Ether",
         "crypto": true,
-        "price": 1572.88,
+        "price": 1535.93,
         "low": -0.197,
-        "high": 0.331,
-        "bad": -0.283,
-        "volatility": 0.1757,
+        "high": 0.329,
+        "bad": -0.282,
+        "volatility": 0.175,
         "inside": 0.8
       },
       {

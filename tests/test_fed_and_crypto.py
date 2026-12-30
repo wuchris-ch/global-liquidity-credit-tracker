@@ -108,13 +108,13 @@ def test_bitcoin_split_recovers_beta_and_the_coins_own_move():
 
 
 def test_shielded_share_uses_the_supply_known_that_day():
-    days = pd.date_range("2025-12-01", "2026-12-20", freq="D")
+    days = pd.date_range(end=pd.Timestamp.now().normalize(), periods=385, freq="D")
     shielded = pd.Series(np.linspace(4e6, 5e6, len(days)), index=days)
     total = pd.Series([16e6, 20e6], index=[days[0], days[-1]])
     result = crypto.describe_shielded(shielded, total)
     assert result["share"] == pytest.approx(0.25)
     assert result["change_52w"] == pytest.approx(5e6 / shielded.iloc[-365] - 1, abs=1e-3)
-    assert result["data"][-1] == {"date": "2026-12-20", "value": 25.0}
+    assert result["data"][-1] == {"date": days[-1].strftime("%Y-%m-%d"), "value": 25.0}
 
 
 def test_zechub_keeps_the_last_reading_of_each_day(monkeypatch):

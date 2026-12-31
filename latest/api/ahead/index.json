@@ -1,12 +1,12 @@
 {
-  "computed_at": "2026-12-30T19:19:29.019551+00:00",
+  "computed_at": "2026-12-31T05:52:18.437224+00:00",
   "rates": {
-    "as_of": "2026-12-30",
-    "headline": "Markets expect rates to peak near 4.75% by late July.",
+    "as_of": "2026-12-31",
+    "headline": "Markets expect rates to peak near 4.78% by late July.",
     "sentences": [
       "Markets put the chance of a quarter-point rise on Jan 27 at 84%.",
       "From 4.14% today, that path means two or three quarter-point rises.",
-      "The expected peak was 4.77% four weeks ago and 4.82% three months ago.",
+      "The expected peak was 4.76% four weeks ago and 4.68% three months ago.",
       "Core inflation ran at 3.6% a year over the last three months, against 2.9% over twelve, so it is picking up."
     ],
     "current": 4.14,
@@ -17,12 +17,12 @@
     },
     "extreme": {
       "kind": "peak",
-      "rate": 4.75,
-      "month": "2027-08",
+      "rate": 4.78,
+      "month": "2027-09",
       "meeting": "2027-07-28",
       "before": {
-        "4": 4.77,
-        "13": 4.82
+        "4": 4.76,
+        "13": 4.68
       }
     },
     "meetings": [
@@ -36,7 +36,7 @@
       },
       {
         "date": "2027-04-28",
-        "rate": 4.62
+        "rate": 4.625
       },
       {
         "date": "2027-06-09",
@@ -44,102 +44,108 @@
       },
       {
         "date": "2027-07-28",
-        "rate": 4.745
+        "rate": 4.74
       },
       {
         "date": "2027-09-15",
-        "rate": 4.745
+        "rate": 4.735
       }
     ],
     "chart": [
       {
         "date": "2026-12-15",
         "now": 4.067,
-        "before": 4.125,
+        "before": 4.07,
         "fed": 4.1
       },
       {
         "date": "2027-01-15",
         "now": 4.165,
-        "before": 4.2,
+        "before": 4.135,
         "fed": null
       },
       {
         "date": "2027-02-15",
         "now": 4.35,
-        "before": 4.315,
+        "before": 4.215,
         "fed": null
       },
       {
         "date": "2027-03-15",
         "now": 4.435,
-        "before": 4.405,
+        "before": 4.29,
         "fed": null
       },
       {
         "date": "2027-04-15",
         "now": 4.54,
-        "before": 4.51,
+        "before": 4.385,
         "fed": null
       },
       {
         "date": "2027-05-15",
-        "now": 4.62,
-        "before": 4.615,
+        "now": 4.625,
+        "before": 4.47,
         "fed": null
       },
       {
         "date": "2027-06-15",
-        "now": 4.69,
-        "before": 4.695,
+        "now": 4.71,
+        "before": 4.545,
         "fed": null
       },
       {
         "date": "2027-07-15",
         "now": 4.715,
-        "before": 4.735,
+        "before": 4.585,
         "fed": null
       },
       {
         "date": "2027-08-15",
-        "now": 4.745,
-        "before": 4.775,
+        "now": 4.74,
+        "before": 4.625,
         "fed": null
       },
       {
         "date": "2027-09-15",
-        "now": 4.74,
-        "before": 4.795,
+        "now": 4.775,
+        "before": 4.65,
         "fed": null
       },
       {
         "date": "2027-10-15",
-        "now": 4.745,
-        "before": 4.815,
+        "now": 4.735,
+        "before": 4.67,
         "fed": null
       },
       {
         "date": "2027-11-15",
-        "now": 4.715,
-        "before": 4.82,
+        "now": 4.75,
+        "before": 4.68,
         "fed": null
       },
       {
         "date": "2027-12-15",
-        "now": 4.685,
-        "before": 4.8,
+        "now": 4.675,
+        "before": 4.665,
         "fed": 4.6
       },
       {
         "date": "2028-01-15",
-        "now": 4.675,
-        "before": 4.805,
+        "now": 4.665,
+        "before": 4.665,
         "fed": null
       },
       {
         "date": "2028-02-15",
-        "now": 4.625,
-        "before": 4.785,
+        "now": 4.615,
+        "before": 4.65,
+        "fed": null
+      },
+      {
+        "date": "2028-03-15",
+        "now": 4.77,
+        "before": null,
         "fed": null
       }
     ],
@@ -157,17 +163,17 @@
     "typical_miss": 0.4
   },
   "liquidity": {
-    "as_of": "2026-12-28",
-    "headline": "Treasury plans point to $99 billion more liquidity by Dec 31, then $165 billion less by Jan 31.",
+    "as_of": "2026-12-29",
+    "headline": "Treasury plans point to $65 billion more liquidity by Dec 31, then $165 billion less by Jan 31.",
     "sentences": [
-      "The Treasury held $948 billion on Dec 28. When that balance falls, cash moves into markets. When it is rebuilt, cash comes out.",
+      "The Treasury held $914 billion on Dec 29. When that balance falls, cash moves into markets. When it is rebuilt, cash comes out.",
       "Reverse repo is nearly empty, so any cash the Treasury adds now comes straight out of bank reserves.",
       "In 11 quarters without a debt limit standoff, the balance ended within $43 billion of its target every time.",
-      "Only $393 billion of borrowing room is left under the debt limit. At the past year's pace that runs out around late February.",
+      "Only $409 billion of borrowing room is left under the debt limit. At the past year's pace that runs out around early March.",
       "In the last 5 standoff quarters the balance ended $148 billion to $444 billion below target, which put that cash into markets."
     ],
-    "treasury_cash": 948,
-    "net_liquidity": 5812,
+    "treasury_cash": 914,
+    "net_liquidity": 5845,
     "monthly_buying": 10.0,
     "steps": [
       {
@@ -175,8 +181,8 @@
         "kind": "target",
         "treasury_cash": 850.0,
         "net_liquidity": 5910,
-        "change": 99,
-        "from_now": 99
+        "change": 65,
+        "from_now": 65
       },
       {
         "date": "2027-01-31",
@@ -184,7 +190,7 @@
         "treasury_cash": 1025.0,
         "net_liquidity": 5745,
         "change": -165,
-        "from_now": -66
+        "from_now": -100
       },
       {
         "date": "2027-03-31",
@@ -192,7 +198,7 @@
         "treasury_cash": 1000.0,
         "net_liquidity": 5790,
         "change": 44,
-        "from_now": -22
+        "from_now": -56
       }
     ],
     "chart": [
@@ -462,9 +468,9 @@
         "path": 5884
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "actual": null,
-        "path": 5812
+        "path": 5845
       },
       {
         "date": "2026-12-31",
@@ -601,10 +607,10 @@
       }
     ],
     "debt_limit": {
-      "date": "2026-12-28",
-      "billions": 393,
+      "date": "2026-12-29",
+      "billions": 409,
       "limit": 41104.0,
-      "reached": "2027-02-25"
+      "reached": "2027-03-04"
     }
   },
   "calendar": {
@@ -742,138 +748,138 @@
     }
   },
   "crowding": {
-    "as_of": "2026-12-21",
-    "headline": "Funds are unusually heavy in 10-year Treasuries and unusually light in Bitcoin, Ether and oil.",
+    "as_of": "2026-12-28",
+    "headline": "Funds are unusually heavy in 10-year Treasuries and S&P 500 and unusually light in Bitcoin, Ether and oil.",
     "markets": [
       {
         "name": "S&P 500",
         "group": "Stocks",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": 0.48,
-        "rank": 77,
-        "rank_4w_ago": 36,
+        "date": "2026-12-28",
+        "net": 0.501,
+        "rank": 94,
+        "rank_4w_ago": 26,
         "weeks": 156
       },
       {
         "name": "Nasdaq 100",
         "group": "Stocks",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": 0.281,
-        "rank": 63,
-        "rank_4w_ago": 46,
+        "date": "2026-12-28",
+        "net": 0.284,
+        "rank": 68,
+        "rank_4w_ago": 61,
         "weeks": 156
       },
       {
         "name": "2-year Treasuries",
         "group": "Bonds",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": 0.401,
-        "rank": 20,
-        "rank_4w_ago": 21,
+        "date": "2026-12-28",
+        "net": 0.41,
+        "rank": 25,
+        "rank_4w_ago": 19,
         "weeks": 156
       },
       {
         "name": "10-year Treasuries",
         "group": "Bonds",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": 0.515,
-        "rank": 98,
-        "rank_4w_ago": 99,
+        "date": "2026-12-28",
+        "net": 0.518,
+        "rank": 99,
+        "rank_4w_ago": 98,
         "weeks": 156
       },
       {
         "name": "The dollar",
         "group": "Currencies",
         "holder": "Hedge funds",
-        "date": "2026-12-21",
-        "net": 0.117,
-        "rank": 83,
-        "rank_4w_ago": 54,
+        "date": "2026-12-28",
+        "net": 0.099,
+        "rank": 80,
+        "rank_4w_ago": 51,
         "weeks": 156
       },
       {
         "name": "The yen",
         "group": "Currencies",
         "holder": "Hedge funds",
-        "date": "2026-12-21",
-        "net": -0.049,
-        "rank": 74,
-        "rank_4w_ago": 74,
+        "date": "2026-12-28",
+        "net": -0.109,
+        "rank": 58,
+        "rank_4w_ago": 84,
         "weeks": 156
       },
       {
         "name": "Gold",
         "group": "Commodities",
         "holder": "Commodity funds",
-        "date": "2026-12-21",
-        "net": 0.285,
-        "rank": 45,
-        "rank_4w_ago": 33,
+        "date": "2026-12-28",
+        "net": 0.282,
+        "rank": 43,
+        "rank_4w_ago": 42,
         "weeks": 156
       },
       {
         "name": "Oil",
         "group": "Commodities",
         "holder": "Commodity funds",
-        "date": "2026-12-21",
-        "net": 0.005,
-        "rank": 10,
-        "rank_4w_ago": 9,
+        "date": "2026-12-28",
+        "net": -0.0,
+        "rank": 6,
+        "rank_4w_ago": 5,
         "weeks": 156
       },
       {
         "name": "Copper",
         "group": "Commodities",
         "holder": "Commodity funds",
-        "date": "2026-12-21",
-        "net": 0.081,
-        "rank": 27,
-        "rank_4w_ago": 18,
+        "date": "2026-12-28",
+        "net": 0.098,
+        "rank": 32,
+        "rank_4w_ago": 25,
         "weeks": 156
       },
       {
         "name": "Bitcoin",
         "group": "Crypto",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": 0.107,
-        "rank": 3,
-        "rank_4w_ago": 0,
+        "date": "2026-12-28",
+        "net": 0.075,
+        "rank": 1,
+        "rank_4w_ago": 2,
         "weeks": 156
       },
       {
         "name": "Ether",
         "group": "Crypto",
         "holder": "Asset managers",
-        "date": "2026-12-21",
-        "net": -0.164,
+        "date": "2026-12-28",
+        "net": -0.168,
         "rank": 3,
-        "rank_4w_ago": 7,
+        "rank_4w_ago": 0,
         "weeks": 156
       }
     ],
     "funding": [
       {
         "name": "Bitcoin",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "rate": 0.1017,
-        "rank": 85,
+        "rank": 84,
         "days": 120
       },
       {
         "name": "Zcash",
-        "date": "2026-12-29",
-        "rate": 0.1154,
-        "rank": 64,
+        "date": "2026-12-30",
+        "rate": 0.1127,
+        "rank": 60,
         "days": 120
       },
       {
         "name": "Ethena",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "rate": 0.109,
         "rank": 59,
         "days": 120
@@ -881,61 +887,61 @@
     ]
   },
   "stress": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "assets": [
       {
         "id": "sp500_price",
         "name": "S&P 500",
         "crypto": false,
-        "price": 7393.399902,
+        "price": 7331.439941,
         "low": -0.06,
         "high": 0.063,
         "bad": -0.085,
-        "volatility": 0.0558,
+        "volatility": 0.0555,
         "inside": 0.79
       },
       {
         "id": "nasdaq100",
         "name": "Nasdaq 100",
         "crypto": false,
-        "price": 27755.77,
-        "low": -0.083,
-        "high": 0.114,
-        "bad": -0.117,
-        "volatility": 0.0838,
+        "price": 27555.18,
+        "low": -0.082,
+        "high": 0.113,
+        "bad": -0.116,
+        "volatility": 0.0832,
         "inside": 0.82
       },
       {
         "id": "semis_price",
         "name": "Chip stocks",
         "crypto": false,
-        "price": 444.029999,
-        "low": -0.168,
-        "high": 0.235,
-        "bad": -0.235,
-        "volatility": 0.1704,
+        "price": 437.140015,
+        "low": -0.167,
+        "high": 0.233,
+        "bad": -0.233,
+        "volatility": 0.1692,
         "inside": 0.78
       },
       {
         "id": "long_bond_price",
         "name": "Long Treasuries",
         "crypto": false,
-        "price": 79.449997,
+        "price": 79.169998,
         "low": -0.032,
-        "high": 0.038,
-        "bad": -0.043,
-        "volatility": 0.0295,
+        "high": 0.037,
+        "bad": -0.042,
+        "volatility": 0.0294,
         "inside": 0.8
       },
       {
         "id": "gold_price",
         "name": "Gold",
         "crypto": false,
-        "price": 324.23999,
+        "price": 322.230011,
         "low": -0.078,
-        "high": 0.118,
-        "bad": -0.103,
-        "volatility": 0.0746,
+        "high": 0.117,
+        "bad": -0.102,
+        "volatility": 0.0741,
         "inside": 0.8
       },
       {
@@ -953,11 +959,11 @@
         "id": "ethereum_price",
         "name": "Ether",
         "crypto": true,
-        "price": 1535.93,
+        "price": 1594.43,
         "low": -0.197,
-        "high": 0.329,
+        "high": 0.33,
         "bad": -0.282,
-        "volatility": 0.175,
+        "volatility": 0.1754,
         "inside": 0.8
       },
       {

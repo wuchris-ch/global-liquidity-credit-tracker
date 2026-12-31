@@ -2,19 +2,19 @@
   "id": "sp500_price",
   "name": "S&P 500",
   "category": "Large Cap Equities",
-  "current_sharpe": 0.31,
-  "annualized_return": 7.89,
+  "current_sharpe": 0.3,
+  "annualized_return": 7.86,
   "annualized_volatility": 19.25,
   "max_drawdown": -56.78,
   "sharpe_by_regime": {
     "tight": 0.54,
     "neutral": 0.65,
-    "loose": 0.19
+    "loose": 0.18
   },
   "return_by_regime": {
     "tight": 13.52,
     "neutral": 12.02,
-    "loose": 5.21
+    "loose": 5.08
   },
   "correlation_with_glci": 0.205,
   "rolling_sharpe": [
@@ -5443,8 +5443,8 @@
       "value": 0.291
     },
     {
-      "date": "2026-12-29",
-      "value": 0.241
+      "date": "2026-12-30",
+      "value": 0.209
     }
   ]
 }

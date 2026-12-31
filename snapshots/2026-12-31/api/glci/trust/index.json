@@ -1,0 +1,164 @@
+{
+  "as_of": "2026-12-25",
+  "historical_mode": "real_time_reconstruction",
+  "point_in_time": true,
+  "model_version": "2026.12",
+  "history_start": "2005-12-09",
+  "assumed_release_share": {
+    "ecb_total_assets": 0.7400568181818182,
+    "boj_total_assets": 0.47987616099071206,
+    "us_m2": 0.0,
+    "us_bank_credit_total": 0.0,
+    "us_bank_loans_leases": 0.0,
+    "us_consumer_credit": 0.0,
+    "us_commercial_paper": 0.09070796460176991,
+    "bis_credit_us": 0.5188679245283019,
+    "bis_credit_eu": 0.5188679245283019,
+    "bis_credit_cn": 0.5188679245283019,
+    "bis_credit_jp": 0.5188679245283019
+  },
+  "frequency": "W-FRI",
+  "snapshots": {
+    "count": 203,
+    "unique_signal_dates": 17,
+    "duplicate_vintages": 186,
+    "first_signal_date": "2026-07-10",
+    "latest_signal_date": "2026-12-25",
+    "first_computed_at": "2026-07-11T04:12:17.432117Z",
+    "last_computed_at": "2026-12-31T05:51:04.437367Z",
+    "latest_signal_revision": {
+      "vintage_count": 4,
+      "first_glci": 98.9319947723113,
+      "latest_glci": 98.93199477231128,
+      "glci_change": -1.4210854715202004e-14,
+      "glci_min": 98.93199477231128,
+      "glci_max": 98.9319947723113,
+      "first_zscore": 1.930999366384518,
+      "latest_zscore": 1.9309993663845213,
+      "zscore_change": 3.3306690738754696e-15,
+      "first_regime": "loose",
+      "latest_regime": "loose",
+      "regime_changed": false
+    }
+  },
+  "data_quality": {
+    "loaded_components": 15,
+    "total_components": 16,
+    "missing_components": [],
+    "stale_components": [
+      "cp_funding_spread"
+    ],
+    "excluded_components": [
+      "bis_credit_cn"
+    ],
+    "failed_pillars": []
+  },
+  "pillar_stats": {
+    "liquidity": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.3958025696174722,
+      "n_variables": 8,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 2,
+      "constraint_exclusion_share": 0,
+      "max_series_loading_share": 0.3074740544306719,
+      "series_loading_shares": {
+        "boj_total_assets": 0.1672264659528986,
+        "ecb_total_assets": 0.3074740544306719,
+        "fed_net_liquidity_level": 0.23371241911645685,
+        "us_m2": 0.2915870604999727
+      },
+      "data_quality": {
+        "total_series": 4,
+        "available_series": 4,
+        "loaded_series": 4,
+        "used_series": [
+          "boj_total_assets",
+          "ecb_total_assets",
+          "fed_net_liquidity_level",
+          "us_m2"
+        ],
+        "excluded_series": [],
+        "missing_series": [],
+        "low_coverage": [],
+        "stale_series": [],
+        "constraint_excluded_features": []
+      }
+    },
+    "credit": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.3403739937531254,
+      "n_variables": 14,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 50,
+      "constraint_exclusion_share": 0.125,
+      "max_series_loading_share": 0.23178516380027256,
+      "series_loading_shares": {
+        "bis_credit_eu": 0.06142649459276798,
+        "bis_credit_jp": 0.038272138497041454,
+        "bis_credit_us": 0.2020727911868295,
+        "us_bank_credit_total": 0.21556119478867677,
+        "us_bank_loans_leases": 0.23178516380027256,
+        "us_commercial_paper": 0.032514470029285945,
+        "us_consumer_credit": 0.21836774710512594
+      },
+      "data_quality": {
+        "total_series": 8,
+        "available_series": 8,
+        "loaded_series": 7,
+        "used_series": [
+          "bis_credit_eu",
+          "bis_credit_jp",
+          "bis_credit_us",
+          "us_bank_credit_total",
+          "us_bank_loans_leases",
+          "us_commercial_paper",
+          "us_consumer_credit"
+        ],
+        "excluded_series": [
+          "bis_credit_cn"
+        ],
+        "missing_series": [],
+        "low_coverage": [],
+        "stale_series": [],
+        "constraint_excluded_features": [
+          "bis_credit_cn_growth",
+          "bis_credit_cn_zscore"
+        ]
+      }
+    },
+    "stress": {
+      "method": "pca_shrunk",
+      "explained_variance": 0.622441756146221,
+      "n_variables": 4,
+      "loading_semantics": "joint_rank_one_decoder_loadings",
+      "constraint_solver_iterations": 2,
+      "constraint_exclusion_share": 0,
+      "max_series_loading_share": 0.30053736126903896,
+      "series_loading_shares": {
+        "corporate_aaa_spread": 0.28403508426616914,
+        "corporate_baa_spread": 0.30053736126903896,
+        "cp_funding_spread": 0.15223653604490286,
+        "vix": 0.263191018419889
+      },
+      "data_quality": {
+        "total_series": 4,
+        "available_series": 4,
+        "loaded_series": 4,
+        "used_series": [
+          "corporate_aaa_spread",
+          "corporate_baa_spread",
+          "cp_funding_spread",
+          "vix"
+        ],
+        "excluded_series": [],
+        "missing_series": [],
+        "low_coverage": [],
+        "stale_series": [
+          "cp_funding_spread"
+        ],
+        "constraint_excluded_features": []
+      }
+    }
+  }
+}

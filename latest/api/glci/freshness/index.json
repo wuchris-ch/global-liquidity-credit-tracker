@@ -73,10 +73,10 @@
     "series_id": "us_commercial_paper",
     "label": "US commercial paper outstanding",
     "pillar": "credit",
-    "last_date": "2026-12-23",
-    "days_old": 8,
+    "last_date": "2026-12-30",
+    "days_old": 1,
     "is_stale": false,
-    "next_due": "2026-12-31",
+    "next_due": "2027-01-07",
     "route": "live"
   },
   {
@@ -153,10 +153,10 @@
     "series_id": "vix",
     "label": "Stock volatility (VIX)",
     "pillar": "stress",
-    "last_date": "2026-12-29",
-    "days_old": 2,
+    "last_date": "2026-12-30",
+    "days_old": 1,
     "is_stale": false,
-    "next_due": "2026-12-30",
+    "next_due": "2026-12-31",
     "route": "live"
   }
 ]

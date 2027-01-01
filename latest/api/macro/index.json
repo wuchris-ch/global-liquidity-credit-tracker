@@ -1,11 +1,11 @@
 {
-  "computed_at": "2026-12-31T19:45:11.877346+00:00",
-  "as_of": "2026-12-25",
+  "computed_at": "2027-01-01T06:14:05.289960+00:00",
+  "as_of": "2027-01-01",
   "brief": {
     "headline": "Over 13 weeks, world money shrank in dollar terms and most lasting macro links turned against Bitcoin.",
     "sentences": [
-      "The US, China, the euro area and Japan hold $104.7T of cash and deposits. With currencies held fixed that is up 1.0% in 13 weeks. Counted in dollars it is down 0.1%, because the dollar rose.",
-      "The four central banks hold $24.6T, little changed in a year with currencies held fixed. Assets rose in the United States and China and fell in the euro area and Japan.",
+      "The US, China, the euro area and Japan hold $104.7T of cash and deposits. With currencies held fixed that is up 0.4% in 13 weeks. Counted in dollars it is down 0.5%, because the dollar rose.",
+      "The four central banks hold $24.6T, down 1.0% in a year with currencies held fixed. Assets rose in the United States and China and fell in the euro area and Japan.",
       "Rates, the dollar, credit and oil together explain about 4% of Bitcoin's weekly moves and 40% of the S&P 500's."
     ]
   },
@@ -16,13 +16,13 @@
         "name": "United States",
         "money": {
           "usd_tn": 23.62,
-          "year": 0.0616,
+          "year": 0.058,
           "as_of": "2026-11-01"
         },
         "bank": {
-          "usd_tn": 6.76,
-          "year": 0.0269,
-          "as_of": "2026-12-23"
+          "usd_tn": 6.75,
+          "year": 0.0166,
+          "as_of": "2026-12-30"
         }
       },
       {
@@ -30,12 +30,12 @@
         "name": "China",
         "money": {
           "usd_tn": 54.06,
-          "year": 0.0714,
+          "year": 0.061,
           "as_of": "2026-11-01"
         },
         "bank": {
           "usd_tn": 7.56,
-          "year": 0.0677,
+          "year": 0.0486,
           "as_of": "2026-09-01"
         }
       },
@@ -44,12 +44,12 @@
         "name": "Euro area",
         "money": {
           "usd_tn": 19.03,
-          "year": 0.0347,
+          "year": 0.0331,
           "as_of": "2026-11-01"
         },
         "bank": {
           "usd_tn": 6.37,
-          "year": -0.0345,
+          "year": -0.0586,
           "as_of": "2026-12-25"
         }
       },
@@ -58,12 +58,12 @@
         "name": "Japan",
         "money": {
           "usd_tn": 8.0,
-          "year": 0.0146,
+          "year": 0.0128,
           "as_of": "2026-11-01"
         },
         "bank": {
           "usd_tn": 3.88,
-          "year": -0.101,
+          "year": -0.0742,
           "as_of": "2026-11-01"
         }
       }
@@ -71,17 +71,17 @@
     "totals": {
       "money": {
         "usd_tn": 104.7,
-        "quarter": -0.0013,
-        "year": 0.0609,
-        "quarter_fixed": 0.0102,
-        "year_fixed": 0.0578
+        "quarter": -0.0047,
+        "year": 0.0538,
+        "quarter_fixed": 0.0045,
+        "year_fixed": 0.0513
       },
       "bank": {
         "usd_tn": 24.6,
-        "quarter": -0.0172,
-        "year": -0.0187,
-        "quarter_fixed": 0.0024,
-        "year_fixed": -0.0003
+        "quarter": -0.0149,
+        "year": -0.0282,
+        "quarter_fixed": 0.001,
+        "year_fixed": -0.01
       }
     },
     "currency_share": 0.84,
@@ -3215,21 +3215,26 @@
         "date": "2026-12-25",
         "actual": 6.09,
         "fixed": 5.78
+      },
+      {
+        "date": "2027-01-01",
+        "actual": 5.38,
+        "fixed": 5.13
       }
     ]
   },
   "signal": {
-    "growing": false,
-    "change_13w": -0.0007,
-    "since": "2026-12-04",
-    "as_of": "2026-12-25",
+    "growing": true,
+    "change_13w": 0.0009,
+    "since": "2027-01-01",
+    "as_of": "2027-01-01",
     "after": [
       {
         "id": "bitcoin",
         "name": "Bitcoin",
         "growing": {
-          "median": 0.165,
-          "up": 0.66
+          "median": 0.164,
+          "up": 0.65
         },
         "shrinking": {
           "median": -0.053,
@@ -3252,8 +3257,8 @@
         "id": "zcash",
         "name": "Zcash",
         "growing": {
-          "median": 0.074,
-          "up": 0.57
+          "median": 0.07,
+          "up": 0.56
         },
         "shrinking": {
           "median": -0.245,
@@ -3333,6 +3338,11 @@
         "year": 2026,
         "rule": -0.463,
         "hold": -0.429
+      },
+      {
+        "year": 2027,
+        "rule": 0.0,
+        "hold": 0.002
       }
     ],
     "reading": "Selling when world money shrank avoided much of the fall in 2018 and 2022. It did not help in 2026, when Bitcoin fell 43%. It gave up gains in 2023.",
@@ -5926,6 +5936,10 @@
       {
         "date": "2026-12-25",
         "bitcoin": 49856.0
+      },
+      {
+        "date": "2027-01-01",
+        "bitcoin": 49938.0
       }
     ]
   },
@@ -5967,8 +5981,8 @@
       "explained": 0.043,
       "lasting": 5,
       "helps": 0,
-      "hurts": 4,
-      "flat": 1
+      "hurts": 3,
+      "flat": 2
     },
     {
       "id": "ether",
@@ -5987,8 +6001,8 @@
       "explained": 0.04,
       "lasting": 4,
       "helps": 0,
-      "hurts": 4,
-      "flat": 0
+      "hurts": 3,
+      "flat": 1
     },
     {
       "id": "ethena",
@@ -6006,8 +6020,8 @@
       "since": "2015-01-01",
       "explained": 0.402,
       "lasting": 8,
-      "helps": 1,
-      "hurts": 5,
+      "helps": 2,
+      "hurts": 4,
       "flat": 2
     },
     {
@@ -6016,8 +6030,8 @@
       "since": "2015-01-01",
       "explained": 0.247,
       "lasting": 8,
-      "helps": 1,
-      "hurts": 5,
+      "helps": 2,
+      "hurts": 4,
       "flat": 2
     },
     {
@@ -6026,18 +6040,18 @@
       "since": "2015-01-01",
       "explained": 0.238,
       "lasting": 10,
-      "helps": 1,
+      "helps": 2,
       "hurts": 5,
-      "flat": 4
+      "flat": 3
     },
     {
       "id": "gold",
       "name": "Gold",
       "since": "2015-01-01",
-      "explained": 0.267,
+      "explained": 0.266,
       "lasting": 8,
-      "helps": 2,
-      "hurts": 3,
+      "helps": 1,
+      "hurts": 4,
       "flat": 3
     }
   ],
@@ -6047,7 +6061,7 @@
       "group": "world",
       "label": "World money supply, in dollars",
       "now": "$104.7T",
-      "change": "\u22120.1%",
+      "change": "\u22120.5%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6056,34 +6070,34 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.17,
+          "recent": -0.07,
           "recent_clear": false
         },
         "ether": {
-          "since": 0.34,
+          "since": 0.35,
           "t": 3.2,
           "same": 4,
           "blocks": 5,
           "lasting": true,
-          "recent": -0.26,
+          "recent": -0.22,
           "recent_clear": false
         },
         "zcash": {
           "since": 0.14,
-          "t": 1.8,
+          "t": 1.9,
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.35,
+          "recent": -0.33,
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.54,
-          "t": -4.6,
+          "since": -0.53,
+          "t": -4.2,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.47,
+          "recent": -0.42,
           "recent_clear": false
         },
         "sp500": {
@@ -6092,7 +6106,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.15,
+          "recent": -0.13,
           "recent_clear": false
         },
         "nasdaq": {
@@ -6101,7 +6115,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.12,
+          "recent": -0.09,
           "recent_clear": false
         },
         "chips": {
@@ -6110,7 +6124,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.1,
+          "recent": 0.13,
           "recent_clear": false
         },
         "gold": {
@@ -6119,7 +6133,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.47,
+          "recent": 0.49,
           "recent_clear": false
         }
       },
@@ -6139,16 +6153,16 @@
       "group": "world",
       "label": "World money supply, currencies held fixed",
       "now": "$104.7T",
-      "change": "+1.0%",
+      "change": "+0.5%",
       "unusual": false,
       "links": {
         "bitcoin": {
-          "since": 0.03,
+          "since": 0.04,
           "t": 0.5,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.33,
+          "recent": -0.28,
           "recent_clear": false
         },
         "ether": {
@@ -6157,7 +6171,7 @@
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.5,
+          "recent": -0.47,
           "recent_clear": false
         },
         "zcash": {
@@ -6166,34 +6180,34 @@
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.49,
+          "recent": -0.46,
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.2,
+          "since": -0.19,
           "t": -0.9,
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.52,
+          "recent": -0.51,
           "recent_clear": false
         },
         "sp500": {
-          "since": -0.01,
-          "t": -0.1,
+          "since": -0.0,
+          "t": -0.0,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.36,
+          "recent": -0.32,
           "recent_clear": false
         },
         "nasdaq": {
           "since": 0.09,
-          "t": 0.6,
+          "t": 0.7,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.27,
+          "recent": -0.23,
           "recent_clear": false
         },
         "chips": {
@@ -6202,16 +6216,16 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.02,
+          "recent": 0.02,
           "recent_clear": false
         },
         "gold": {
-          "since": 0.14,
-          "t": 1.7,
+          "since": 0.15,
+          "t": 1.8,
           "same": 6,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.31,
+          "recent": 0.33,
           "recent_clear": false
         }
       },
@@ -6231,25 +6245,25 @@
       "group": "world",
       "label": "China's money supply",
       "now": "\u00a5361T",
-      "change": "+1.2%",
+      "change": "+0.4%",
       "unusual": false,
       "links": {
         "bitcoin": {
-          "since": -0.09,
-          "t": -1.0,
+          "since": -0.08,
+          "t": -0.9,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.3,
+          "recent": -0.26,
           "recent_clear": false
         },
         "ether": {
-          "since": -0.01,
-          "t": -0.1,
+          "since": -0.0,
+          "t": -0.0,
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.47,
+          "recent": -0.45,
           "recent_clear": false
         },
         "zcash": {
@@ -6258,7 +6272,7 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.49,
+          "recent": -0.47,
           "recent_clear": false
         },
         "ethena": {
@@ -6267,43 +6281,43 @@
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.51,
+          "recent": -0.5,
           "recent_clear": false
         },
         "sp500": {
           "since": -0.23,
-          "t": -2.3,
+          "t": -2.2,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.43,
+          "recent": -0.41,
           "recent_clear": false
         },
         "nasdaq": {
+          "since": -0.14,
+          "t": -1.3,
+          "same": 4,
+          "blocks": 6,
+          "lasting": false,
+          "recent": -0.33,
+          "recent_clear": false
+        },
+        "chips": {
           "since": -0.15,
           "t": -1.3,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.36,
-          "recent_clear": false
-        },
-        "chips": {
-          "since": -0.16,
-          "t": -1.4,
-          "same": 4,
-          "blocks": 6,
-          "lasting": false,
-          "recent": -0.13,
+          "recent": -0.09,
           "recent_clear": false
         },
         "gold": {
           "since": 0.15,
-          "t": 1.3,
+          "t": 1.4,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.45,
+          "recent": 0.46,
           "recent_clear": false
         }
       },
@@ -6323,16 +6337,16 @@
       "group": "world",
       "label": "Big four central banks, in dollars",
       "now": "$24.6T",
-      "change": "\u22121.7%",
+      "change": "\u22121.5%",
       "unusual": false,
       "links": {
         "bitcoin": {
           "since": 0.18,
-          "t": 1.5,
+          "t": 1.6,
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.22,
+          "recent": -0.15,
           "recent_clear": false
         },
         "ether": {
@@ -6341,7 +6355,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.31,
+          "recent": -0.28,
           "recent_clear": false
         },
         "zcash": {
@@ -6350,16 +6364,16 @@
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.32,
+          "recent": -0.31,
           "recent_clear": false
         },
         "ethena": {
           "since": -0.55,
-          "t": -4.6,
+          "t": -4.5,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.45,
+          "recent": -0.41,
           "recent_clear": false
         },
         "sp500": {
@@ -6377,7 +6391,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.33,
+          "recent": -0.32,
           "recent_clear": false
         },
         "chips": {
@@ -6386,7 +6400,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.13,
+          "recent": -0.12,
           "recent_clear": false
         },
         "gold": {
@@ -6395,7 +6409,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.58,
+          "recent": 0.6,
           "recent_clear": false
         }
       },
@@ -6414,8 +6428,8 @@
       "id": "fed",
       "group": "world",
       "label": "Federal Reserve assets",
-      "now": "$6.76T",
-      "change": "+0.2%",
+      "now": "$6.75T",
+      "change": "+0.1%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6424,7 +6438,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.38,
+          "recent": -0.36,
           "recent_clear": false
         },
         "ether": {
@@ -6433,7 +6447,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.15,
+          "recent": -0.13,
           "recent_clear": false
         },
         "zcash": {
@@ -6442,16 +6456,16 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.03,
+          "recent": -0.02,
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.14,
+          "since": -0.15,
           "t": -0.7,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.15,
+          "recent": -0.11,
           "recent_clear": false
         },
         "sp500": {
@@ -6478,7 +6492,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.31,
+          "recent": 0.29,
           "recent_clear": false
         },
         "gold": {
@@ -6487,7 +6501,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.39,
+          "recent": -0.4,
           "recent_clear": false
         }
       },
@@ -6507,7 +6521,7 @@
       "group": "world",
       "label": "People's Bank of China assets",
       "now": "\u00a551T",
-      "change": "+1.3%",
+      "change": "+0.0%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6516,7 +6530,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.41,
+          "recent": -0.36,
           "recent_clear": false
         },
         "ether": {
@@ -6525,7 +6539,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.27,
+          "recent": -0.25,
           "recent_clear": false
         },
         "zcash": {
@@ -6534,16 +6548,16 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.16,
+          "recent": -0.14,
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.12,
+          "since": -0.11,
           "t": -1.1,
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.24,
+          "recent": -0.21,
           "recent_clear": false
         },
         "sp500": {
@@ -6552,7 +6566,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.28,
+          "recent": -0.27,
           "recent_clear": false
         },
         "nasdaq": {
@@ -6561,7 +6575,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.4,
+          "recent": -0.38,
           "recent_clear": false
         },
         "chips": {
@@ -6570,7 +6584,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.27,
+          "recent": -0.26,
           "recent_clear": false
         },
         "gold": {
@@ -6599,7 +6613,7 @@
       "group": "world",
       "label": "European Central Bank assets",
       "now": "\u20ac6.0T",
-      "change": "+0.9%",
+      "change": "+0.1%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6608,7 +6622,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.33,
+          "recent": -0.35,
           "recent_clear": false
         },
         "ether": {
@@ -6617,7 +6631,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.42,
+          "recent": -0.43,
           "recent_clear": false
         },
         "zcash": {
@@ -6635,7 +6649,7 @@
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.42,
+          "recent": -0.44,
           "recent_clear": false
         },
         "sp500": {
@@ -6644,11 +6658,11 @@
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.28,
+          "recent": -0.29,
           "recent_clear": false
         },
         "nasdaq": {
-          "since": 0.07,
+          "since": 0.08,
           "t": 0.6,
           "same": 5,
           "blocks": 6,
@@ -6657,21 +6671,21 @@
           "recent_clear": false
         },
         "chips": {
-          "since": -0.04,
+          "since": -0.03,
           "t": -0.3,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.09,
+          "recent": -0.1,
           "recent_clear": false
         },
         "gold": {
           "since": -0.03,
-          "t": -0.3,
+          "t": -0.2,
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.4,
+          "recent": 0.39,
           "recent_clear": false
         }
       },
@@ -6691,7 +6705,7 @@
       "group": "world",
       "label": "Bank of Japan assets",
       "now": "\u00a5627T",
-      "change": "\u22122.7%",
+      "change": "+0.3%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6700,7 +6714,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.43,
+          "recent": 0.31,
           "recent_clear": false
         },
         "ether": {
@@ -6709,7 +6723,7 @@
           "same": 5,
           "blocks": 5,
           "lasting": true,
-          "recent": 0.33,
+          "recent": 0.26,
           "recent_clear": false
         },
         "zcash": {
@@ -6718,25 +6732,25 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.59,
+          "recent": -0.6,
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.09,
-          "t": 0.4,
+          "since": 0.08,
+          "t": 0.3,
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.33,
+          "recent": 0.26,
           "recent_clear": false
         },
         "sp500": {
-          "since": 0.04,
+          "since": 0.05,
           "t": 0.4,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.01,
+          "recent": -0.05,
           "recent_clear": false
         },
         "nasdaq": {
@@ -6745,16 +6759,16 @@
           "same": 6,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.0,
+          "recent": -0.06,
           "recent_clear": false
         },
         "chips": {
           "since": 0.06,
-          "t": 0.4,
+          "t": 0.5,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.07,
+          "recent": -0.14,
           "recent_clear": false
         },
         "gold": {
@@ -6763,13 +6777,13 @@
           "same": 0,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.15,
+          "recent": 0.1,
           "recent_clear": false
         }
       },
       "push": {
-        "bitcoin": "hurts",
-        "ether": "hurts",
+        "bitcoin": "flat",
+        "ether": "flat",
         "zcash": null,
         "ethena": null,
         "sp500": null,
@@ -6782,8 +6796,8 @@
       "id": "net_liquidity",
       "group": "fed",
       "label": "Fed net liquidity",
-      "now": "$5.88T",
-      "change": "+$84B",
+      "now": "$5.82T",
+      "change": "+$77B",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6792,7 +6806,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.07,
+          "recent": -0.06,
           "recent_clear": false
         },
         "ether": {
@@ -6815,11 +6829,11 @@
         },
         "ethena": {
           "since": -0.12,
-          "t": -1.0,
+          "t": -1.1,
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.19,
+          "recent": -0.18,
           "recent_clear": false
         },
         "sp500": {
@@ -6837,7 +6851,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.24,
+          "recent": -0.25,
           "recent_clear": false
         },
         "chips": {
@@ -6846,7 +6860,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.16,
+          "recent": -0.17,
           "recent_clear": false
         },
         "gold": {
@@ -6855,7 +6869,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.31,
+          "recent": -0.32,
           "recent_clear": false
         }
       },
@@ -6874,8 +6888,8 @@
       "id": "reserves",
       "group": "fed",
       "label": "Bank reserves",
-      "now": "$3.01T",
-      "change": "+$36B",
+      "now": "$2.95T",
+      "change": "+$73B",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6884,7 +6898,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.06,
+          "recent": -0.05,
           "recent_clear": false
         },
         "ether": {
@@ -6893,7 +6907,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.23,
+          "recent": -0.22,
           "recent_clear": false
         },
         "zcash": {
@@ -6902,7 +6916,7 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.63,
+          "recent": -0.64,
           "recent_clear": false
         },
         "ethena": {
@@ -6911,7 +6925,7 @@
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.17,
+          "recent": -0.16,
           "recent_clear": false
         },
         "sp500": {
@@ -6920,7 +6934,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.3,
+          "recent": -0.31,
           "recent_clear": false
         },
         "nasdaq": {
@@ -6938,7 +6952,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.17,
+          "recent": -0.18,
           "recent_clear": false
         },
         "gold": {
@@ -6947,7 +6961,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.27,
+          "recent": -0.28,
           "recent_clear": false
         }
       },
@@ -6966,8 +6980,8 @@
       "id": "reverse_repo",
       "group": "fed",
       "label": "Reverse repo",
-      "now": "$1B",
-      "change": "$0B",
+      "now": "$22B",
+      "change": "+$21B",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -6976,7 +6990,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.1,
+          "recent": -0.09,
           "recent_clear": false
         },
         "ether": {
@@ -7003,7 +7017,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.33,
+          "recent": -0.32,
           "recent_clear": false
         },
         "sp500": {
@@ -7012,7 +7026,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.1,
+          "recent": -0.11,
           "recent_clear": false
         },
         "nasdaq": {
@@ -7021,7 +7035,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.08,
+          "recent": -0.09,
           "recent_clear": false
         },
         "chips": {
@@ -7030,7 +7044,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.03,
+          "recent": -0.04,
           "recent_clear": false
         },
         "gold": {
@@ -7039,7 +7053,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.2,
+          "recent": -0.22,
           "recent_clear": false
         }
       },
@@ -7058,17 +7072,17 @@
       "id": "treasury_account",
       "group": "fed",
       "label": "Treasury cash account",
-      "now": "$873B",
-      "change": "\u2212$75B",
+      "now": "$925B",
+      "change": "\u2212$59B",
       "unusual": false,
       "links": {
         "bitcoin": {
-          "since": -0.11,
+          "since": -0.1,
           "t": -1.3,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.06,
+          "recent": -0.04,
           "recent_clear": false
         },
         "ether": {
@@ -7077,7 +7091,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.24,
+          "recent": 0.25,
           "recent_clear": false
         },
         "zcash": {
@@ -7086,7 +7100,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.58,
+          "recent": 0.59,
           "recent_clear": false
         },
         "ethena": {
@@ -7095,7 +7109,7 @@
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.2,
+          "recent": 0.22,
           "recent_clear": false
         },
         "sp500": {
@@ -7151,16 +7165,16 @@
       "group": "treasury",
       "label": "Short-term bills, share of debt",
       "now": "23.4%",
-      "change": "+0.64 pts",
+      "change": "+1.05 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
           "since": 0.02,
-          "t": 0.3,
+          "t": 0.2,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.19,
+          "recent": -0.22,
           "recent_clear": false
         },
         "ether": {
@@ -7169,7 +7183,7 @@
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.03,
+          "recent": -0.04,
           "recent_clear": false
         },
         "zcash": {
@@ -7178,16 +7192,16 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.47,
+          "recent": 0.46,
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.22,
+          "since": 0.21,
           "t": 1.3,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.15,
+          "recent": 0.14,
           "recent_clear": false
         },
         "sp500": {
@@ -7196,16 +7210,16 @@
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.13,
+          "recent": -0.14,
           "recent_clear": false
         },
         "nasdaq": {
-          "since": 0.18,
-          "t": 1.7,
+          "since": 0.17,
+          "t": 1.6,
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.21,
+          "recent": -0.22,
           "recent_clear": false
         },
         "chips": {
@@ -7214,16 +7228,16 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.25,
+          "recent": -0.27,
           "recent_clear": false
         },
         "gold": {
           "since": 0.14,
-          "t": 2.0,
+          "t": 1.9,
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.0,
+          "recent": -0.02,
           "recent_clear": false
         }
       },
@@ -7243,12 +7257,12 @@
       "group": "treasury",
       "label": "Treasury buybacks, past year",
       "now": "$287B",
-      "change": "$77B bought",
+      "change": "$71B bought",
       "unusual": true,
       "links": {
         "bitcoin": {
-          "since": -0.08,
-          "t": -0.8,
+          "since": -0.1,
+          "t": -0.9,
           "same": 1,
           "blocks": 1,
           "lasting": false,
@@ -7265,7 +7279,7 @@
           "recent_clear": false
         },
         "zcash": {
-          "since": -0.13,
+          "since": -0.14,
           "t": -0.7,
           "same": 1,
           "blocks": 1,
@@ -7275,47 +7289,47 @@
         },
         "ethena": {
           "since": 0.01,
-          "t": 0.1,
+          "t": 0.0,
           "same": 0,
-          "blocks": 1,
-          "lasting": false,
-          "recent": -0.11,
-          "recent_clear": false
-        },
-        "sp500": {
-          "since": -0.17,
-          "t": -0.8,
-          "same": 1,
           "blocks": 1,
           "lasting": false,
           "recent": -0.1,
           "recent_clear": false
         },
+        "sp500": {
+          "since": -0.18,
+          "t": -0.8,
+          "same": 1,
+          "blocks": 1,
+          "lasting": false,
+          "recent": -0.11,
+          "recent_clear": false
+        },
         "nasdaq": {
-          "since": -0.02,
+          "since": -0.03,
           "t": -0.1,
           "same": 0,
+          "blocks": 1,
+          "lasting": false,
+          "recent": 0.02,
+          "recent_clear": false
+        },
+        "chips": {
+          "since": 0.07,
+          "t": 0.2,
+          "same": 1,
           "blocks": 1,
           "lasting": false,
           "recent": 0.03,
           "recent_clear": false
         },
-        "chips": {
-          "since": 0.08,
-          "t": 0.3,
-          "same": 1,
-          "blocks": 1,
-          "lasting": false,
-          "recent": 0.05,
-          "recent_clear": false
-        },
         "gold": {
-          "since": -0.45,
-          "t": -2.1,
+          "since": -0.46,
+          "t": -2.2,
           "same": 1,
           "blocks": 1,
           "lasting": false,
-          "recent": -0.52,
+          "recent": -0.53,
           "recent_clear": false
         }
       },
@@ -7335,7 +7349,7 @@
       "group": "rates",
       "label": "The dollar against other currencies",
       "now": "125.4",
-      "change": "+4.2%",
+      "change": "+3.3%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7344,7 +7358,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.13,
+          "recent": -0.21,
           "recent_clear": false
         },
         "ether": {
@@ -7353,25 +7367,25 @@
           "same": 5,
           "blocks": 5,
           "lasting": true,
-          "recent": -0.05,
+          "recent": -0.09,
           "recent_clear": false
         },
         "zcash": {
-          "since": -0.09,
+          "since": -0.1,
           "t": -1.3,
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.16,
+          "recent": 0.14,
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.36,
+          "since": 0.35,
           "t": 1.7,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.26,
+          "recent": 0.21,
           "recent_clear": false
         },
         "sp500": {
@@ -7380,7 +7394,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.11,
+          "recent": -0.13,
           "recent_clear": false
         },
         "nasdaq": {
@@ -7389,7 +7403,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.1,
+          "recent": -0.13,
           "recent_clear": false
         },
         "chips": {
@@ -7398,7 +7412,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.22,
+          "recent": -0.24,
           "recent_clear": false
         },
         "gold": {
@@ -7407,7 +7421,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.57,
+          "recent": -0.59,
           "recent_clear": false
         }
       },
@@ -7427,7 +7441,7 @@
       "group": "rates",
       "label": "Yen per dollar",
       "now": "161.8",
-      "change": "+3.0%",
+      "change": "+2.5%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7436,7 +7450,7 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.17,
+          "recent": -0.22,
           "recent_clear": false
         },
         "ether": {
@@ -7445,7 +7459,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.14,
+          "recent": 0.12,
           "recent_clear": false
         },
         "zcash": {
@@ -7458,12 +7472,12 @@
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.31,
+          "since": 0.3,
           "t": 1.3,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.07,
+          "recent": 0.03,
           "recent_clear": false
         },
         "sp500": {
@@ -7472,16 +7486,16 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.43,
+          "recent": 0.42,
           "recent_clear": false
         },
         "nasdaq": {
           "since": -0.04,
-          "t": -0.2,
+          "t": -0.3,
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.39,
+          "recent": 0.38,
           "recent_clear": false
         },
         "chips": {
@@ -7490,7 +7504,7 @@
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.42,
+          "recent": 0.4,
           "recent_clear": false
         },
         "gold": {
@@ -7499,7 +7513,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.16,
+          "recent": -0.17,
           "recent_clear": false
         }
       },
@@ -7518,8 +7532,8 @@
       "id": "two_year",
       "group": "rates",
       "label": "US 2-year yield",
-      "now": "4.85%",
-      "change": "+0.04 pts",
+      "now": "4.83%",
+      "change": "+0.00 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7528,7 +7542,7 @@
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.17,
+          "recent": 0.16,
           "recent_clear": false
         },
         "ether": {
@@ -7555,7 +7569,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.3,
+          "recent": 0.29,
           "recent_clear": false
         },
         "sp500": {
@@ -7564,7 +7578,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.15,
+          "recent": 0.16,
           "recent_clear": false
         },
         "nasdaq": {
@@ -7582,7 +7596,7 @@
           "same": 1,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.11,
+          "recent": 0.12,
           "recent_clear": false
         },
         "gold": {
@@ -7591,7 +7605,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.67,
+          "recent": -0.66,
           "recent_clear": false
         }
       },
@@ -7610,8 +7624,8 @@
       "id": "real_yield",
       "group": "rates",
       "label": "US 10-year yield after inflation",
-      "now": "2.87%",
-      "change": "+0.04 pts",
+      "now": "2.90%",
+      "change": "\u22120.02 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7620,7 +7634,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.15,
+          "recent": 0.13,
           "recent_clear": false
         },
         "ether": {
@@ -7629,7 +7643,7 @@
           "same": 4,
           "blocks": 5,
           "lasting": true,
-          "recent": 0.02,
+          "recent": 0.0,
           "recent_clear": false
         },
         "zcash": {
@@ -7647,7 +7661,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.21,
+          "recent": 0.19,
           "recent_clear": false
         },
         "sp500": {
@@ -7656,7 +7670,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.02,
+          "recent": -0.01,
           "recent_clear": false
         },
         "nasdaq": {
@@ -7665,7 +7679,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.01,
+          "recent": -0.0,
           "recent_clear": false
         },
         "chips": {
@@ -7674,7 +7688,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.11,
+          "recent": -0.09,
           "recent_clear": false
         },
         "gold": {
@@ -7683,7 +7697,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.55,
+          "recent": -0.53,
           "recent_clear": false
         }
       },
@@ -7703,16 +7717,16 @@
       "group": "rates",
       "label": "Extra yield for holding long bonds",
       "now": "0.90%",
-      "change": "\u22120.12 pts",
+      "change": "\u22120.19 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
-          "since": 0.08,
+          "since": 0.09,
           "t": 0.8,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.37,
+          "recent": 0.35,
           "recent_clear": false
         },
         "ether": {
@@ -7721,7 +7735,7 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.24,
+          "recent": 0.23,
           "recent_clear": false
         },
         "zcash": {
@@ -7730,16 +7744,16 @@
           "same": 4,
           "blocks": 5,
           "lasting": true,
-          "recent": 0.21,
+          "recent": 0.22,
           "recent_clear": false
         },
         "ethena": {
           "since": 0.56,
-          "t": 3.7,
+          "t": 3.8,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.35,
+          "recent": 0.31,
           "recent_clear": false
         },
         "sp500": {
@@ -7748,7 +7762,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.25,
+          "recent": 0.27,
           "recent_clear": false
         },
         "nasdaq": {
@@ -7757,7 +7771,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.27,
+          "recent": 0.3,
           "recent_clear": false
         },
         "chips": {
@@ -7766,7 +7780,7 @@
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.21,
+          "recent": 0.26,
           "recent_clear": false
         },
         "gold": {
@@ -7775,7 +7789,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.32,
+          "recent": -0.29,
           "recent_clear": false
         }
       },
@@ -7795,43 +7809,43 @@
       "group": "rates",
       "label": "Japan 10-year yield",
       "now": "2.64%",
-      "change": "\u22120.30 pts",
+      "change": "\u22120.41 pts",
       "unusual": true,
       "links": {
         "bitcoin": {
-          "since": -0.11,
-          "t": -1.3,
+          "since": -0.1,
+          "t": -1.2,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.01,
+          "recent": 0.06,
           "recent_clear": false
         },
         "ether": {
-          "since": -0.15,
-          "t": -1.6,
+          "since": -0.14,
+          "t": -1.5,
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.18,
+          "recent": -0.13,
           "recent_clear": false
         },
         "zcash": {
           "since": 0.2,
-          "t": 2.0,
+          "t": 2.1,
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.08,
+          "recent": -0.06,
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.09,
-          "t": -0.6,
+          "since": -0.08,
+          "t": -0.5,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.12,
+          "recent": -0.1,
           "recent_clear": false
         },
         "sp500": {
@@ -7840,34 +7854,34 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.07,
+          "recent": 0.1,
           "recent_clear": false
         },
         "nasdaq": {
-          "since": 0.03,
+          "since": 0.04,
           "t": 0.4,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.09,
+          "recent": 0.14,
           "recent_clear": false
         },
         "chips": {
-          "since": 0.14,
-          "t": 1.2,
+          "since": 0.15,
+          "t": 1.3,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.29,
+          "recent": 0.34,
           "recent_clear": false
         },
         "gold": {
-          "since": 0.03,
+          "since": 0.04,
           "t": 0.2,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.22,
+          "recent": 0.26,
           "recent_clear": false
         }
       },
@@ -7886,8 +7900,8 @@
       "id": "vix",
       "group": "stress",
       "label": "Stock volatility (VIX)",
-      "now": "14.8",
-      "change": "\u22120.3%",
+      "now": "16.8",
+      "change": "+9.9%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7896,7 +7910,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.46,
+          "recent": -0.45,
           "recent_clear": false
         },
         "ether": {
@@ -7923,7 +7937,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.45,
+          "recent": -0.44,
           "recent_clear": false
         },
         "sp500": {
@@ -7945,32 +7959,32 @@
           "recent_clear": true
         },
         "chips": {
-          "since": -0.6,
+          "since": -0.59,
           "t": -8.1,
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.68,
+          "recent": -0.67,
           "recent_clear": false
         },
         "gold": {
           "since": 0.09,
-          "t": 1.3,
+          "t": 1.2,
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.15,
+          "recent": 0.14,
           "recent_clear": false
         }
       },
       "push": {
-        "bitcoin": "flat",
-        "ether": "flat",
+        "bitcoin": "hurts",
+        "ether": "hurts",
         "zcash": null,
         "ethena": null,
-        "sp500": "flat",
-        "nasdaq": "flat",
-        "chips": "flat",
+        "sp500": "hurts",
+        "nasdaq": "hurts",
+        "chips": "hurts",
         "gold": null
       }
     },
@@ -7978,8 +7992,8 @@
       "id": "move",
       "group": "stress",
       "label": "Bond volatility (MOVE)",
-      "now": "82.7",
-      "change": "\u221213.8%",
+      "now": "100.3",
+      "change": "\u22126.5%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -7988,12 +8002,12 @@
           "same": 3,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.19,
+          "recent": -0.18,
           "recent_clear": false
         },
         "ether": {
           "since": -0.16,
-          "t": -1.4,
+          "t": -1.3,
           "same": 4,
           "blocks": 5,
           "lasting": false,
@@ -8019,12 +8033,12 @@
           "recent_clear": false
         },
         "sp500": {
-          "since": -0.48,
-          "t": -6.0,
+          "since": -0.47,
+          "t": -5.9,
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.67,
+          "recent": -0.66,
           "recent_clear": false
         },
         "nasdaq": {
@@ -8033,7 +8047,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.64,
+          "recent": -0.63,
           "recent_clear": false
         },
         "chips": {
@@ -8042,7 +8056,7 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": -0.57,
+          "recent": -0.55,
           "recent_clear": false
         },
         "gold": {
@@ -8070,8 +8084,8 @@
       "id": "corporate_spread",
       "group": "stress",
       "label": "Corporate bond spread",
-      "now": "1.57%",
-      "change": "+0.11 pts",
+      "now": "1.59%",
+      "change": "+0.12 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8089,7 +8103,7 @@
           "same": 5,
           "blocks": 5,
           "lasting": true,
-          "recent": -0.51,
+          "recent": -0.5,
           "recent_clear": false
         },
         "zcash": {
@@ -8103,7 +8117,7 @@
         },
         "ethena": {
           "since": -0.61,
-          "t": -5.0,
+          "t": -5.1,
           "same": 2,
           "blocks": 2,
           "lasting": false,
@@ -8129,8 +8143,8 @@
           "recent_clear": false
         },
         "chips": {
-          "since": -0.55,
-          "t": -5.7,
+          "since": -0.54,
+          "t": -5.6,
           "same": 6,
           "blocks": 6,
           "lasting": true,
@@ -8143,7 +8157,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.41,
+          "recent": 0.39,
           "recent_clear": false
         }
       },
@@ -8163,7 +8177,7 @@
       "group": "stress",
       "label": "Chicago Fed conditions index",
       "now": "\u22120.46",
-      "change": "+0.05",
+      "change": "+0.03",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8230,23 +8244,23 @@
           "recent_clear": false
         },
         "gold": {
-          "since": -0.02,
+          "since": -0.03,
           "t": -0.3,
           "same": 2,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.06,
+          "recent": -0.07,
           "recent_clear": false
         }
       },
       "push": {
-        "bitcoin": "hurts",
+        "bitcoin": "flat",
         "ether": null,
-        "zcash": "hurts",
+        "zcash": "flat",
         "ethena": null,
-        "sp500": "hurts",
-        "nasdaq": "hurts",
-        "chips": "hurts",
+        "sp500": "flat",
+        "nasdaq": "flat",
+        "chips": "flat",
         "gold": null
       }
     },
@@ -8254,17 +8268,17 @@
       "id": "oil",
       "group": "economy",
       "label": "Oil",
-      "now": "$83",
-      "change": "\u22122.4%",
+      "now": "$81",
+      "change": "\u221217.4%",
       "unusual": false,
       "links": {
         "bitcoin": {
-          "since": 0.18,
+          "since": 0.19,
           "t": 1.9,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.14,
+          "recent": 0.17,
           "recent_clear": false
         },
         "ether": {
@@ -8273,7 +8287,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.12,
+          "recent": 0.13,
           "recent_clear": false
         },
         "zcash": {
@@ -8282,7 +8296,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.16,
+          "recent": -0.15,
           "recent_clear": false
         },
         "ethena": {
@@ -8291,7 +8305,7 @@
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.05,
+          "recent": 0.06,
           "recent_clear": false
         },
         "sp500": {
@@ -8300,34 +8314,34 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.06,
+          "recent": -0.05,
           "recent_clear": false
         },
         "nasdaq": {
           "since": 0.28,
-          "t": 2.3,
+          "t": 2.4,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.02,
+          "recent": 0.0,
           "recent_clear": false
         },
         "chips": {
           "since": 0.3,
-          "t": 3.2,
+          "t": 3.3,
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.09,
+          "recent": 0.1,
           "recent_clear": false
         },
         "gold": {
           "since": -0.03,
-          "t": -0.5,
+          "t": -0.4,
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.05,
+          "recent": -0.04,
           "recent_clear": false
         }
       },
@@ -8338,7 +8352,7 @@
         "ethena": null,
         "sp500": null,
         "nasdaq": null,
-        "chips": "flat",
+        "chips": "hurts",
         "gold": null
       }
     },
@@ -8346,13 +8360,13 @@
       "id": "copper_gold",
       "group": "economy",
       "label": "Copper against gold",
-      "now": "1.50",
-      "change": "\u22123.5%",
+      "now": "1.66",
+      "change": "+6.6%",
       "unusual": false,
       "links": {
         "bitcoin": {
           "since": 0.25,
-          "t": 2.0,
+          "t": 1.9,
           "same": 5,
           "blocks": 6,
           "lasting": false,
@@ -8360,7 +8374,7 @@
           "recent_clear": false
         },
         "ether": {
-          "since": 0.15,
+          "since": 0.14,
           "t": 1.1,
           "same": 3,
           "blocks": 5,
@@ -8378,12 +8392,12 @@
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.05,
-          "t": 0.4,
+          "since": 0.04,
+          "t": 0.3,
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": -0.04,
+          "recent": -0.03,
           "recent_clear": false
         },
         "sp500": {
@@ -8392,30 +8406,30 @@
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.25,
+          "recent": 0.24,
           "recent_clear": false
         },
         "nasdaq": {
           "since": 0.26,
-          "t": 2.9,
+          "t": 2.8,
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.29,
+          "recent": 0.28,
           "recent_clear": false
         },
         "chips": {
           "since": 0.34,
-          "t": 3.6,
+          "t": 3.5,
           "same": 6,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.29,
+          "recent": 0.26,
           "recent_clear": false
         },
         "gold": {
           "since": -0.42,
-          "t": -4.4,
+          "t": -4.5,
           "same": 6,
           "blocks": 6,
           "lasting": true,
@@ -8428,18 +8442,18 @@
         "ether": null,
         "zcash": null,
         "ethena": null,
-        "sp500": "hurts",
-        "nasdaq": "hurts",
-        "chips": "hurts",
-        "gold": "helps"
+        "sp500": "helps",
+        "nasdaq": "helps",
+        "chips": "helps",
+        "gold": "hurts"
       }
     },
     {
       "id": "expected_inflation",
       "group": "economy",
       "label": "Expected inflation, 10 years",
-      "now": "2.17%",
-      "change": "\u22120.17 pts",
+      "now": "2.20%",
+      "change": "\u22120.16 pts",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8453,7 +8467,7 @@
         },
         "ether": {
           "since": 0.21,
-          "t": 1.5,
+          "t": 1.6,
           "same": 4,
           "blocks": 5,
           "lasting": false,
@@ -8470,7 +8484,7 @@
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.56,
+          "since": 0.57,
           "t": 4.0,
           "same": 2,
           "blocks": 2,
@@ -8484,7 +8498,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.34,
+          "recent": 0.35,
           "recent_clear": false
         },
         "nasdaq": {
@@ -8493,7 +8507,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.35,
+          "recent": 0.36,
           "recent_clear": false
         },
         "chips": {
@@ -8502,7 +8516,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.33,
+          "recent": 0.35,
           "recent_clear": false
         },
         "gold": {
@@ -8511,7 +8525,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": 0.06,
+          "recent": 0.09,
           "recent_clear": false
         }
       },
@@ -8530,8 +8544,8 @@
       "id": "stablecoins",
       "group": "crypto",
       "label": "Dollar stablecoins",
-      "now": "$279B",
-      "change": "\u22127.5%",
+      "now": "$278B",
+      "change": "\u22128.2%",
       "unusual": false,
       "links": {
         "bitcoin": {
@@ -8540,13 +8554,13 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.45,
+          "recent": 0.46,
           "recent_clear": false
         },
         "ether": {
-          "since": -0.0,
-          "t": -0.0,
-          "same": 1,
+          "since": 0.0,
+          "t": 0.0,
+          "same": 4,
           "blocks": 5,
           "lasting": false,
           "recent": 0.29,
@@ -8558,16 +8572,16 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.11,
+          "recent": 0.12,
           "recent_clear": false
         },
         "ethena": {
-          "since": 0.28,
-          "t": 1.4,
+          "since": 0.29,
+          "t": 1.5,
           "same": 2,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.2,
+          "recent": 0.18,
           "recent_clear": false
         },
         "sp500": {
@@ -8576,25 +8590,25 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.12,
+          "recent": 0.14,
           "recent_clear": false
         },
         "nasdaq": {
-          "since": -0.08,
+          "since": -0.07,
           "t": -0.6,
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.18,
+          "recent": 0.2,
           "recent_clear": false
         },
         "chips": {
-          "since": -0.06,
+          "since": -0.05,
           "t": -0.6,
           "same": 1,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.09,
+          "recent": 0.13,
           "recent_clear": false
         },
         "gold": {
@@ -8603,7 +8617,7 @@
           "same": 5,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.51,
+          "recent": 0.53,
           "recent_clear": false
         }
       },

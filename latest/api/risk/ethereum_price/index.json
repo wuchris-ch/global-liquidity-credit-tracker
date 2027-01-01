@@ -4,7 +4,7 @@
   "category": "Crypto",
   "current_sharpe": 0.92,
   "annualized_return": 87.83,
-  "annualized_volatility": 92.44,
+  "annualized_volatility": 92.43,
   "max_drawdown": -94.01,
   "sharpe_by_regime": {
     "tight": -0.28,
@@ -14,7 +14,7 @@
   "return_by_regime": {
     "tight": -21.91,
     "neutral": 85.32,
-    "loose": 189.89
+    "loose": 189.8
   },
   "correlation_with_glci": 0.056,
   "rolling_sharpe": [
@@ -2023,8 +2023,8 @@
       "value": -0.724
     },
     {
-      "date": "2026-12-30",
-      "value": -0.752
+      "date": "2026-12-31",
+      "value": -0.748
     }
   ]
 }

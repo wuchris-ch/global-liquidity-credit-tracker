@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-31T19:47:11.885156",
+  "computed_at": "2027-01-01T06:17:44.230822",
   "current_regime": "loose",
   "assets": [
     {
@@ -7,18 +7,18 @@
       "name": "S&P 500",
       "category": "Large Cap Equities",
       "current_sharpe": 0.3,
-      "annualized_return": 7.86,
+      "annualized_return": 7.82,
       "annualized_volatility": 19.25,
       "max_drawdown": -56.78,
       "sharpe_by_regime": {
         "tight": 0.54,
         "neutral": 0.65,
-        "loose": 0.18
+        "loose": 0.17
       },
       "return_by_regime": {
         "tight": 13.52,
         "neutral": 12.02,
-        "loose": 5.08
+        "loose": 4.94
       },
       "correlation_with_glci": 0.205,
       "rolling_sharpe": [
@@ -5447,8 +5447,8 @@
           "value": 0.291
         },
         {
-          "date": "2026-12-30",
-          "value": 0.209
+          "date": "2026-12-31",
+          "value": 0.161
         }
       ]
     },
@@ -5457,18 +5457,18 @@
       "name": "Nasdaq 100",
       "category": "Large Cap Equities",
       "current_sharpe": 0.51,
-      "annualized_return": 16.47,
+      "annualized_return": 16.44,
       "annualized_volatility": 26.16,
       "max_drawdown": -82.9,
       "sharpe_by_regime": {
         "tight": 0.72,
         "neutral": 0.8,
-        "loose": 0.41
+        "loose": 0.4
       },
       "return_by_regime": {
         "tight": 19.89,
         "neutral": 17.06,
-        "loose": 11.04
+        "loose": 10.87
       },
       "correlation_with_glci": 0.217,
       "rolling_sharpe": [
@@ -13821,8 +13821,8 @@
           "value": 0.332
         },
         {
-          "date": "2026-12-30",
-          "value": 0.275
+          "date": "2026-12-31",
+          "value": 0.241
         }
       ]
     },
@@ -13831,18 +13831,18 @@
       "name": "Semiconductors (SMH)",
       "category": "AI Trade",
       "current_sharpe": 0.37,
-      "annualized_return": 15.12,
+      "annualized_return": 15.07,
       "annualized_volatility": 35.45,
       "max_drawdown": -85.92,
       "sharpe_by_regime": {
         "tight": 0.62,
         "neutral": 1.03,
-        "loose": 0.2
+        "loose": 0.19
       },
       "return_by_regime": {
         "tight": 22.27,
         "neutral": 30.81,
-        "loose": 7.78
+        "loose": 7.57
       },
       "correlation_with_glci": 0.225,
       "rolling_sharpe": [
@@ -14832,7 +14832,7 @@
         },
         {
           "date": "2006-02-24",
-          "value": 0.375
+          "value": 0.374
         },
         {
           "date": "2006-03-03",
@@ -15284,7 +15284,7 @@
         },
         {
           "date": "2008-04-25",
-          "value": -0.741
+          "value": -0.74
         },
         {
           "date": "2008-05-02",
@@ -19183,8 +19183,8 @@
           "value": 0.601
         },
         {
-          "date": "2026-12-30",
-          "value": 0.543
+          "date": "2026-12-31",
+          "value": 0.519
         }
       ]
     },
@@ -19193,7 +19193,7 @@
       "name": "Small caps (IWM)",
       "category": "Small Cap Equities",
       "current_sharpe": 0.37,
-      "annualized_return": 10.73,
+      "annualized_return": 10.69,
       "annualized_volatility": 23.8,
       "max_drawdown": -58.64,
       "sharpe_by_regime": {
@@ -19204,7 +19204,7 @@
       "return_by_regime": {
         "tight": 11.97,
         "neutral": 10.35,
-        "loose": 8.58
+        "loose": 8.44
       },
       "correlation_with_glci": 0.199,
       "rolling_sharpe": [
@@ -19730,7 +19730,7 @@
         },
         {
           "date": "2003-11-28",
-          "value": 1.617
+          "value": 1.618
         },
         {
           "date": "2003-12-05",
@@ -22890,7 +22890,7 @@
         },
         {
           "date": "2019-01-18",
-          "value": -0.28
+          "value": -0.281
         },
         {
           "date": "2019-01-25",
@@ -24549,8 +24549,8 @@
           "value": 0.269
         },
         {
-          "date": "2026-12-30",
-          "value": 0.203
+          "date": "2026-12-31",
+          "value": 0.192
         }
       ]
     },
@@ -24559,18 +24559,18 @@
       "name": "Gold (GLD)",
       "category": "Commodities",
       "current_sharpe": 0.48,
-      "annualized_return": 10.68,
+      "annualized_return": 10.74,
       "annualized_volatility": 18.38,
       "max_drawdown": -45.56,
       "sharpe_by_regime": {
         "tight": 0.14,
         "neutral": 0.88,
-        "loose": 0.22
+        "loose": 0.23
       },
       "return_by_regime": {
         "tight": 4.71,
         "neutral": 17.34,
-        "loose": 5.7
+        "loose": 5.91
       },
       "correlation_with_glci": 0.076,
       "rolling_sharpe": [
@@ -28983,8 +28983,8 @@
           "value": -0.706
         },
         {
-          "date": "2026-12-30",
-          "value": -0.696
+          "date": "2026-12-31",
+          "value": -0.649
         }
       ]
     },
@@ -28993,18 +28993,18 @@
       "name": "Silver (SLV)",
       "category": "Commodities",
       "current_sharpe": 0.26,
-      "annualized_return": 10.43,
-      "annualized_volatility": 33.57,
+      "annualized_return": 10.64,
+      "annualized_volatility": 33.58,
       "max_drawdown": -76.28,
       "sharpe_by_regime": {
         "tight": -0.07,
         "neutral": 0.66,
-        "loose": 0.15
+        "loose": 0.16
       },
       "return_by_regime": {
         "tight": 0.48,
         "neutral": 21.24,
-        "loose": 7.13
+        "loose": 7.79
       },
       "correlation_with_glci": 0.115,
       "rolling_sharpe": [
@@ -33113,8 +33113,8 @@
           "value": -0.546
         },
         {
-          "date": "2026-12-30",
-          "value": -0.673
+          "date": "2026-12-31",
+          "value": -0.675
         }
       ]
     },
@@ -35462,7 +35462,7 @@
       "category": "Crypto",
       "current_sharpe": 0.92,
       "annualized_return": 87.83,
-      "annualized_volatility": 92.44,
+      "annualized_volatility": 92.43,
       "max_drawdown": -94.01,
       "sharpe_by_regime": {
         "tight": -0.28,
@@ -35472,7 +35472,7 @@
       "return_by_regime": {
         "tight": -21.91,
         "neutral": 85.32,
-        "loose": 189.89
+        "loose": 189.8
       },
       "correlation_with_glci": 0.056,
       "rolling_sharpe": [
@@ -37481,8 +37481,8 @@
           "value": -0.724
         },
         {
-          "date": "2026-12-30",
-          "value": -0.752
+          "date": "2026-12-31",
+          "value": -0.748
         }
       ]
     },
@@ -39607,18 +39607,18 @@
       "name": "Long Treasuries (TLT)",
       "category": "Fixed Income",
       "current_sharpe": 0.18,
-      "annualized_return": 4.36,
+      "annualized_return": 4.29,
       "annualized_volatility": 14.23,
       "max_drawdown": -48.35,
       "sharpe_by_regime": {
         "tight": -0.37,
         "neutral": 0.45,
-        "loose": 0.37
+        "loose": 0.35
       },
       "return_by_regime": {
         "tight": -3.5,
         "neutral": 7.76,
-        "loose": 6.65
+        "loose": 6.39
       },
       "correlation_with_glci": -0.047,
       "rolling_sharpe": [
@@ -40044,7 +40044,7 @@
         },
         {
           "date": "2005-08-05",
-          "value": 0.893
+          "value": 0.894
         },
         {
           "date": "2005-08-12",
@@ -43428,7 +43428,7 @@
         },
         {
           "date": "2021-10-22",
-          "value": -0.477
+          "value": -0.476
         },
         {
           "date": "2021-10-29",
@@ -44511,8 +44511,8 @@
           "value": -0.809
         },
         {
-          "date": "2026-12-30",
-          "value": -0.939
+          "date": "2026-12-31",
+          "value": -1.074
         }
       ]
     }
@@ -44540,17 +44540,17 @@
       [
         0.54,
         0.65,
-        0.18
+        0.17
       ],
       [
         0.72,
         0.8,
-        0.41
+        0.4
       ],
       [
         0.62,
         1.03,
-        0.2
+        0.19
       ],
       [
         0.39,
@@ -44560,12 +44560,12 @@
       [
         0.14,
         0.88,
-        0.22
+        0.23
       ],
       [
         -0.07,
         0.66,
-        0.15
+        0.16
       ],
       [
         0.14,
@@ -44590,39 +44590,39 @@
       [
         -0.37,
         0.45,
-        0.37
+        0.35
       ]
     ],
     "return_data": [
       [
         13.52,
         12.02,
-        5.08
+        4.94
       ],
       [
         19.89,
         17.06,
-        11.04
+        10.87
       ],
       [
         22.27,
         30.81,
-        7.78
+        7.57
       ],
       [
         11.97,
         10.35,
-        8.58
+        8.44
       ],
       [
         4.71,
         17.34,
-        5.7
+        5.91
       ],
       [
         0.48,
         21.24,
-        7.13
+        7.79
       ],
       [
         12.62,
@@ -44632,7 +44632,7 @@
       [
         -21.91,
         85.32,
-        189.89
+        189.8
       ],
       [
         -69.33,
@@ -44647,7 +44647,7 @@
       [
         -3.5,
         7.76,
-        6.65
+        6.39
       ]
     ]
   }

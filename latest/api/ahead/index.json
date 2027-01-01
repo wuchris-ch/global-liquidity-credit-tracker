@@ -1,12 +1,12 @@
 {
-  "computed_at": "2026-12-31T19:45:14.427697+00:00",
+  "computed_at": "2027-01-01T06:14:07.507947+00:00",
   "rates": {
     "as_of": "2026-12-31",
     "headline": "Markets expect rates to peak near 4.88% by late July.",
     "sentences": [
       "Markets put the chance of a quarter-point rise on Jan 27 at 88%.",
       "From 4.14% today, that path means about three quarter-point rises.",
-      "The expected peak was 4.76% four weeks ago and 4.68% three months ago.",
+      "The expected peak was 4.70% four weeks ago and 4.73% three months ago.",
       "Core inflation ran at 3.6% a year over the last three months, against 2.9% over twelve, so it is picking up."
     ],
     "current": 4.14,
@@ -21,8 +21,8 @@
       "month": "2027-10",
       "meeting": "2027-07-28",
       "before": {
-        "4": 4.76,
-        "13": 4.68
+        "4": 4.7,
+        "13": 4.73
       }
     },
     "meetings": [
@@ -32,15 +32,15 @@
       },
       {
         "date": "2027-03-17",
-        "rate": 4.575
+        "rate": 4.57
       },
       {
         "date": "2027-04-28",
-        "rate": 4.69
+        "rate": 4.685
       },
       {
         "date": "2027-06-09",
-        "rate": 4.825
+        "rate": 4.82
       },
       {
         "date": "2027-07-28",
@@ -53,93 +53,87 @@
     ],
     "chart": [
       {
-        "date": "2026-12-15",
-        "now": 4.067,
-        "before": 4.07,
-        "fed": 4.1
-      },
-      {
         "date": "2027-01-15",
         "now": 4.165,
-        "before": 4.135,
+        "before": 4.145,
         "fed": null
       },
       {
         "date": "2027-02-15",
         "now": 4.36,
-        "before": 4.215,
+        "before": 4.23,
         "fed": null
       },
       {
         "date": "2027-03-15",
         "now": 4.455,
-        "before": 4.29,
+        "before": 4.315,
         "fed": null
       },
       {
         "date": "2027-04-15",
-        "now": 4.575,
-        "before": 4.385,
+        "now": 4.57,
+        "before": 4.42,
         "fed": null
       },
       {
         "date": "2027-05-15",
-        "now": 4.69,
-        "before": 4.47,
+        "now": 4.685,
+        "before": 4.515,
         "fed": null
       },
       {
         "date": "2027-06-15",
-        "now": 4.78,
-        "before": 4.545,
+        "now": 4.775,
+        "before": 4.595,
         "fed": null
       },
       {
         "date": "2027-07-15",
-        "now": 4.825,
-        "before": 4.585,
+        "now": 4.82,
+        "before": 4.635,
         "fed": null
       },
       {
         "date": "2027-08-15",
         "now": 4.87,
-        "before": 4.625,
+        "before": 4.675,
         "fed": null
       },
       {
         "date": "2027-09-15",
         "now": 4.88,
-        "before": 4.65,
+        "before": 4.7,
         "fed": null
       },
       {
         "date": "2027-10-15",
         "now": 4.885,
-        "before": 4.67,
+        "before": 4.72,
         "fed": null
       },
       {
         "date": "2027-11-15",
-        "now": 4.87,
-        "before": 4.68,
+        "now": 4.865,
+        "before": 4.73,
         "fed": null
       },
       {
         "date": "2027-12-15",
-        "now": 4.845,
-        "before": 4.665,
+        "now": 4.84,
+        "before": 4.715,
         "fed": 4.6
       },
       {
         "date": "2028-01-15",
-        "now": 4.84,
-        "before": 4.665,
+        "now": 4.83,
+        "before": 4.715,
         "fed": null
       },
       {
         "date": "2028-02-15",
-        "now": 4.8,
-        "before": 4.65,
+        "now": 4.785,
+        "before": 4.7,
         "fed": null
       },
       {
@@ -163,50 +157,37 @@
     "typical_miss": 0.4
   },
   "liquidity": {
-    "as_of": "2026-12-29",
-    "headline": "Treasury plans point to $65 billion more liquidity by Dec 31, then $165 billion less by Jan 31.",
+    "as_of": "2026-12-30",
+    "headline": "Treasury plans point to $89 billion less liquidity by Jan 31, then $44 billion more by Mar 31.",
     "sentences": [
-      "The Treasury held $914 billion on Dec 29. When that balance falls, cash moves into markets. When it is rebuilt, cash comes out.",
+      "The Treasury held $925 billion on Dec 30. When that balance falls, cash moves into markets. When it is rebuilt, cash comes out.",
       "Reverse repo is nearly empty, so any cash the Treasury adds now comes straight out of bank reserves.",
       "In 11 quarters without a debt limit standoff, the balance ended within $43 billion of its target every time.",
-      "Only $409 billion of borrowing room is left under the debt limit. At the past year's pace that runs out around early March.",
+      "Only $405 billion of borrowing room is left under the debt limit. At the past year's pace that runs out around early March.",
       "In the last 5 standoff quarters the balance ended $148 billion to $444 billion below target, which put that cash into markets."
     ],
-    "treasury_cash": 914,
-    "net_liquidity": 5824,
+    "treasury_cash": 925,
+    "net_liquidity": 5803,
     "monthly_buying": 10.0,
     "steps": [
-      {
-        "date": "2026-12-31",
-        "kind": "target",
-        "treasury_cash": 850.0,
-        "net_liquidity": 5888,
-        "change": 65,
-        "from_now": 65
-      },
       {
         "date": "2027-01-31",
         "kind": "peak",
         "treasury_cash": 1025.0,
-        "net_liquidity": 5724,
-        "change": -165,
-        "from_now": -100
+        "net_liquidity": 5714,
+        "change": -89,
+        "from_now": -89
       },
       {
         "date": "2027-03-31",
         "kind": "target",
         "treasury_cash": 1000.0,
-        "net_liquidity": 5768,
+        "net_liquidity": 5758,
         "change": 44,
-        "from_now": -56
+        "from_now": -45
       }
     ],
     "chart": [
-      {
-        "date": "2025-12-24",
-        "actual": 5775,
-        "path": null
-      },
       {
         "date": "2025-12-31",
         "actual": 5662,
@@ -465,27 +446,27 @@
       {
         "date": "2026-12-23",
         "actual": 5884,
-        "path": 5884
+        "path": null
       },
       {
-        "date": "2026-12-29",
-        "actual": null,
-        "path": 5824
+        "date": "2026-12-30",
+        "actual": 5825,
+        "path": 5825
       },
       {
-        "date": "2026-12-31",
+        "date": "2026-12-30",
         "actual": null,
-        "path": 5888
+        "path": 5803
       },
       {
         "date": "2027-01-31",
         "actual": null,
-        "path": 5724
+        "path": 5714
       },
       {
         "date": "2027-03-31",
         "actual": null,
-        "path": 5768
+        "path": 5758
       }
     ],
     "plan": {
@@ -607,8 +588,8 @@
       }
     ],
     "debt_limit": {
-      "date": "2026-12-29",
-      "billions": 409,
+      "date": "2026-12-30",
+      "billions": 405,
       "limit": 41104.0,
       "reached": "2027-03-04"
     }
@@ -865,83 +846,83 @@
     "funding": [
       {
         "name": "Bitcoin",
-        "date": "2026-12-30",
-        "rate": 0.1017,
-        "rank": 84,
+        "date": "2026-12-31",
+        "rate": 0.1019,
+        "rank": 85,
         "days": 120
       },
       {
         "name": "Zcash",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "rate": 0.1127,
-        "rank": 60,
+        "rank": 61,
         "days": 120
       },
       {
         "name": "Ethena",
-        "date": "2026-12-30",
-        "rate": 0.109,
-        "rank": 59,
+        "date": "2026-12-31",
+        "rate": 0.1083,
+        "rank": 58,
         "days": 120
       }
     ]
   },
   "stress": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "assets": [
       {
         "id": "sp500_price",
         "name": "S&P 500",
         "crypto": false,
-        "price": 7331.439941,
+        "price": 7265.609863,
         "low": -0.06,
         "high": 0.063,
-        "bad": -0.085,
-        "volatility": 0.0555,
+        "bad": -0.084,
+        "volatility": 0.0553,
         "inside": 0.79
       },
       {
         "id": "nasdaq100",
         "name": "Nasdaq 100",
         "crypto": false,
-        "price": 27555.18,
+        "price": 27264.36,
         "low": -0.082,
-        "high": 0.113,
-        "bad": -0.116,
-        "volatility": 0.0832,
+        "high": 0.112,
+        "bad": -0.115,
+        "volatility": 0.0827,
         "inside": 0.82
       },
       {
         "id": "semis_price",
         "name": "Chip stocks",
         "crypto": false,
-        "price": 437.140015,
-        "low": -0.167,
-        "high": 0.233,
-        "bad": -0.233,
-        "volatility": 0.1692,
+        "price": 431.040009,
+        "low": -0.165,
+        "high": 0.231,
+        "bad": -0.232,
+        "volatility": 0.168,
         "inside": 0.78
       },
       {
         "id": "long_bond_price",
         "name": "Long Treasuries",
         "crypto": false,
-        "price": 79.169998,
-        "low": -0.032,
-        "high": 0.037,
-        "bad": -0.042,
-        "volatility": 0.0294,
+        "price": 77.790001,
+        "low": -0.033,
+        "high": 0.039,
+        "bad": -0.044,
+        "volatility": 0.0309,
         "inside": 0.8
       },
       {
         "id": "gold_price",
         "name": "Gold",
         "crypto": false,
-        "price": 322.230011,
+        "price": 326.880005,
         "low": -0.078,
-        "high": 0.117,
+        "high": 0.116,
         "bad": -0.102,
-        "volatility": 0.0741,
+        "volatility": 0.0739,
         "inside": 0.8
       },
       {
@@ -959,11 +940,11 @@
         "id": "ethereum_price",
         "name": "Ether",
         "crypto": true,
-        "price": 1594.43,
-        "low": -0.197,
-        "high": 0.33,
-        "bad": -0.282,
-        "volatility": 0.1754,
+        "price": 1597.38,
+        "low": -0.196,
+        "high": 0.326,
+        "bad": -0.28,
+        "volatility": 0.1739,
         "inside": 0.8
       },
       {

@@ -1,12 +1,12 @@
 {
-  "computed_at": "2026-12-31T19:44:29.554973+00:00",
-  "as_of": "2026-12-23",
+  "computed_at": "2027-01-01T06:13:25.064273+00:00",
+  "as_of": "2026-12-30",
   "brief": {
     "headline": "The Fed is raising rates while adding $10 billion a month in new money.",
     "sentences": [
       "The target range is 4.00% to 4.25% after a 0.25 point increase effective December 10, 2026.",
       "Reserve management purchases have restarted at $10 billion for this period, against a peak of $40 billion. Another $12.4 billion of bill buying replaces maturing securities and adds nothing.",
-      "Net liquidity rose $76 billion over four weeks. The Treasury account and reverse repo released $50 billion and the Fed's own balance sheet added $26 billion.",
+      "Net liquidity rose $33 billion over four weeks. The Treasury account and reverse repo released $20 billion and the Fed's own balance sheet added $13 billion.",
       "Overnight repo has averaged 3 basis points above what the Fed pays on reserves, higher than 94% of readings since 2021. Cash is tighter than usual."
     ]
   },
@@ -201,30 +201,30 @@
   },
   "balance_sheet": {
     "levels": {
-      "total_assets": 6758.1,
-      "treasuries": 4613.8,
+      "total_assets": 6750.6,
+      "treasuries": 4613.9,
       "bills": 605.9,
-      "mortgage_securities": 1867.0,
+      "mortgage_securities": 1857.1,
       "repo": 0.0,
-      "loans": 10.3,
+      "loans": 13.1,
       "swaps": 0.3,
-      "treasury_account": 872.5,
-      "reserves": 3006.2,
-      "reverse_repo": 1.4,
-      "net_liquidity": 5884.1
+      "treasury_account": 925.2,
+      "reserves": 2954.4,
+      "reverse_repo": 0.6,
+      "net_liquidity": 5824.8
     },
     "windows": {
       "1": {
-        "from": "2026-12-16",
-        "net_liquidity_change": 68.7,
-        "fed_created": 8.4,
-        "cash_moved": 60.3,
-        "reserves_change": 86.7,
+        "from": "2026-12-23",
+        "net_liquidity_change": -59.3,
+        "fed_created": -7.4,
+        "cash_moved": -51.8,
+        "reserves_change": -51.8,
         "flows": [
           {
             "id": "treasury_bills",
             "label": "Fed holdings of Treasury bills",
-            "change": 7.0
+            "change": 0.0
           },
           {
             "id": "treasury_notes",
@@ -234,7 +234,51 @@
           {
             "id": "mortgage_securities",
             "label": "Fed holdings of mortgage securities",
-            "change": -2.4
+            "change": -10.0
+          },
+          {
+            "id": "lending",
+            "label": "Fed repo, discount window and swap lending",
+            "change": 2.8
+          },
+          {
+            "id": "other_assets",
+            "label": "Other Fed assets",
+            "change": -0.4
+          },
+          {
+            "id": "treasury_account",
+            "label": "Treasury cash account",
+            "change": -52.7
+          },
+          {
+            "id": "reverse_repo",
+            "label": "Reverse repo balances",
+            "change": 0.8
+          }
+        ]
+      },
+      "4": {
+        "from": "2026-12-02",
+        "net_liquidity_change": 32.6,
+        "fed_created": 12.9,
+        "cash_moved": 19.8,
+        "reserves_change": 43.1,
+        "flows": [
+          {
+            "id": "treasury_bills",
+            "label": "Fed holdings of Treasury bills",
+            "change": 16.5
+          },
+          {
+            "id": "treasury_notes",
+            "label": "Fed holdings of notes and bonds",
+            "change": 0.6
+          },
+          {
+            "id": "mortgage_securities",
+            "label": "Fed holdings of mortgage securities",
+            "change": -12.5
           },
           {
             "id": "lending",
@@ -244,114 +288,70 @@
           {
             "id": "other_assets",
             "label": "Other Fed assets",
-            "change": 2.1
+            "change": 6.8
           },
           {
             "id": "treasury_account",
             "label": "Treasury cash account",
-            "change": 51.9
+            "change": 19.5
           },
           {
             "id": "reverse_repo",
             "label": "Reverse repo balances",
-            "change": 8.5
-          }
-        ]
-      },
-      "4": {
-        "from": "2026-11-25",
-        "net_liquidity_change": 75.9,
-        "fed_created": 26.0,
-        "cash_moved": 49.9,
-        "reserves_change": 77.5,
-        "flows": [
-          {
-            "id": "treasury_bills",
-            "label": "Fed holdings of Treasury bills",
-            "change": 20.0
-          },
-          {
-            "id": "treasury_notes",
-            "label": "Fed holdings of notes and bonds",
-            "change": 0.8
-          },
-          {
-            "id": "mortgage_securities",
-            "label": "Fed holdings of mortgage securities",
-            "change": -2.6
-          },
-          {
-            "id": "lending",
-            "label": "Fed repo, discount window and swap lending",
-            "change": 1.5
-          },
-          {
-            "id": "other_assets",
-            "label": "Other Fed assets",
-            "change": 6.3
-          },
-          {
-            "id": "treasury_account",
-            "label": "Treasury cash account",
-            "change": 51.0
-          },
-          {
-            "id": "reverse_repo",
-            "label": "Reverse repo balances",
-            "change": -1.1
+            "change": 0.3
           }
         ]
       },
       "13": {
-        "from": "2026-09-23",
-        "net_liquidity_change": 84.2,
-        "fed_created": 10.4,
-        "cash_moved": 73.8,
-        "reserves_change": 36.2,
+        "from": "2026-09-30",
+        "net_liquidity_change": 77.4,
+        "fed_created": 7.6,
+        "cash_moved": 69.8,
+        "reserves_change": 72.7,
         "flows": [
           {
             "id": "treasury_bills",
             "label": "Fed holdings of Treasury bills",
-            "change": 51.5
+            "change": 45.7
           },
           {
             "id": "treasury_notes",
             "label": "Fed holdings of notes and bonds",
-            "change": 3.9
+            "change": 4.1
           },
           {
             "id": "mortgage_securities",
             "label": "Fed holdings of mortgage securities",
-            "change": -43.4
+            "change": -41.0
           },
           {
             "id": "lending",
             "label": "Fed repo, discount window and swap lending",
-            "change": 4.2
+            "change": 3.2
           },
           {
             "id": "other_assets",
             "label": "Other Fed assets",
-            "change": -5.9
+            "change": -4.3
           },
           {
             "id": "treasury_account",
             "label": "Treasury cash account",
-            "change": 74.8
+            "change": 58.9
           },
           {
             "id": "reverse_repo",
             "label": "Reverse repo balances",
-            "change": -1.0
+            "change": 10.9
           }
         ]
       },
       "52": {
-        "from": "2025-12-24",
-        "net_liquidity_change": 109.2,
-        "fed_created": 176.8,
-        "cash_moved": -67.6,
-        "reserves_change": 25.6,
+        "from": "2025-12-31",
+        "net_liquidity_change": 163.1,
+        "fed_created": 110.0,
+        "cash_moved": 53.1,
+        "reserves_change": 100.9,
         "flows": [
           {
             "id": "treasury_bills",
@@ -361,45 +361,37 @@
           {
             "id": "treasury_notes",
             "label": "Fed holdings of notes and bonds",
-            "change": 13.9
+            "change": 13.8
           },
           {
             "id": "mortgage_securities",
             "label": "Fed holdings of mortgage securities",
-            "change": -183.6
+            "change": -182.0
           },
           {
             "id": "lending",
             "label": "Fed repo, discount window and swap lending",
-            "change": -0.3
+            "change": -71.4
           },
           {
             "id": "other_assets",
             "label": "Other Fed assets",
-            "change": -25.5
+            "change": -22.7
           },
           {
             "id": "treasury_account",
             "label": "Treasury cash account",
-            "change": -71.0
+            "change": -52.3
           },
           {
             "id": "reverse_repo",
             "label": "Reverse repo balances",
-            "change": 3.4
+            "change": 105.4
           }
         ]
       }
     },
     "history": [
-      {
-        "date": "2021-12-29",
-        "total_assets": 8757.5,
-        "reserves": 4039.9,
-        "treasury_account": 284.0,
-        "reverse_repo": 1642.5,
-        "net_liquidity": 6831.0
-      },
       {
         "date": "2022-01-05",
         "total_assets": 8765.7,
@@ -2479,6 +2471,14 @@
         "treasury_account": 872.5,
         "reverse_repo": 1.4,
         "net_liquidity": 5884.1
+      },
+      {
+        "date": "2026-12-30",
+        "total_assets": 6750.6,
+        "reserves": 2954.4,
+        "treasury_account": 925.2,
+        "reverse_repo": 0.6,
+        "net_liquidity": 5824.8
       }
     ]
   },
@@ -4704,12 +4704,12 @@
         "asset": "S&P 500",
         "horizon": 4,
         "mean_loose": 0.005805341341037326,
-        "mean_neutral": 0.008875316894261534,
+        "mean_neutral": 0.008862804494715581,
         "mean_tight": 0.005598149811534709,
         "gap": 0.0002071915295026169,
         "ci_low": -0.013525354486992242,
         "ci_high": 0.01296636781626627,
-        "p_value": 0.9785775492716366,
+        "p_value": 0.9794344473007712,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 246,
@@ -4721,7 +4721,7 @@
         "asset": "S&P 500",
         "horizon": 13,
         "mean_loose": 0.013531722853719978,
-        "mean_neutral": 0.028373579493093274,
+        "mean_neutral": 0.028361607289993523,
         "mean_tight": 0.023615687401810536,
         "gap": -0.010083964548090558,
         "ci_low": -0.04608341290069724,
@@ -4738,7 +4738,7 @@
         "asset": "S&P 500",
         "horizon": 26,
         "mean_loose": 0.04394794142193033,
-        "mean_neutral": 0.06054641049541131,
+        "mean_neutral": 0.06053386127737726,
         "mean_tight": 0.024153198413604412,
         "gap": 0.019794743008325916,
         "ci_low": -0.030923193250150458,
@@ -4755,7 +4755,7 @@
         "asset": "S&P 500",
         "horizon": 4,
         "mean_loose": 0.0035438911275534005,
-        "mean_neutral": 0.009888620516247363,
+        "mean_neutral": 0.009872653365676332,
         "mean_tight": 0.007074717534399102,
         "gap": -0.003530826406845701,
         "ci_low": -0.015755860478008022,
@@ -4771,13 +4771,13 @@
         "asset_id": "sp500_price",
         "asset": "S&P 500",
         "horizon": 13,
-        "mean_loose": 0.009061976037766506,
+        "mean_loose": 0.00903052139346015,
         "mean_neutral": 0.03205703138181992,
         "mean_tight": 0.023921856359459606,
-        "gap": -0.0148598803216931,
+        "gap": -0.014891334965999457,
         "ci_low": -0.04522327021357459,
         "ci_high": 0.017662216808589475,
-        "p_value": 0.48013816925734026,
+        "p_value": 0.4784110535405872,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 271,
@@ -4788,13 +4788,13 @@
         "asset_id": "sp500_price",
         "asset": "S&P 500",
         "horizon": 26,
-        "mean_loose": 0.04148705952034747,
+        "mean_loose": 0.04145296261398361,
         "mean_neutral": 0.0531992534627522,
         "mean_tight": 0.04954997802969605,
-        "gap": -0.00806291850934858,
+        "gap": -0.008097015415712443,
         "ci_low": -0.06130050292097359,
         "ci_high": 0.038676530988987615,
-        "p_value": 0.8489082969432314,
+        "p_value": 0.8471615720524017,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 258,
@@ -4806,7 +4806,7 @@
         "asset": "S&P 500",
         "horizon": 4,
         "mean_loose": 0.014526536557376754,
-        "mean_neutral": 0.00378824592094239,
+        "mean_neutral": 0.0037768552137799763,
         "mean_tight": 0.01474103513837719,
         "gap": -0.00021449858100043573,
         "ci_low": -0.010953027670725509,
@@ -4823,7 +4823,7 @@
         "asset": "S&P 500",
         "horizon": 13,
         "mean_loose": 0.03707717642647645,
-        "mean_neutral": 0.02177650884928655,
+        "mean_neutral": 0.021765677580408503,
         "mean_tight": 0.020445421639428415,
         "gap": 0.016631754787048033,
         "ci_low": -0.016684897798126527,
@@ -4840,12 +4840,12 @@
         "asset": "S&P 500",
         "horizon": 26,
         "mean_loose": 0.08393555502890691,
-        "mean_neutral": 0.03987128681983797,
+        "mean_neutral": 0.03985997961952708,
         "mean_tight": 0.04885321379488658,
         "gap": 0.035082341234020334,
         "ci_low": -0.010306893773142702,
         "ci_high": 0.08009092827254069,
-        "p_value": 0.19563318777292577,
+        "p_value": 0.1965065502183406,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 222,
@@ -4857,12 +4857,12 @@
         "asset": "Nasdaq 100",
         "horizon": 4,
         "mean_loose": 0.012795612243458617,
-        "mean_neutral": 0.012233724848609523,
+        "mean_neutral": 0.012218727614906055,
         "mean_tight": 0.00852728404142935,
         "gap": 0.004268328202029267,
         "ci_low": -0.01140881067002353,
         "ci_high": 0.019455995884713948,
-        "p_value": 0.6203941730934018,
+        "p_value": 0.6212510711225364,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 246,
@@ -4874,12 +4874,12 @@
         "asset": "Nasdaq 100",
         "horizon": 13,
         "mean_loose": 0.039973115443119246,
-        "mean_neutral": 0.03788633069057799,
+        "mean_neutral": 0.037873072576313914,
         "mean_tight": 0.03370661805559722,
         "gap": 0.006266497387522024,
         "ci_low": -0.03463149035838284,
         "ci_high": 0.04498441240694875,
-        "p_value": 0.8143350604490501,
+        "p_value": 0.8151986183074266,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 246,
@@ -4891,7 +4891,7 @@
         "asset": "Nasdaq 100",
         "horizon": 26,
         "mean_loose": 0.10076191806611852,
-        "mean_neutral": 0.0821401171312741,
+        "mean_neutral": 0.08212597203567434,
         "mean_tight": 0.03642192526132294,
         "gap": 0.06433999280479558,
         "ci_low": 0.004569736497776972,
@@ -4908,7 +4908,7 @@
         "asset": "Nasdaq 100",
         "horizon": 4,
         "mean_loose": 0.008655337562481245,
-        "mean_neutral": 0.013463400885343807,
+        "mean_neutral": 0.013444262822511596,
         "mean_tight": 0.010909522160936278,
         "gap": -0.002254184598455033,
         "ci_low": -0.01587856301703185,
@@ -4924,13 +4924,13 @@
         "asset_id": "nasdaq100",
         "asset": "Nasdaq 100",
         "horizon": 13,
-        "mean_loose": 0.03152284815458793,
+        "mean_loose": 0.03148801502781293,
         "mean_neutral": 0.04113587451150402,
         "mean_tight": 0.03620397223290898,
-        "gap": -0.004681124078321046,
+        "gap": -0.004715957205096051,
         "ci_low": -0.04134987636750465,
         "ci_high": 0.03536579582642893,
-        "p_value": 0.8341968911917098,
+        "p_value": 0.8324697754749568,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 271,
@@ -4941,13 +4941,13 @@
         "asset_id": "nasdaq100",
         "asset": "Nasdaq 100",
         "horizon": 26,
-        "mean_loose": 0.09547407858814586,
+        "mean_loose": 0.09543564559583799,
         "mean_neutral": 0.07066336275412685,
         "mean_tight": 0.07170709436854467,
-        "gap": 0.02376698421960119,
-        "ci_low": -0.03455873896276147,
+        "gap": 0.023728551227293324,
+        "ci_low": -0.03455984562704891,
         "ci_high": 0.08453387457394144,
-        "p_value": 0.634061135371179,
+        "p_value": 0.6366812227074236,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 258,
@@ -4959,12 +4959,12 @@
         "asset": "Nasdaq 100",
         "horizon": 4,
         "mean_loose": 0.021807129375934747,
-        "mean_neutral": 0.006545702658803882,
+        "mean_neutral": 0.006532049874081408,
         "mean_tight": 0.02001571222993561,
         "gap": 0.0017914171459991364,
         "ci_low": -0.011787825146530666,
         "ci_high": 0.015598752592127044,
-        "p_value": 0.803770351328192,
+        "p_value": 0.8029134532990574,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 222,
@@ -4976,12 +4976,12 @@
         "asset": "Nasdaq 100",
         "horizon": 13,
         "mean_loose": 0.05562842812658741,
-        "mean_neutral": 0.030976552695948206,
+        "mean_neutral": 0.03096455806144246,
         "mean_tight": 0.04270378483420062,
         "gap": 0.012924643292386788,
         "ci_low": -0.024850716390582128,
         "ci_high": 0.045155006376328986,
-        "p_value": 0.5880829015544041,
+        "p_value": 0.5872193436960277,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 222,
@@ -4993,7 +4993,7 @@
         "asset": "Nasdaq 100",
         "horizon": 26,
         "mean_loose": 0.11891876109150083,
-        "mean_neutral": 0.05829331396735432,
+        "mean_neutral": 0.05828056883622909,
         "mean_tight": 0.0997748475960882,
         "gap": 0.019143913495412626,
         "ci_low": -0.038590976196846385,
@@ -5010,12 +5010,12 @@
         "asset": "Gold (GLD)",
         "horizon": 4,
         "mean_loose": 0.007992111112990368,
-        "mean_neutral": 0.009291254048579986,
+        "mean_neutral": 0.009311053214294825,
         "mean_tight": 0.005033492218303102,
         "gap": 0.0029586188946872666,
         "ci_low": -0.010680987694071551,
         "ci_high": 0.01733960741821067,
-        "p_value": 0.6596906278434941,
+        "p_value": 0.6587807097361238,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 234,
@@ -5027,12 +5027,12 @@
         "asset": "Gold (GLD)",
         "horizon": 13,
         "mean_loose": 0.03205686557451868,
-        "mean_neutral": 0.028435072882720618,
+        "mean_neutral": 0.028453384737403286,
         "mean_tight": 0.020437604957904577,
         "gap": 0.011619260616614103,
         "ci_low": -0.02791459147333162,
         "ci_high": 0.05196956035092523,
-        "p_value": 0.5669724770642202,
+        "p_value": 0.5660550458715596,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 234,
@@ -5044,7 +5044,7 @@
         "asset": "Gold (GLD)",
         "horizon": 26,
         "mean_loose": 0.06281410632154981,
-        "mean_neutral": 0.06505289437316651,
+        "mean_neutral": 0.06507161178831317,
         "mean_tight": 0.034458096346328626,
         "gap": 0.028356009975221183,
         "ci_low": -0.028725473021841006,
@@ -5061,12 +5061,12 @@
         "asset": "Gold (GLD)",
         "horizon": 4,
         "mean_loose": 0.010254857429464631,
-        "mean_neutral": 0.006612643263282994,
+        "mean_neutral": 0.006638272393663388,
         "mean_tight": 0.008812905771584157,
         "gap": 0.0014419516578804744,
         "ci_low": -0.012594541011885209,
         "ci_high": 0.014696200568567798,
-        "p_value": 0.8544131028207461,
+        "p_value": 0.8535031847133758,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 263,
@@ -5077,13 +5077,13 @@
         "asset_id": "gold_price",
         "asset": "Gold (GLD)",
         "horizon": 13,
-        "mean_loose": 0.036676072346062516,
+        "mean_loose": 0.036723484434930835,
         "mean_neutral": 0.023832779407837196,
         "mean_tight": 0.026233196805171152,
-        "gap": 0.010442875540891364,
-        "ci_low": -0.027746347051880584,
-        "ci_high": 0.05415192800780748,
-        "p_value": 0.6871559633027523,
+        "gap": 0.010490287629759683,
+        "ci_low": -0.027708842300450315,
+        "ci_high": 0.054196429914355325,
+        "p_value": 0.6853211009174311,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 258,
@@ -5094,10 +5094,10 @@
         "asset_id": "gold_price",
         "asset": "Gold (GLD)",
         "horizon": 26,
-        "mean_loose": 0.07474156893949259,
+        "mean_loose": 0.07479176217113079,
         "mean_neutral": 0.05837334008017044,
         "mean_tight": 0.046540278584500966,
-        "gap": 0.028201290354991623,
+        "gap": 0.028251483586629822,
         "ci_low": -0.03342866445526997,
         "ci_high": 0.12097233634515059,
         "p_value": 0.5441039925719592,
@@ -5112,12 +5112,12 @@
         "asset": "Gold (GLD)",
         "horizon": 4,
         "mean_loose": 0.0073435368211601775,
-        "mean_neutral": 0.0070135311416888975,
+        "mean_neutral": 0.007031620258003265,
         "mean_tight": 0.013216286799225077,
         "gap": -0.0058727499780649,
         "ci_low": -0.020432597998020333,
         "ci_high": 0.008762876345291363,
-        "p_value": 0.5332120109190173,
+        "p_value": 0.532302092811647,
         "q_value": 1.0,
         "supported": false,
         "n_loose": 211,
@@ -5129,7 +5129,7 @@
         "asset": "Gold (GLD)",
         "horizon": 13,
         "mean_loose": 0.01671480347893477,
-        "mean_neutral": 0.023760093598170252,
+        "mean_neutral": 0.023776713596713763,
         "mean_tight": 0.053434383467656665,
         "gap": -0.0367195799887219,
         "ci_low": -0.07218919416489385,
@@ -5146,7 +5146,7 @@
         "asset": "Gold (GLD)",
         "horizon": 26,
         "mean_loose": 0.05650404595878844,
-        "mean_neutral": 0.052847006011354836,
+        "mean_neutral": 0.05286392119945848,
         "mean_tight": 0.08003148541570088,
         "gap": -0.023527439456912436,
         "ci_low": -0.07337176704297793,
@@ -5316,7 +5316,7 @@
         "asset": "Ethereum",
         "horizon": 4,
         "mean_loose": 0.2428503564541391,
-        "mean_neutral": 0.06607107622699951,
+        "mean_neutral": 0.06607695440250948,
         "mean_tight": -0.039855008209298604,
         "gap": 0.2827053646634377,
         "ci_low": 0.09527221531058067,
@@ -5333,7 +5333,7 @@
         "asset": "Ethereum",
         "horizon": 13,
         "mean_loose": 1.0617873728874219,
-        "mean_neutral": 0.26524173486344604,
+        "mean_neutral": 0.26524493036425023,
         "mean_tight": 0.10219600041506732,
         "gap": 0.9595913724723546,
         "ci_low": 0.001828103881257141,
@@ -5350,7 +5350,7 @@
         "asset": "Ethereum",
         "horizon": 26,
         "mean_loose": 1.8936270350343607,
-        "mean_neutral": 0.7773668409085164,
+        "mean_neutral": 0.7773718552981148,
         "mean_tight": 2.647290690183839,
         "gap": -0.7536636551494782,
         "ci_low": -5.453660530304958,
@@ -5367,7 +5367,7 @@
         "asset": "Ethereum",
         "horizon": 4,
         "mean_loose": 0.13316121112737256,
-        "mean_neutral": 0.09080541941727563,
+        "mean_neutral": 0.0908142992143226,
         "mean_tight": 0.03573148209927236,
         "gap": 0.0974297290281002,
         "ci_low": -0.03235118805437883,
@@ -5383,10 +5383,10 @@
         "asset_id": "ethereum_price",
         "asset": "Ethereum",
         "horizon": 13,
-        "mean_loose": 0.4662737943005972,
+        "mean_loose": 0.4662823651787232,
         "mean_neutral": 0.6188461900025003,
         "mean_tight": 0.05699312967074834,
-        "gap": 0.40928066462984886,
+        "gap": 0.40928923550797486,
         "ci_low": -0.06763748960195759,
         "ci_high": 1.2168996743027718,
         "p_value": 0.5081632653061224,
@@ -5400,10 +5400,10 @@
         "asset_id": "ethereum_price",
         "asset": "Ethereum",
         "horizon": 26,
-        "mean_loose": 0.7426039231048489,
+        "mean_loose": 0.742618404316189,
         "mean_neutral": 2.54372008347164,
         "mean_tight": 0.10620210172473377,
-        "gap": 0.6364018213801151,
+        "gap": 0.6364163025914552,
         "ci_low": -0.22493170952186603,
         "ci_high": 2.41217598390292,
         "p_value": 0.7840670859538784,
@@ -5418,7 +5418,7 @@
         "asset": "Ethereum",
         "horizon": 4,
         "mean_loose": 0.2360566134401518,
-        "mean_neutral": 0.04060625047457524,
+        "mean_neutral": 0.04061242429796588,
         "mean_tight": 0.060147481443815674,
         "gap": 0.17590913199633612,
         "ci_low": 0.011296425928032773,
@@ -5435,7 +5435,7 @@
         "asset": "Ethereum",
         "horizon": 13,
         "mean_loose": 1.1501184667602211,
-        "mean_neutral": 0.16740546588900154,
+        "mean_neutral": 0.16740878613908639,
         "mean_tight": 0.32635972533190305,
         "gap": 0.8237587414283181,
         "ci_low": -0.12562479956084013,
@@ -5452,7 +5452,7 @@
         "asset": "Ethereum",
         "horizon": 26,
         "mean_loose": 2.0693881729144277,
-        "mean_neutral": 0.5756747986985052,
+        "mean_neutral": 0.5756799833297258,
         "mean_tight": 2.9566529384031557,
         "gap": -0.887264765488728,
         "ci_low": -5.249071760764673,
@@ -5625,7 +5625,7 @@
       "sentences": [
         "In the four large programs since 2008, the S&P 500 rose 24% a year, against 7% a year the rest of the time. Random periods of the same length did as well less than 1% of the time.",
         "Part of that is the rebound from two crashes. Without the first six months of QE1 and Covid QE, the pace is 19% a year against 7%.",
-        "Since December 2025 the Fed has added 0.8% of GDP. Over that time the S&P 500 is up 6% and Bitcoin is down 46%."
+        "Since December 2025 the Fed has added 0.7% of GDP. Over that time the S&P 500 is up 6% and Bitcoin is down 46%."
       ]
     },
     "programs": [
@@ -5747,34 +5747,34 @@
         "kind": "small",
         "start": "2025-12-10",
         "end": null,
-        "securities_bn": 238.2,
-        "gdp_pct": 0.76,
-        "gdp_pct_quarter": 0.18,
+        "securities_bn": 228.4,
+        "gdp_pct": 0.73,
+        "gdp_pct_quarter": 0.17,
         "bought": "Bills",
-        "sp500": 0.0646,
-        "sp500_year": 0.0612,
+        "sp500": 0.055,
+        "sp500_year": 0.052,
         "bitcoin": -0.4573,
         "ten_year_start": 4.13,
-        "ten_year_end": 5.07
+        "ten_year_end": 5.06
       }
     ],
     "large": {
       "since": "2008-11-25",
       "programs": 4,
       "sp500_year": 0.2372,
-      "other_sp500_year": 0.0735,
-      "chance_share": 0.004
+      "other_sp500_year": 0.0727,
+      "chance_share": 0.0047
     },
     "large_after_rebounds": {
       "since": "2008-11-25",
       "programs": 4,
       "sp500_year": 0.19,
-      "other_sp500_year": 0.0735,
-      "chance_share": 0.0263
+      "other_sp500_year": 0.0727,
+      "chance_share": 0.0252
     },
     "check": {
-      "as_of": "2026-12-23",
-      "gdp_pct_quarter": 0.04,
+      "as_of": "2026-12-30",
+      "gdp_pct_quarter": 0.03,
       "items": [
         {
           "id": "size",
@@ -6894,9 +6894,9 @@
         "sp500": 8.092
       },
       {
-        "date": "2026-12-23",
-        "fed": 3.209,
-        "sp500": 8.312
+        "date": "2026-12-30",
+        "fed": 3.205,
+        "sp500": 8.259
       }
     ]
   },

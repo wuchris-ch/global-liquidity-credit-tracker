@@ -3,18 +3,18 @@
   "name": "Silver (SLV)",
   "category": "Commodities",
   "current_sharpe": 0.26,
-  "annualized_return": 10.43,
-  "annualized_volatility": 33.57,
+  "annualized_return": 10.64,
+  "annualized_volatility": 33.58,
   "max_drawdown": -76.28,
   "sharpe_by_regime": {
     "tight": -0.07,
     "neutral": 0.66,
-    "loose": 0.15
+    "loose": 0.16
   },
   "return_by_regime": {
     "tight": 0.48,
     "neutral": 21.24,
-    "loose": 7.13
+    "loose": 7.79
   },
   "correlation_with_glci": 0.115,
   "rolling_sharpe": [
@@ -4123,8 +4123,8 @@
       "value": -0.546
     },
     {
-      "date": "2026-12-30",
-      "value": -0.673
+      "date": "2026-12-31",
+      "value": -0.675
     }
   ]
 }

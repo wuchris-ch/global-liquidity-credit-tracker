@@ -1,5 +1,5 @@
 {
-  "computed_at": "2027-01-01T06:14:07.507947+00:00",
+  "computed_at": "2027-01-01T19:42:45.518804+00:00",
   "rates": {
     "as_of": "2026-12-31",
     "headline": "Markets expect rates to peak near 4.88% by late July.",
@@ -929,11 +929,11 @@
         "id": "bitcoin_price",
         "name": "Bitcoin",
         "crypto": true,
-        "price": 49938.203125,
-        "low": -0.178,
-        "high": 0.343,
-        "bad": -0.259,
-        "volatility": 0.1745,
+        "price": 49323.1875,
+        "low": -0.177,
+        "high": 0.34,
+        "bad": -0.257,
+        "volatility": 0.1732,
         "inside": 0.76
       },
       {
@@ -951,22 +951,22 @@
         "id": "zcash_price",
         "name": "Zcash",
         "crypto": true,
-        "price": 973.578064,
-        "low": -0.389,
-        "high": 0.694,
-        "bad": -0.45,
-        "volatility": 0.386,
+        "price": 1010.106873,
+        "low": -0.387,
+        "high": 0.688,
+        "bad": -0.448,
+        "volatility": 0.3835,
         "inside": 0.78
       },
       {
         "id": "ena_price",
         "name": "Ethena",
         "crypto": true,
-        "price": 0.128969,
-        "low": -0.394,
-        "high": 0.608,
-        "bad": -0.445,
-        "volatility": 0.3383,
+        "price": 0.122181,
+        "low": -0.393,
+        "high": 0.606,
+        "bad": -0.444,
+        "volatility": 0.3375,
         "inside": 0.74
       }
     ],

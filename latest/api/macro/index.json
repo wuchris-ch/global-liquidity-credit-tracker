@@ -1,5 +1,5 @@
 {
-  "computed_at": "2027-01-01T06:14:05.289960+00:00",
+  "computed_at": "2027-01-01T19:42:43.703370+00:00",
   "as_of": "2027-01-01",
   "brief": {
     "headline": "Over 13 weeks, world money shrank in dollar terms and most lasting macro links turned against Bitcoin.",
@@ -3342,7 +3342,7 @@
       {
         "year": 2027,
         "rule": 0.0,
-        "hold": 0.002
+        "hold": -0.011
       }
     ],
     "reading": "Selling when world money shrank avoided much of the fall in 2018 and 2022. It did not help in 2026, when Bitcoin fell 43%. It gave up gains in 2023.",
@@ -5939,7 +5939,7 @@
       },
       {
         "date": "2027-01-01",
-        "bitcoin": 49938.0
+        "bitcoin": 49323.0
       }
     ]
   },
@@ -6008,7 +6008,7 @@
       "id": "ethena",
       "name": "Ethena",
       "since": "2024-04-05",
-      "explained": 0.11,
+      "explained": 0.109,
       "lasting": 0,
       "helps": 0,
       "hurts": 0,
@@ -6088,7 +6088,7 @@
           "same": 4,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.33,
+          "recent": -0.34,
           "recent_clear": false
         },
         "ethena": {
@@ -6277,7 +6277,7 @@
         },
         "ethena": {
           "since": -0.22,
-          "t": -1.2,
+          "t": -1.1,
           "same": 1,
           "blocks": 2,
           "lasting": false,
@@ -6368,7 +6368,7 @@
           "recent_clear": false
         },
         "ethena": {
-          "since": -0.55,
+          "since": -0.54,
           "t": -4.5,
           "same": 2,
           "blocks": 2,
@@ -6548,7 +6548,7 @@
           "same": 3,
           "blocks": 5,
           "lasting": false,
-          "recent": -0.14,
+          "recent": -0.15,
           "recent_clear": false
         },
         "ethena": {
@@ -6714,7 +6714,7 @@
           "same": 5,
           "blocks": 6,
           "lasting": true,
-          "recent": 0.31,
+          "recent": 0.3,
           "recent_clear": false
         },
         "ether": {
@@ -6741,7 +6741,7 @@
           "same": 1,
           "blocks": 2,
           "lasting": false,
-          "recent": 0.26,
+          "recent": 0.25,
           "recent_clear": false
         },
         "sp500": {
@@ -6921,7 +6921,7 @@
         },
         "ethena": {
           "since": -0.09,
-          "t": -0.8,
+          "t": -0.9,
           "same": 1,
           "blocks": 2,
           "lasting": false,
@@ -6990,7 +6990,7 @@
           "same": 4,
           "blocks": 6,
           "lasting": false,
-          "recent": -0.09,
+          "recent": -0.1,
           "recent_clear": false
         },
         "ether": {
@@ -7371,7 +7371,7 @@
           "recent_clear": false
         },
         "zcash": {
-          "since": -0.1,
+          "since": -0.09,
           "t": -1.3,
           "same": 3,
           "blocks": 5,
@@ -7381,7 +7381,7 @@
         },
         "ethena": {
           "since": 0.35,
-          "t": 1.7,
+          "t": 1.6,
           "same": 2,
           "blocks": 2,
           "lasting": false,
@@ -7814,7 +7814,7 @@
       "links": {
         "bitcoin": {
           "since": -0.1,
-          "t": -1.2,
+          "t": -1.1,
           "same": 5,
           "blocks": 6,
           "lasting": false,
@@ -8025,7 +8025,7 @@
         },
         "ethena": {
           "since": -0.17,
-          "t": -0.8,
+          "t": -0.7,
           "same": 2,
           "blocks": 2,
           "lasting": false,
@@ -8485,7 +8485,7 @@
         },
         "ethena": {
           "since": 0.57,
-          "t": 4.0,
+          "t": 4.1,
           "same": 2,
           "blocks": 2,
           "lasting": false,
@@ -8572,7 +8572,7 @@
           "same": 2,
           "blocks": 5,
           "lasting": false,
-          "recent": 0.12,
+          "recent": 0.11,
           "recent_clear": false
         },
         "ethena": {

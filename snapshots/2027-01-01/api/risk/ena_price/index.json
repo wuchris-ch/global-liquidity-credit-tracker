@@ -2,19 +2,19 @@
   "id": "ena_price",
   "name": "Ethena",
   "category": "Crypto",
-  "current_sharpe": 0.12,
-  "annualized_return": 20.1,
-  "annualized_volatility": 133.15,
+  "current_sharpe": 0.1,
+  "annualized_return": 18.16,
+  "annualized_volatility": 133.12,
   "max_drawdown": -95.14,
   "sharpe_by_regime": {
     "tight": null,
     "neutral": -0.94,
-    "loose": 1.17
+    "loose": 1.14
   },
   "return_by_regime": {
     "tight": null,
     "neutral": -115.2,
-    "loose": 165.44
+    "loose": 161.18
   },
   "correlation_with_glci": 0.199,
   "rolling_sharpe": [
@@ -383,8 +383,8 @@
       "value": 0.133
     },
     {
-      "date": "2026-12-30",
-      "value": 0.112
+      "date": "2026-12-31",
+      "value": 0.082
     }
   ]
 }
